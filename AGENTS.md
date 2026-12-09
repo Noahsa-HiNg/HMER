@@ -1,7 +1,6 @@
-# CLAUDE.md – Đề tài: Nhận dạng biểu thức toán học viết tay (HMER) bằng CoMER, train từ đầu
+# AGENTS.md – Đề tài: Nhận dạng biểu thức toán học viết tay (HMER) bằng CoMER, train từ đầu
 
-> File này mô tả toàn bộ bối cảnh, yêu cầu và đặc tả kỹ thuật của đề tài.
-> Claude: hãy đọc hết file này trước khi viết bất kỳ dòng code nào, và tuân thủ mục "Cách làm việc" ở cuối.
+> AI Agent (Claude, Gemini, Codex, ...): hãy đọc hết file này trước khi viết bất kỳ dòng code nào, và tuân thủ mục "Cách làm việc" ở cuối.
 
 ---
 
@@ -31,8 +30,8 @@
 
 ## 2. Môi trường và ràng buộc phần cứng
 
-- **GPU:** 1 GPU, khả năng cao là Kaggle (T4 16GB hoặc P100 16GB) hoặc Colab. Paper gốc train trên 4× RTX 2080Ti mất khoảng 7–8 giờ, nên trên 1 GPU sẽ lâu hơn nhiều.
-- **Giới hạn phiên Kaggle:** khoảng 12 giờ mỗi phiên, khoảng 30 giờ GPU mỗi tuần. Do đó bắt buộc:
+- **GPU:** Sử dụng **NVIDIA A100 trên Modal** (`POSFORMER_GPU=A100` mặc định trong `posFormer/modal_app.py`). *(Các thực nghiệm CoMER trước đó từng chạy trên Kaggle T4 16GB với giới hạn phiên 12 giờ).*
+- **Yêu cầu vận hành trên GPU cloud (Modal / Kaggle):** bắt buộc:
   - Lưu checkpoint định kỳ (mỗi N epoch và checkpoint tốt nhất theo validation).
   - **Resume training** được từ checkpoint (model, optimizer, scheduler, epoch, RNG state).
   - Hỗ trợ **mixed precision (AMP)** để tiết kiệm bộ nhớ và tăng tốc.
@@ -190,7 +189,7 @@ Mỗi thí nghiệm **chỉ thay đổi một yếu tố** so với thí nghiệ
 
 ```
 hmer-comer/
-├── CLAUDE.md
+├── AGENTS.md
 ├── README.md                 # hướng dẫn cài đặt, train, đánh giá
 ├── requirements.txt
 ├── configs/
@@ -249,7 +248,7 @@ Mọi siêu tham số nằm trong file YAML, không hard-code.
 
 ---
 
-## 10. Cách làm việc (dành cho Claude)
+## 10. Cách làm việc (dành cho AI Agent)
 
 1. **Làm theo từng mốc, không viết toàn bộ một lần.** Thứ tự:
    1. Khảo sát dữ liệu → báo cáo định dạng và thống kê (số mẫu, phân bố kích thước ảnh, độ dài chuỗi, vocabulary).
@@ -268,11 +267,11 @@ Mọi siêu tham số nằm trong file YAML, không hard-code.
 
 ---
 
-## Ghi chú môi trường local (Claude bổ sung)
+## Ghi chú môi trường local
 - Dự án nằm trực tiếp tại thư mục gốc này (không có thư mục con `hmer-comer/`).
 - `reference/CoMER`, `reference/BTTR`: bản clone repo chính thức, chỉ để đối chiếu (gitignore).
 - Dữ liệu đã giải nén: `data/crohme/{train,2014,2016,2019}/{caption.txt,img/*.bmp,symLg/*.lg}`. Từ điển: `configs/dictionary.txt` (copy nguyên từ `reference/CoMER/comer/datamodule/dictionary.txt`).
-- Venv: `.venv` (Python 3.12, tạo bằng `uv`, torch CPU). Máy local không có GPU → chỉ viết code + chạy test; **train và lưu dữ liệu đều làm trên Kaggle** (CLI đã xác thực, dataset để private).
+- Venv: `.venv` (Python 3.12, tạo bằng `uv`, torch CPU). Máy local không có GPU → chỉ viết code + chạy test; **train GPU thực hiện trên Modal (NVIDIA A100)** qua `posFormer/modal_app.py` (mặc định `POSFORMER_GPU="A100"`), bên cạnh pipeline Kaggle trước đó (`scripts/kaggle/`).
 - Chạy test: `.venv/bin/python -m pytest -q`.
 - Kaggle: dataset private `noahsatrysomething/crohme-comer` (data.zip, Kaggle tự giải nén thành `data/...`). Chạy: `python scripts/kaggle/make_kernel.py --slug <slug> --title <t> --cmd "python -m src.train ... --out {OUT}/<run>" --build-dir <dir>` rồi `kaggle kernels push -p <dir> --accelerator NvidiaTeslaT4` (T4 ×2; P100 đã ngừng). Code `src/`+`configs/` được nhúng vào `run.py`; output ở `/kaggle/working/outputs`, lấy về bằng `kaggle kernels output <user>/<slug> -p <dir>`.
 - Khảo sát dữ liệu: `scripts/survey_data.py`.
