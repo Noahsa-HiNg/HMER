@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="vi" data-pptx-page-role="content" font-family="Segoe UI, Arial, sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F8FAFC"/>
+  <rect id="top-bar" x="0" y="0" width="1280" height="6" fill="#2563EB" data-pptx-role="decoration"/>
+
+  <g id="header" data-pptx-bounds="48 24 1184 134">
+    <text x="48" y="44" font-size="13" font-weight="bold" fill="#2563EB">05 / QUÁ TRÌNH HUẤN LUYỆN</text>
+    <text x="48" y="80" font-size="30" font-weight="bold" fill="#0F172A">Diễn biến &amp; Nhận xét Quá trình Train 2 Mô hình</text>
+    <line x1="48" y1="98" x2="1232" y2="98" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="48" y="114" width="1184" height="44" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+    <text x="68" y="142" font-size="15" font-weight="bold" fill="#1E40AF">Cả 2 mô hình đều phụ thuộc mạnh vào mốc giảm Learning Rate; CoMER train 161 epoch (2 lần giảm LR) so với PosFormer 120 epoch (1 lần).</text>
+  </g>
+
+  <!-- Left: CoMER Training Curve & Milestones -->
+  <g id="train-comer" data-pptx-bounds="48 176 576 476">
+    <rect x="48" y="176" width="576" height="476" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5"/>
+    <text x="72" y="210" font-size="18" font-weight="bold" fill="#1E40AF">CoMER Fusion — Kaggle T4 (16 GB, fp32)</text>
+    <line x1="72" y1="224" x2="600" y2="224" stroke="#E2E8F0" stroke-width="1"/>
+
+    <!-- Milestones strip -->
+    <rect x="72" y="240" width="166" height="78" rx="8" fill="#EFF6FF"/>
+    <text x="88" y="264" font-size="12" font-weight="bold" fill="#2563EB">TỐC ĐỘ &amp; BỘ NHỚ</text>
+    <text x="88" y="290" font-size="18" font-weight="bold" fill="#0F172A">~7,0 phút/ep</text>
+    <text x="88" y="308" font-size="12" fill="#475569">Đỉnh VRAM: 9,3 GB</text>
+
+    <rect x="252" y="240" width="166" height="78" rx="8" fill="#EFF6FF"/>
+    <text x="268" y="264" font-size="12" font-weight="bold" fill="#2563EB">GIẢM LR (×0,25)</text>
+    <text x="268" y="290" font-size="18" font-weight="bold" fill="#0F172A">2 lần giảm</text>
+    <text x="268" y="308" font-size="12" fill="#475569">ep 110 (0,02) &amp; ep 144</text>
+
+    <rect x="432" y="240" width="168" height="78" rx="8" fill="#DBEAFE"/>
+    <text x="448" y="264" font-size="12" font-weight="bold" fill="#1E40AF">BEST VAL (AJS B10)</text>
+    <text x="448" y="290" font-size="18" font-weight="bold" fill="#1E3A8A">61,46% (ep 121)</text>
+    <text x="448" y="308" font-size="12" fill="#1E40AF">Train loss: 0,024</text>
+
+    <!-- Key observations -->
+    <text x="72" y="352" font-size="15" font-weight="bold" fill="#0F172A">Nhận xét quá trình train CoMER:</text>
+    <text x="72" y="380" font-size="14" fill="#334155">• Epoch 1–109 (lr=0,08): ExpRate dao động mạnh ±3–5 điểm (45–53%),
+      <tspan x="84" dy="22">val loss phẳng từ epoch 25 trong khi train loss tiếp tục giảm.</tspan>
+      <tspan x="72" dy="28">• Bước ngoặt epoch 110 (lr → 0,02): chỉ sau 1 lần val, ExpRate vọt</tspan>
+      <tspan x="84" dy="22">+8,2 điểm (51,83% → 60,04%), đạt đỉnh 61,46% tại epoch 121.</tspan>
+      <tspan x="72" dy="28">• Epoch 144 (lr → 0,005): sửa các lỗi nhỏ (≤3 lỗi tăng 86,3 → 88,1%).</tspan>
+      <tspan x="72" dy="28">• Tối ưu kỹ thuật: tắt cudnn.benchmark &amp; AMP vì ảnh biến thiên làm</tspan>
+      <tspan x="84" dy="22">fp16 trên T4 chậm hơn fp32 (12,2 vs 5,6 phút/ep ở BTTR).</tspan>
+    </text>
+  </g>
+
+  <!-- Right: PosFormer Training Curve & Milestones -->
+  <g id="train-posformer" data-pptx-bounds="656 176 576 476">
+    <rect x="656" y="176" width="576" height="476" rx="12" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.5"/>
+    <text x="680" y="210" font-size="18" font-weight="bold" fill="#0F766E">PosFormer — Modal A10G (24 GB, AMP fp16)</text>
+    <line x1="680" y1="224" x2="1208" y2="224" stroke="#E2E8F0" stroke-width="1"/>
+
+    <rect x="680" y="240" width="166" height="78" rx="8" fill="#F0FDFA"/>
+    <text x="696" y="264" font-size="12" font-weight="bold" fill="#0D9488">TỐC ĐỘ &amp; THAM SỐ</text>
+    <text x="696" y="290" font-size="18" font-weight="bold" fill="#0F172A">~4,1 phút/ep</text>
+    <text x="696" y="308" font-size="12" fill="#475569">1.105 batch/ep (~8h)</text>
+
+    <rect x="860" y="240" width="166" height="78" rx="8" fill="#F0FDFA"/>
+    <text x="876" y="264" font-size="12" font-weight="bold" fill="#0D9488">GIẢM LR (×0,1)</text>
+    <text x="876" y="290" font-size="18" font-weight="bold" fill="#0F172A">1 lần giảm</text>
+    <text x="876" y="308" font-size="12" fill="#475569">ep 75 (0,08 → 0,008)</text>
+
+    <rect x="1040" y="240" width="168" height="78" rx="8" fill="#CCFBF1"/>
+    <text x="1056" y="264" font-size="12" font-weight="bold" fill="#0F766E">BEST VAL (GREEDY)</text>
+    <text x="1056" y="290" font-size="18" font-weight="bold" fill="#134E4A">54,26% (ep 114)</text>
+    <text x="1056" y="308" font-size="12" fill="#0F766E">loss 0,114 (pos 0,055)</text>
+
+    <text x="680" y="352" font-size="15" font-weight="bold" fill="#0F172A">Nhận xét quá trình train PosFormer:</text>
+    <text x="680" y="380" font-size="14" fill="#334155">• Hai nhánh loss hội tụ song song: loss_rec 3,34 → 0,056; loss_pos
+      <tspan x="692" dy="22">1,15 → 0,055 qua 120 epoch (tỉ lệ đóng góp cân bằng 1:1).</tspan>
+      <tspan x="680" dy="28">• Bước ngoặt epoch 75 (lr → 0,008): val greedy tăng từ 41,78%</tspan>
+      <tspan x="692" dy="22">(ep 60) lên 50,20% (ep 80) và đạt đỉnh 54,26% tại epoch 114.</tspan>
+      <tspan x="680" dy="28">• Chưa kịp giảm LR lần 2 trong giới hạn 120 epoch nên mô hình vẫn</tspan>
+      <tspan x="692" dy="22">còn dư địa tinh chỉnh ở ngưỡng lr = 0,0008.</tspan>
+      <tspan x="680" dy="28">• Xử lý sự cố OOM: bỏ qua vài batch ảnh siêu rộng (&gt;2100 px) và hạ</tspan>
+      <tspan x="692" dy="22">val_loader batch 8 → 4 tại ep 118 để tránh tràn VRAM khi greedy.</tspan>
+    </text>
+  </g>
+
+  <text id="footer-text" x="48" y="692" font-size="12" fill="#64748B" data-pptx-role="footer">Nguồn: docs/nhat_ky.md &amp; outputs/posformer/history.json</text>
+  <text id="page-num" x="1232" y="692" text-anchor="end" font-size="12" fill="#64748B" data-pptx-role="page-number">6 / 9</text>
+</svg>

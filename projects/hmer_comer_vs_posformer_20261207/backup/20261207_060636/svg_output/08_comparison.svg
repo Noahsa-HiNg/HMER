@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="vi" data-pptx-page-role="content" font-family="Segoe UI, Arial, sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F8FAFC"/>
+  <rect id="top-bar" x="0" y="0" width="1280" height="6" fill="#2563EB" data-pptx-role="decoration"/>
+
+  <g id="header" data-pptx-bounds="48 24 1184 74">
+    <text x="48" y="44" font-size="13" font-weight="bold" fill="#2563EB">07 / ĐỐI CHIẾU TOÀN DIỆN</text>
+    <text x="48" y="80" font-size="30" font-weight="bold" fill="#0F172A">Bảng So sánh Cấu hình &amp; Kết quả: CoMER vs PosFormer</text>
+    <line x1="48" y1="98" x2="1232" y2="98" stroke="#E2E8F0" stroke-width="1.5"/>
+  </g>
+
+  <g id="comparison-table" data-pptx-bounds="48 118 1184 536">
+    <rect x="48" y="118" width="1184" height="536" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+    <!-- Table Header -->
+    <rect x="48" y="118" width="1184" height="44" rx="12" fill="#0F172A"/>
+    <rect x="48" y="144" width="1184" height="18" fill="#0F172A"/>
+    <text x="72" y="146" font-size="14" font-weight="bold" fill="#FFFFFF">Tiêu chí so sánh</text>
+    <text x="340" y="146" font-size="14" font-weight="bold" fill="#93C5FD">CoMER (E4 – Fusion)</text>
+    <text x="790" y="146" font-size="14" font-weight="bold" fill="#5EEAD4">PosFormer (PF + IAC)</text>
+
+    <!-- Rows (11 rows × 44px) -->
+    <rect x="48" y="162" width="1184" height="42" fill="#F8FAFC"/>
+    <text x="72" y="188" font-size="13" font-weight="bold" fill="#0F172A">Encoder &amp; Decoder</text>
+    <text x="340" y="188" font-size="13" fill="#334155">DenseNet-B + Transformer 3 lớp (d=256, 8h)</text>
+    <text x="790" y="188" font-size="13" fill="#334155">Giống hệt CoMER (thêm 2 head PF khi train)</text>
+
+    <text x="72" y="230" font-size="13" font-weight="bold" fill="#0F172A">Coverage &amp; Vị trí</text>
+    <text x="340" y="230" font-size="13" fill="#334155">ARM Fusion (học cấu trúc 2D ngầm định)</text>
+    <text x="790" y="230" font-size="13" fill="#0F766E">ARM Fusion + IAC + Position Forest (tường minh)</text>
+
+    <rect x="48" y="246" width="1184" height="42" fill="#F8FAFC"/>
+    <text x="72" y="272" font-size="13" font-weight="bold" fill="#0F172A">Tham số (Train / Infer)</text>
+    <text x="340" y="272" font-size="13" fill="#334155">6,38M / 6,38M</text>
+    <text x="790" y="272" font-size="13" fill="#334155">6,43M / 6,42M (PF 13K bỏ khi suy luận)</text>
+
+    <text x="72" y="314" font-size="13" font-weight="bold" fill="#0F172A">Dataset &amp; Vocab</text>
+    <text x="340" y="314" font-size="13" fill="#334155">CROHME (8.834 train) | dictionary 113 token</text>
+    <text x="790" y="314" font-size="13" fill="#334155">CROHME (8.834 train) | vocab từ train 112 token</text>
+
+    <rect x="48" y="330" width="1184" height="42" fill="#F8FAFC"/>
+    <text x="72" y="356" font-size="13" font-weight="bold" fill="#0F172A">Batching &amp; Grad Accum</text>
+    <text x="340" y="356" font-size="13" fill="#334155">Động ≤ 320K px (1.501 batch/ep) | accum 4</text>
+    <text x="790" y="356" font-size="13" fill="#334155">Bucket size=8 (1.105 batch/ep) | accum 4, clip 1.0</text>
+
+    <text x="72" y="398" font-size="13" font-weight="bold" fill="#0F172A">Optimizer &amp; LR Schedule</text>
+    <text x="340" y="398" font-size="13" fill="#334155">SGD 0,08 → 0,02 (ep110) → 0,005 (ep144) [×0,25]</text>
+    <text x="790" y="398" font-size="13" fill="#334155">SGD 0,08 → 0,008 (ep75) [×0,1, mới giảm 1 lần]</text>
+
+    <rect x="48" y="414" width="1184" height="42" fill="#F8FAFC"/>
+    <text x="72" y="440" font-size="13" font-weight="bold" fill="#0F172A">Phần cứng &amp; Epochs</text>
+    <text x="340" y="440" font-size="13" fill="#334155">Kaggle T4 (fp32) | 161 ep (best ep 121)</text>
+    <text x="790" y="440" font-size="13" fill="#334155">Modal A10G (AMP fp16) | 120 ep (best ep 114)</text>
+
+    <text x="72" y="482" font-size="13" font-weight="bold" fill="#0F172A">Validation &amp; Giải mã</text>
+    <text x="340" y="482" font-size="13" fill="#334155">Val AJS beam 10 | Test AJS beam 10 + KV-cache</text>
+    <text x="790" y="482" font-size="13" fill="#334155">Val greedy | Test Beam 10 + rescoring L2R/R2L</text>
+
+    <rect x="48" y="498" width="1184" height="42" fill="#EFF6FF"/>
+    <text x="72" y="524" font-size="13" font-weight="bold" fill="#1E40AF">ExpRate CROHME 2014</text>
+    <text x="340" y="524" font-size="14" font-weight="bold" fill="#1E40AF">61,46 % (paper: 59,33 %)</text>
+    <text x="790" y="524" font-size="14" font-weight="bold" fill="#0F766E">56,39 % (paper: 62,68 %)</text>
+
+    <rect x="48" y="540" width="1184" height="42" fill="#FFFFFF"/>
+    <text x="72" y="566" font-size="13" font-weight="bold" fill="#1E40AF">ExpRate CROHME 2016</text>
+    <text x="340" y="566" font-size="14" font-weight="bold" fill="#1E40AF">59,37 % (paper: 59,81 %)</text>
+    <text x="790" y="566" font-size="14" font-weight="bold" fill="#0F766E">55,19 % (paper: 61,03 %)</text>
+
+    <rect x="48" y="582" width="1184" height="42" fill="#EFF6FF"/>
+    <text x="72" y="608" font-size="13" font-weight="bold" fill="#1E40AF">ExpRate CROHME 2019</text>
+    <text x="340" y="608" font-size="14" font-weight="bold" fill="#1E40AF">61,38 % (paper: 62,97 %)</text>
+    <text x="790" y="608" font-size="14" font-weight="bold" fill="#0F766E">60,97 % (paper: 64,97 %)</text>
+  </g>
+
+  <text id="footer-text" x="48" y="692" font-size="12" fill="#64748B" data-pptx-role="footer">Nguồn: docs/so_sanh_comer_vs_posformer.md</text>
+  <text id="page-num" x="1232" y="692" text-anchor="end" font-size="12" fill="#64748B" data-pptx-role="page-number">8 / 9</text>
+</svg>

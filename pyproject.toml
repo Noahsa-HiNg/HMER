@@ -1,0 +1,10 @@
+[project]
+name = "hmer-comer"
+version = "0.1.0"
+description = "CoMER (ECCV 2022) viết lại bằng PyTorch 2.x, train từ đầu trên CROHME"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = ["data: cần dữ liệu CROHME thật trong data/crohme (tự skip nếu thiếu)"]

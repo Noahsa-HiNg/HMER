@@ -1,0 +1,10 @@
+torch>=2.1
+numpy
+pillow
+opencv-python-headless
+pyyaml
+editdistance
+pytest
+
+# Web demo (app/web.py)
+gradio>=6.0

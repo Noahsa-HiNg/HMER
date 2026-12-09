@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="vi">
+  <rect width="1280" height="720" fill="#F8FAFC"/>
+  <!-- Top accent bar -->
+  <rect x="0" y="0" width="1280" height="5" fill="#BF4520"/>
+  <!-- Header -->
+  <text x="56" y="42" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#BF4520" letter-spacing="1.5">03 · KIẾN TRÚC COMER</text>
+  <text x="56" y="76" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1E293B">Kiến trúc CoMER (BTTR + Fusion ARM)</text>
+  <text x="56" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#475569">Encoder DenseNet-B, Transformer Decoder 2 chiều và cơ chế tinh chỉnh Attention theo lịch sử Coverage</text>
+  <line x1="56" y1="118" x2="1224" y2="118" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Pipeline Flow Top -->
+  <rect x="56" y="138" width="1168" height="176" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="80" y="168" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#BF4520" letter-spacing="1.2">LUỒNG XỬ LÝ KIẾN TRÚC COMER (FUSION COVERAGE)</text>
+
+  <!-- Nodes -->
+  <rect x="80" y="190" width="170" height="96" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="165" y="218" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E293B" text-anchor="middle">Ảnh đầu vào</text>
+  <text x="165" y="240" font-family="Consolas, Courier New, monospace" font-size="11" fill="#475569" text-anchor="middle">1 × H × W</text>
+  <text x="165" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748B" text-anchor="middle">Scale aug [0.7, 1.4]</text>
+
+  <line x1="250" y1="238" x2="286" y2="238" stroke="#475569" stroke-width="2"/>
+  <polygon points="286,233 296,238 286,243" fill="#475569"/>
+
+  <rect x="296" y="190" width="230" height="96" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="411" y="218" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E293B" text-anchor="middle">DenseNet-B Encoder</text>
+  <text x="411" y="240" font-family="Consolas, Courier New, monospace" font-size="11" fill="#475569" text-anchor="middle">growth=24, 3×16, θ=0.5</text>
+  <text x="411" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748B" text-anchor="middle">Conv 1×1 → d_model=256</text>
+
+  <line x1="526" y1="238" x2="562" y2="238" stroke="#475569" stroke-width="2"/>
+  <polygon points="562,233 572,238 562,243" fill="#475569"/>
+
+  <rect x="572" y="190" width="210" height="96" rx="8" fill="#EFF6FF" stroke="#2E5AA8" stroke-width="1.2"/>
+  <text x="677" y="218" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#2E5AA8" text-anchor="middle">2D Sin/Cos PE + LN</text>
+  <text x="677" y="240" font-family="Consolas, Courier New, monospace" font-size="11" fill="#1E293B" text-anchor="middle">128(H) + 128(W) = 256</text>
+  <text x="677" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569" text-anchor="middle">Chuẩn hóa theo kích thước</text>
+
+  <line x1="782" y1="238" x2="818" y2="238" stroke="#BF4520" stroke-width="2"/>
+  <polygon points="818,233 828,238 818,243" fill="#BF4520"/>
+
+  <rect x="828" y="190" width="372" height="96" rx="8" fill="#FEF2EE" stroke="#BF4520" stroke-width="1.5"/>
+  <text x="1014" y="218" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#BF4520" text-anchor="middle">Transformer Decoder (3 lớp) + ARM</text>
+  <text x="1014" y="240" font-family="Consolas, Courier New, monospace" font-size="11" fill="#1E293B" text-anchor="middle">d=256, nhead=8, dim_ff=1024, drop=0.3</text>
+  <text x="1014" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1E293B" text-anchor="middle">Train 2 chiều L2R + R2L · Giải mã AJS (beam=10)</text>
+
+  <!-- Bottom 2 columns: ARM Formulas + Specs -->
+  <rect x="56" y="334" width="680" height="328" rx="10" fill="#FFFFFF" stroke="#BF4520" stroke-width="1.5"/>
+  <text x="80" y="366" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#BF4520" letter-spacing="1.2">CƠ CHẾ ATTENTION REFINEMENT MODULE (ARM)</text>
+
+  <text x="80" y="396" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E293B">1. Tích lũy Coverage loại trừ bước hiện tại (Exclusive Cumsum):</text>
+  <g id="comer-cumsum" data-pptx-replace-with="formula" data-pptx-x="80" data-pptx-y="404" data-pptx-width="632" data-pptx-height="54" data-pptx-bounds="80 404 632 54">
+    <metadata type="application/json"><![CDATA[{"latex": "C = \\mathrm{cumsum}(A) - A", "display": "block", "font_size": 22, "color": "#1E293B", "align": "center"}]]></metadata>
+    <text x="396.0" y="438.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#1E293B">C = cumsum(A) − A</text>
+  </g>
+
+  <text x="80" y="480" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E293B">2. Tinh chỉnh năng lượng Attention trước Softmax (từ lớp Decoder thứ 2):</text>
+  <g id="comer-refine" data-pptx-replace-with="formula" data-pptx-x="80" data-pptx-y="488" data-pptx-width="632" data-pptx-height="54" data-pptx-bounds="80 488 632 54">
+    <metadata type="application/json"><![CDATA[{"latex": "\\hat{E} = E - R", "display": "block", "font_size": 22, "color": "#BF4520", "align": "center"}]]></metadata>
+    <text x="396.0" y="522.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#BF4520">Ê = E − R</text>
+  </g>
+
+  <text x="80" y="566" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E293B">3. Hàm mất mát 2 chiều (BTTR Bidirectional Cross-Entropy):</text>
+  <g id="comer-loss" data-pptx-replace-with="formula" data-pptx-x="80" data-pptx-y="574" data-pptx-width="632" data-pptx-height="68" data-pptx-bounds="80 574 632 68">
+    <metadata type="application/json"><![CDATA[{"latex": "L_{\\mathrm{rec}} = \\frac{1}{2ZL} \\sum_{z} \\sum_{j} \\left( L_{\\rightarrow} + L_{\\leftarrow} \\right)", "display": "block", "font_size": 20, "color": "#1E293B", "align": "center"}]]></metadata>
+    <text x="396.0" y="615.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#1E293B">L_rec = (1 / 2ZL) Σ_z Σ_j (L→ + L←)</text>
+  </g>
+
+  <!-- Right Spec Card -->
+  <rect x="756" y="334" width="468" height="328" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="780" y="366" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#2E5AA8" letter-spacing="1.2">CHI TIẾT KỸ THUẬT &amp; TỐI ƯU</text>
+
+  <rect x="780" y="384" width="420" height="78" rx="8" fill="#F1F5F9"/>
+  <text x="796" y="408" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E293B">Fusion Coverage (Self + Cross)</text>
+  <text x="796" y="430" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">Ghép [cross; self] (2h kênh) → Conv 5×5 (d_c=32) → ReLU</text>
+  <text x="796" y="448" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">→ gán 0 vùng pad → Conv 1×1 → Masked BatchNorm → R.</text>
+
+  <rect x="780" y="476" width="420" height="78" rx="8" fill="#F1F5F9"/>
+  <text x="796" y="500" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E293B">Tối ưu giải mã bằng KV-Cache</text>
+  <text x="796" y="522" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">Cache K/V self-attention + K/V memory ảnh + tổng coverage.</text>
+  <text x="796" y="540" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">Giảm thời gian giải mã trên CPU từ 121s xuống 12,5s (~10×).</text>
+
+  <rect x="780" y="568" width="420" height="74" rx="8" fill="#FEF2EE" stroke="#BF4520" stroke-width="1"/>
+  <text x="796" y="594" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#BF4520">Tham số &amp; Khớp chuẩn gốc</text>
+  <text x="796" y="616" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1E293B">Tổng 6.375.937 tham số (6,38M) · Sai lệch logit ≤ 1,2e-6.</text>
+  <text x="796" y="634" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1E293B">83 unit tests pass (bao gồm che pad &amp; song song = tuần tự).</text>
+
+  <!-- Footer -->
+  <line x1="56" y1="680" x2="1224" y2="680" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="56" y="702" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748B">HMER trên CROHME · So sánh thực nghiệm CoMER Fusion vs PosFormer</text>
+  <text x="1224" y="702" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#475569" text-anchor="end">4 / 11</text>
+</svg>

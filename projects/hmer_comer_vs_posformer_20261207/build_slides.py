@@ -1,0 +1,1218 @@
+import json
+import os
+
+base = "/home/hieu/personal/semeter7/machinelearning/HMER"
+proj = f"{base}/projects/hmer_comer_vs_posformer_20261207"
+out_dir = f"{proj}/svg_output"
+os.makedirs(out_dir, exist_ok=True)
+
+data = json.load(open(f"{proj}/diagrams/chart_data.json"))
+
+# Palette (editorial light + academic navy/burnt-tangerine)
+BG = "#F8FAFC"
+CARD = "#FFFFFF"
+CARD_ALT = "#F1F5F9"
+INK = "#1E293B"
+MUTED = "#475569"
+SOFT = "#64748B"
+RULE = "#CBD5E1"
+RULE_LIGHT = "#E2E8F0"
+ACCENT = "#BF4520"      # CoMER / Focal (burnt-tangerine)
+ACCENT_BG = "#FEF2EE"
+BLUE = "#2E5AA8"        # PosFormer (deep link blue)
+BLUE_BG = "#EFF6FF"
+SAGE = "#7C8F6F"        # loss_rec
+MUSTARD = "#B8915A"     # loss_pos
+GREEN = "#15803D"
+GREEN_BG = "#F0FDF4"
+RED = "#B91C1C"
+RED_BG = "#FEF2F2"
+
+FONT = "Segoe UI, Arial, sans-serif"
+MONO = "Consolas, Courier New, monospace"
+
+
+def esc(s):
+    return (
+        str(s)
+        .replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace('"', "&quot;")
+    )
+
+
+def block_formula(fid, x, y, w, h, latex, preview, font_size=24, color=INK, align="center"):
+    meta = json.dumps(
+        {
+            "latex": latex,
+            "display": "block",
+            "font_size": font_size,
+            "color": color,
+            "align": align,
+        },
+        ensure_ascii=False,
+    )
+    if align == "center":
+        tx = x + w / 2
+        anchor = "middle"
+    elif align == "right":
+        tx = x + w - 8
+        anchor = "end"
+    else:
+        tx = x + 8
+        anchor = "start"
+    ty = y + h / 2 + font_size * 0.35
+    return f"""  <g id="{fid}" data-pptx-replace-with="formula" data-pptx-x="{x}" data-pptx-y="{y}" data-pptx-width="{w}" data-pptx-height="{h}" data-pptx-bounds="{x} {y} {w} {h}">
+    <metadata type="application/json"><![CDATA[{meta}]]></metadata>
+    <text x="{tx}" y="{ty:.1f}" text-anchor="{anchor}" font-family="{FONT}" font-size="{font_size}" fill="{color}">{esc(preview)}</text>
+  </g>"""
+
+
+def slide_shell(page_num, total_pages, eyebrow, title, subtitle, body, extra_defs=""):
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="vi">
+{extra_defs}
+  <rect width="1280" height="720" fill="{BG}"/>
+  <rect x="0" y="0" width="1280" height="5" fill="{ACCENT}"/>
+  <text x="56" y="42" font-family="{MONO}" font-size="11" font-weight="700" fill="{ACCENT}" letter-spacing="1.5">{esc(eyebrow)}</text>
+  <text x="56" y="76" font-family="{FONT}" font-size="28" font-weight="700" fill="{INK}">{esc(title)}</text>
+  <text x="56" y="102" font-family="{FONT}" font-size="14" fill="{MUTED}">{esc(subtitle)}</text>
+  <line x1="56" y1="118" x2="1224" y2="118" stroke="{RULE_LIGHT}" stroke-width="1.5"/>
+{body}
+  <line x1="56" y1="680" x2="1224" y2="680" stroke="{RULE_LIGHT}" stroke-width="1"/>
+  <text x="56" y="702" font-family="{FONT}" font-size="11" fill="{SOFT}">HMER trên CROHME · So sánh thực nghiệm CoMER Fusion vs PosFormer</text>
+  <text x="1224" y="702" font-family="{MONO}" font-size="11" font-weight="700" fill="{MUTED}" text-anchor="end">{page_num} / {total_pages}</text>
+</svg>
+"""
+
+
+def write_slide(filename, content):
+    with open(f"{out_dir}/{filename}", "w", encoding="utf-8") as f:
+        f.write(content)
+
+
+ARROW_DEFS = f"""  <defs>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="{MUTED}"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="{ACCENT}"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="{BLUE}"/>
+    </marker>
+  </defs>"""
+
+TOTAL = 14
+
+# ==============================================================================
+# SLIDE 01: COVER
+# ==============================================================================
+s01 = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="vi">
+  <rect width="1280" height="720" fill="{BG}"/>
+  <rect x="0" y="0" width="1280" height="8" fill="{ACCENT}"/>
+  <rect x="0" y="8" width="1280" height="4" fill="{BLUE}"/>
+
+  <rect x="860" y="60" width="364" height="400" rx="14" fill="{CARD}" stroke="{RULE_LIGHT}" stroke-width="1.5"/>
+  <text x="888" y="98" font-family="{MONO}" font-size="11" font-weight="700" fill="{BLUE}" letter-spacing="1.2">TỔNG QUAN THỰC NGHIỆM</text>
+  <line x1="888" y1="112" x2="1196" y2="112" stroke="{RULE_LIGHT}" stroke-width="1"/>
+
+  <text x="888" y="148" font-family="{FONT}" font-size="13" font-weight="700" fill="{INK}">1. CoMER (Fusion Coverage)</text>
+  <text x="888" y="170" font-family="{FONT}" font-size="12" fill="{MUTED}">• Train từ đầu: 161 epoch (Kaggle T4, fp32)</text>
+  <text x="888" y="190" font-family="{FONT}" font-size="12" fill="{MUTED}">• Best Val (ep 121): 61,46% | TB 3 tập: 60,74%</text>
+
+  <text x="888" y="232" font-family="{FONT}" font-size="13" font-weight="700" fill="{INK}">2. PosFormer (Position Forest + IAC)</text>
+  <text x="888" y="254" font-family="{FONT}" font-size="12" fill="{MUTED}">• Train từ đầu: 180 ep (A100, bf16, KV-cache)</text>
+  <text x="888" y="274" font-family="{FONT}" font-size="12" fill="{MUTED}">• Best Val (ep 172): 55,58% | TB 3 tập: 57,93%</text>
+
+  <text x="888" y="316" font-family="{FONT}" font-size="13" font-weight="700" fill="{INK}">3. Bộ dữ liệu chuẩn CROHME</text>
+  <text x="888" y="338" font-family="{FONT}" font-size="12" fill="{MUTED}">• Train: 8.834 ảnh | Val 2014: 986 ảnh</text>
+  <text x="888" y="358" font-family="{FONT}" font-size="12" fill="{MUTED}">• Test 2016: 1.147 ảnh | Test 2019: 1.199 ảnh</text>
+
+  <rect x="888" y="384" width="308" height="52" rx="8" fill="{ACCENT_BG}" stroke="{ACCENT}" stroke-width="1"/>
+  <text x="904" y="406" font-family="{FONT}" font-size="12" font-weight="700" fill="{ACCENT}">Trọng tâm báo cáo (14 slides)</text>
+  <text x="904" y="424" font-family="{FONT}" font-size="11.5" fill="{INK}">Kiến trúc chi tiết · Kết quả sâu · Lỗi thực tế · Đề xuất</text>
+
+  <rect x="56" y="88" width="290" height="28" rx="14" fill="{ACCENT_BG}" stroke="{ACCENT}" stroke-width="1"/>
+  <text x="201" y="106" font-family="{MONO}" font-size="11" font-weight="700" fill="{ACCENT}" text-anchor="middle">BÁO CÁO KHOA HỌC · HMER 2026</text>
+
+  <text x="56" y="170" font-family="{FONT}" font-size="42" font-weight="700" fill="{INK}">So sánh Thực nghiệm</text>
+  <text x="56" y="224" font-family="{FONT}" font-size="42" font-weight="700" fill="{ACCENT}">CoMER <tspan fill="{INK}">và</tspan> <tspan fill="{BLUE}">PosFormer</tspan></text>
+  <text x="56" y="274" font-family="{FONT}" font-size="24" font-weight="600" fill="{MUTED}">trên bài toán Nhận dạng Công thức Toán viết tay</text>
+
+  <text x="56" y="328" font-family="{FONT}" font-size="15" fill="{MUTED}">Phân tích sâu kiến trúc mạng (ARM, Position Forest, IAC), diễn biến hội tụ theo epoch,</text>
+  <text x="56" y="352" font-family="{FONT}" font-size="15" fill="{MUTED}">kết quả định lượng chi tiết trên CROHME 2014 / 2016 / 2019 và đối chiếu với Paper gốc.</text>
+
+  <rect x="56" y="510" width="272" height="126" rx="10" fill="{CARD}" stroke="{RULE_LIGHT}" stroke-width="1.5"/>
+  <text x="80" y="544" font-family="{MONO}" font-size="11" font-weight="700" fill="{SOFT}">DỮ LIỆU CROHME</text>
+  <text x="80" y="590" font-family="{FONT}" font-size="34" font-weight="700" fill="{INK}">8.834 / 3.332</text>
+  <text x="80" y="618" font-family="{FONT}" font-size="12.5" fill="{MUTED}">Ảnh Train / Tổng mẫu Test (3 tập)</text>
+
+  <rect x="356" y="510" width="272" height="126" rx="10" fill="{CARD}" stroke="{ACCENT}" stroke-width="1.5"/>
+  <text x="380" y="544" font-family="{MONO}" font-size="11" font-weight="700" fill="{ACCENT}">COMER FUSION (BEST)</text>
+  <text x="380" y="590" font-family="{FONT}" font-size="34" font-weight="700" fill="{ACCENT}">61,46%</text>
+  <text x="380" y="618" font-family="{FONT}" font-size="12.5" fill="{MUTED}">Val ExpRate (ep 121) · TB Test 60,74%</text>
+
+  <rect x="656" y="510" width="272" height="126" rx="10" fill="{CARD}" stroke="{BLUE}" stroke-width="1.5"/>
+  <text x="680" y="544" font-family="{MONO}" font-size="11" font-weight="700" fill="{BLUE}">POSFORMER (BEST)</text>
+  <text x="680" y="590" font-family="{FONT}" font-size="34" font-weight="700" fill="{BLUE}">55,58%</text>
+  <text x="680" y="618" font-family="{FONT}" font-size="12.5" fill="{MUTED}">Val Greedy (ep 172) · TB Beam 57,93%</text>
+
+  <rect x="956" y="510" width="268" height="126" rx="10" fill="{CARD}" stroke="{RULE_LIGHT}" stroke-width="1.5"/>
+  <text x="980" y="544" font-family="{MONO}" font-size="11" font-weight="700" fill="{SOFT}">KÍCH THƯỚC SUY LUẬN</text>
+  <text x="980" y="590" font-family="{FONT}" font-size="34" font-weight="700" fill="{INK}">~6,4M</text>
+  <text x="980" y="618" font-family="{FONT}" font-size="12.5" fill="{MUTED}">CoMER 6,38M · PosFormer 6,42M</text>
+
+  <line x1="56" y1="680" x2="1224" y2="680" stroke="{RULE_LIGHT}" stroke-width="1"/>
+  <text x="56" y="702" font-family="{FONT}" font-size="11" fill="{SOFT}">Nguồn dữ liệu: log.csv, metrics.json (CoMER E4), history.json &amp; results.json (PosFormer), PosFormer.pdf</text>
+  <text x="1224" y="702" font-family="{MONO}" font-size="11" font-weight="700" fill="{MUTED}" text-anchor="end">1 / {TOTAL}</text>
+</svg>
+"""
+write_slide("01_cover.svg", s01)
+
+# ==============================================================================
+# SLIDE 02: PROBLEM & CROHME DATASET
+# ==============================================================================
+s02_body = rf"""
+  <rect x="56" y="138" width="564" height="444" rx="10" fill="{CARD}" stroke="{RULE_LIGHT}" stroke-width="1.5"/>
+  <text x="80" y="172" font-family="{MONO}" font-size="11" font-weight="700" fill="{ACCENT}" letter-spacing="1.2">THÁCH THỨC BÀI TOÁN HMER</text>
+
+  <rect x="80" y="192" width="516" height="84" rx="8" fill="{CARD_ALT}"/>
+  <text x="96" y="218" font-family="{FONT}" font-size="14" font-weight="700" fill="{INK}">1. Cấu trúc không gian 2D phức tạp</text>
+  <text x="96" y="242" font-family="{FONT}" font-size="12.5" fill="{MUTED}">Biểu thức như <tspan data-pptx-inline-formula="\frac{{\sqrt{{x^2+1}}}}{{y}}">√(x²+1)/y</tspan> chứa phân số, căn, chỉ số lồng nhau;</text>
+  <text x="96" y="264" font-family="{FONT}" font-size="12.5" fill="{MUTED}">cần ánh xạ từ ảnh 2D sang chuỗi LaTeX 1D đúng cú pháp cây.</text>
+
+  <rect x="80" y="288" width="516" height="84" rx="8" fill="{CARD_ALT}"/>
+  <text x="96" y="314" font-family="{FONT}" font-size="14" font-weight="700" fill="{INK}">2. Bài toán Coverage (Under/Over-parsing)</text>
+  <text x="96" y="336" font-family="{FONT}" font-size="12.5" fill="{MUTED}">Mô hình Attention dễ đọc lặp ký hiệu hoặc bỏ sót vùng ảnh khi</text>
+  <text x="96" y="356" font-family="{FONT}" font-size="12.5" fill="{MUTED}">chuỗi dài (&gt;20 token) nếu không theo dõi lịch sử vùng đã quét.</text>
+
+  <rect x="80" y="384" width="516" height="84" rx="8" fill="{CARD_ALT}"/>
+  <text x="96" y="410" font-family="{FONT}" font-size="14" font-weight="700" fill="{INK}">3. Nhiễu từ Structure Symbols</text>
+  <text x="96" y="432" font-family="{FONT}" font-size="12.5" fill="{MUTED}">Các ký hiệu cấu trúc (^, _, &#123;, &#125;, \limits) không có nét mực trực tiếp</text>
+  <text x="96" y="452" font-family="{FONT}" font-size="12.5" fill="{MUTED}">trên ảnh nhưng vẫn sinh attention, làm nhiễu bản đồ coverage.</text>
+
+  <rect x="80" y="480" width="516" height="84" rx="8" fill="{ACCENT_BG}" stroke="{ACCENT}" stroke-width="1"/>
+  <text x="96" y="506" font-family="{FONT}" font-size="14" font-weight="700" fill="{ACCENT}">4. Biến thiên nét viết tay &amp; dữ liệu ít</text>
+  <text x="96" y="528" font-family="{FONT}" font-size="12.5" fill="{INK}">Chỉ có 8.834 mẫu train (nét trắng nền đen, dày ~3,7 px); dễ sai khi</text>
+  <text x="96" y="548" font-family="{FONT}" font-size="12.5" fill="{INK}">gặp nét mảnh/đậm hoặc biểu thức dài (&gt;50 token chỉ đạt ~9%).</text>
+
+  <rect x="644" y="138" width="580" height="444" rx="10" fill="{CARD}" stroke="{RULE_LIGHT}" stroke-width="1.5"/>
+  <text x="668" y="172" font-family="{MONO}" font-size="11" font-weight="700" fill="{BLUE}" letter-spacing="1.2">THỐNG KÊ BỘ DỮ LIỆU CROHME (data/crohme)</text>
+
+  <rect x="668" y="192" width="532" height="36" rx="4" fill="{INK}"/>
+  <text x="684" y="215" font-family="{FONT}" font-size="12" font-weight="700" fill="#FFFFFF">Split</text>
+  <text x="790" y="215" font-family="{FONT}" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">Số mẫu</text>
+  <text x="900" y="215" font-family="{FONT}" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">H tv (max)</text>
+  <text x="1020" y="215" font-family="{FONT}" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">W tv (max)</text>
+  <text x="1184" y="215" font-family="{FONT}" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">Len tv / max</text>
+
+  <rect x="668" y="232" width="532" height="40" fill="{CARD_ALT}"/>
+  <text x="684" y="257" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{INK}">Train</text>
+  <text x="790" y="257" font-family="{MONO}" font-size="12.5" fill="{INK}" text-anchor="end">8.834</text>
+  <text x="900" y="257" font-family="{MONO}" font-size="12.5" fill="{MUTED}" text-anchor="end">93 (481)</text>
+  <text x="1020" y="257" font-family="{MONO}" font-size="12.5" fill="{MUTED}" text-anchor="end">268 (2116)</text>
+  <text x="1184" y="257" font-family="{MONO}" font-size="12.5" fill="{MUTED}" text-anchor="end">13 / 97</text>
+
+  <rect x="668" y="274" width="532" height="40" fill="{CARD}"/>
+  <text x="684" y="299" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{BLUE}">CROHME 2014</text>
+  <text x="790" y="299" font-family="{MONO}" font-size="12.5" fill="{INK}" text-anchor="end">986</text>
+  <text x="900" y="299" font-family="{MONO}" font-size="12.5" fill="{MUTED}" text-anchor="end">94 (311)</text>
+  <text x="1020" y="299" font-family="{MONO}" font-size="12.5" fill="{MUTED}" text-anchor="end">256 (1734)</text>
+  <text x="1184" y="299" font-family="{MONO}" font-size="12.5" fill="{MUTED}" text-anchor="end">13 / 204</text>
+
+  <rect x="668" y="316" width="532" height="40" fill="{CARD_ALT}"/>
+  <text x="684" y="341" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{INK}">CROHME 2016</text>
+  <text x="790" y="341" font-family="{MONO}" font-size="12.5" fill="{INK}" text-anchor="end">1.147</text>
+  <text x="900" y="341" font-family="{MONO}" font-size="12.5" fill="{MUTED}" text-anchor="end">96 (297)</text>
+  <text x="1020" y="341" font-family="{MONO}" font-size="12.5" fill="{MUTED}" text-anchor="end">276 (1399)</text>
+  <text x="1184" y="341" font-family="{MONO}" font-size="12.5" fill="{MUTED}" text-anchor="end">14 / 113</text>
+
+  <rect x="668" y="358" width="532" height="40" fill="{CARD}"/>
+  <text x="684" y="383" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{INK}">CROHME 2019</text>
+  <text x="790" y="383" font-family="{MONO}" font-size="12.5" fill="{INK}" text-anchor="end">1.199</text>
+  <text x="900" y="383" font-family="{MONO}" font-size="12.5" fill="{MUTED}" text-anchor="end">100 (443)</text>
+  <text x="1020" y="383" font-family="{MONO}" font-size="12.5" fill="{MUTED}" text-anchor="end">301 (1480)</text>
+  <text x="1184" y="383" font-family="{MONO}" font-size="12.5" fill="{MUTED}" text-anchor="end">14 / 90</text>
+
+  <rect x="668" y="416" width="532" height="148" rx="8" fill="{BLUE_BG}" stroke="{BLUE}" stroke-width="1"/>
+  <text x="684" y="442" font-family="{FONT}" font-size="13" font-weight="700" fill="{BLUE}">Chi tiết tiền xử lý &amp; Từ điển</text>
+  <text x="684" y="466" font-family="{FONT}" font-size="12.5" fill="{INK}">• Ảnh BMP 8-bit nhị phân &#123;0, 255&#125;, nét trắng trên nền đen, lề ~12 px.</text>
+  <text x="684" y="488" font-family="{FONT}" font-size="12.5" fill="{INK}">• CoMER dùng dictionary.txt cố định (113 token, gồm \Pi không có ở train).</text>
+  <text x="684" y="510" font-family="{FONT}" font-size="12.5" fill="{INK}">• PosFormer dựng vocab từ tập train (112 token: 109 ký hiệu + 3 special).</text>
+  <text x="684" y="532" font-family="{FONT}" font-size="12.5" fill="{INK}">• Phân bố độ dài 2014: 400 (≤10), 287 (11–20), 274 (21–50), 25 (&gt;50).</text>
+
+  <rect x="56" y="600" width="1168" height="62" rx="8" fill="{CARD}" stroke="{RULE_LIGHT}" stroke-width="1.5"/>
+  <text x="80" y="627" font-family="{FONT}" font-size="13" font-weight="700" fill="{INK}">Tiêu chí đánh giá chuẩn:</text>
+  <text x="255" y="627" font-family="{FONT}" font-size="13" fill="{MUTED}">ExpRate (%) — tỉ lệ khớp chính xác hoàn toàn chuỗi LaTeX; kèm các mức ≤1, ≤2, ≤3 lỗi (edit distance) và Token Error Rate (TER).</text>
+  <text x="80" y="648" font-family="{FONT}" font-size="12.5" fill="{SOFT}">Checkpoint tốt nhất của cả hai mô hình được chọn trên CROHME 2014 (986 ảnh), sau đó kiểm thử độc lập trên CROHME 2016 và 2019.</text>
+"""
+write_slide("02_problem_and_dataset.svg", slide_shell(2, TOTAL, "01 · ĐẶT VẤN ĐỀ & DỮ LIỆU", "Bài toán HMER & Bộ dữ liệu CROHME", "Thách thức nhận dạng cấu trúc toán học 2D và phân bố tập dữ liệu thực nghiệm", s02_body))
+
+# ==============================================================================
+# SLIDE 03: REAL CROHME EXAMPLES
+# ==============================================================================
+s03_body = f"""
+  <rect x="56" y="138" width="274" height="432" rx="10" fill="{CARD}" stroke="{GREEN}" stroke-width="1.5"/>
+  <rect x="74" y="156" width="106" height="24" rx="12" fill="{GREEN_BG}"/>
+  <text x="127" y="172" font-family="{MONO}" font-size="10.5" font-weight="700" fill="{GREEN}" text-anchor="middle">ĐƠN GIẢN · ĐÚNG</text>
+  <text x="312" y="172" font-family="{MONO}" font-size="10.5" fill="{SOFT}" text-anchor="end">27_em_120</text>
+  <rect x="74" y="192" width="238" height="144" rx="8" fill="#FFFFFF" stroke="{RULE_LIGHT}" stroke-width="1"/>
+  <image href="../images/ex_simple_27_em_120.png" x="86" y="204" width="214" height="120" preserveAspectRatio="xMidYMid meet"/>
+  <text x="74" y="362" font-family="{MONO}" font-size="10.5" font-weight="700" fill="{MUTED}">GROUND TRUTH:</text>
+{block_formula("ex1-gt", 74, 370, 238, 66, r"\sqrt{15}", "√15", font_size=24, color=INK, align="center")}
+  <line x1="74" y1="448" x2="312" y2="448" stroke="{RULE_LIGHT}" stroke-width="1"/>
+  <text x="74" y="472" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{GREEN}">CoMER: Đúng (ED = 0)</text>
+  <text x="74" y="494" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{BLUE}">PosFormer: Đúng (ED = 0)</text>
+  <text x="74" y="518" font-family="{FONT}" font-size="12" fill="{MUTED}">• Độ dài: 5 token (69×65 px).</text>
+  <text x="74" y="540" font-family="{FONT}" font-size="12" fill="{MUTED}">• Nhóm ≤10: CoMER 72,8% | PF 71,5%.</text>
+
+  <rect x="354" y="138" width="274" height="432" rx="10" fill="{CARD}" stroke="{GREEN}" stroke-width="1.5"/>
+  <rect x="372" y="156" width="112" height="24" rx="12" fill="{GREEN_BG}"/>
+  <text x="428" y="172" font-family="{MONO}" font-size="10.5" font-weight="700" fill="{GREEN}" text-anchor="middle">TÍCH PHÂN · ĐÚNG</text>
+  <text x="610" y="172" font-family="{MONO}" font-size="10.5" fill="{SOFT}" text-anchor="end">RIT_2014_228</text>
+  <rect x="372" y="192" width="238" height="144" rx="8" fill="#FFFFFF" stroke="{RULE_LIGHT}" stroke-width="1"/>
+  <image href="../images/ex_nested_RIT_2014_228.png" x="384" y="204" width="214" height="120" preserveAspectRatio="xMidYMid meet"/>
+  <text x="372" y="362" font-family="{MONO}" font-size="10.5" font-weight="700" fill="{MUTED}">GROUND TRUTH:</text>
+{block_formula("ex2-gt", 372, 370, 238, 66, r"\int u^8 \frac{du}{12}", "∫ u⁸ (du / 12)", font_size=22, color=INK, align="center")}
+  <line x1="372" y1="448" x2="610" y2="448" stroke="{RULE_LIGHT}" stroke-width="1"/>
+  <text x="372" y="472" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{GREEN}">CoMER: Đúng (ED = 0)</text>
+  <text x="372" y="494" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{BLUE}">PosFormer: Đúng (ED = 0)</text>
+  <text x="372" y="518" font-family="{FONT}" font-size="12" fill="{MUTED}">• Độ dài: 12 token (145×106 px).</text>
+  <text x="372" y="540" font-family="{FONT}" font-size="12" fill="{MUTED}">• Cả 2 xử lý tốt tích phân + phân số.</text>
+
+  <rect x="652" y="138" width="274" height="432" rx="10" fill="{CARD}" stroke="{BLUE}" stroke-width="1.5"/>
+  <rect x="670" y="156" width="120" height="24" rx="12" fill="{BLUE_BG}"/>
+  <text x="730" y="172" font-family="{MONO}" font-size="10.5" font-weight="700" fill="{BLUE}" text-anchor="middle">MŨ LỒNG · ĐÚNG</text>
+  <text x="908" y="172" font-family="{MONO}" font-size="10.5" fill="{SOFT}" text-anchor="end">513_em_311</text>
+  <rect x="670" y="192" width="238" height="144" rx="8" fill="#FFFFFF" stroke="{RULE_LIGHT}" stroke-width="1"/>
+  <image href="../images/ex_nested_513_em_311.png" x="682" y="204" width="214" height="120" preserveAspectRatio="xMidYMid meet"/>
+  <text x="670" y="362" font-family="{MONO}" font-size="10.5" font-weight="700" fill="{MUTED}">GROUND TRUTH:</text>
+{block_formula("ex3-gt", 670, 370, 238, 66, r"10^{\frac{1}{10}}", "10^(1/10)", font_size=24, color=INK, align="center")}
+  <line x1="670" y1="448" x2="908" y2="448" stroke="{RULE_LIGHT}" stroke-width="1"/>
+  <text x="670" y="472" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{GREEN}">CoMER: Đúng (ED = 0)</text>
+  <text x="670" y="494" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{RED}">PosFormer: Sai 1 token (ED = 1)</text>
+  <text x="670" y="518" font-family="{FONT}" font-size="12" fill="{INK}">• Nhầm 0 → <tspan font-weight="700" fill="{RED}">n</tspan> ở mẫu số (1/(1n)).</text>
+  <text x="670" y="540" font-family="{FONT}" font-size="12" fill="{MUTED}">• Đúng cấu trúc mũ lồng (121×139 px).</text>
+
+  <rect x="950" y="138" width="274" height="432" rx="10" fill="{CARD}" stroke="{RED}" stroke-width="1.5"/>
+  <rect x="968" y="156" width="124" height="24" rx="12" fill="{RED_BG}"/>
+  <text x="1030" y="172" font-family="{MONO}" font-size="10.5" font-weight="700" fill="{RED}" text-anchor="middle">CA LỖI · ED = 2</text>
+  <text x="1206" y="172" font-family="{MONO}" font-size="10.5" fill="{SOFT}" text-anchor="end">RIT_2014_101</text>
+  <rect x="968" y="192" width="238" height="144" rx="8" fill="#FFFFFF" stroke="{RULE_LIGHT}" stroke-width="1"/>
+  <image href="../images/ex_error_RIT_2014_101.png" x="980" y="204" width="214" height="120" preserveAspectRatio="xMidYMid meet"/>
+  <text x="968" y="362" font-family="{MONO}" font-size="10.5" font-weight="700" fill="{MUTED}">GROUND TRUTH:</text>
+{block_formula("ex4-gt", 968, 370, 238, 66, r"\frac{1}{2}\left(1-\sqrt{\frac{\gamma}{1+\gamma_0}}\right)", "1/2 (1 - √(γ / (1 + γ₀)))", font_size=18, color=INK, align="center")}
+  <line x1="968" y1="448" x2="1206" y2="448" stroke="{RULE_LIGHT}" stroke-width="1"/>
+  <text x="968" y="472" font-family="{FONT}" font-size="12" font-weight="700" fill="{RED}">CoMER (ED = 3): <tspan font-weight="400" fill="{INK}">γ → 8, thiếu &#125;</tspan></text>
+  <text x="968" y="494" font-family="{FONT}" font-size="12" font-weight="700" fill="{BLUE}">PosFormer (ED = 2): <tspan font-weight="400" fill="{INK}">ít lỗi hơn!</tspan></text>
+  <text x="968" y="518" font-family="{FONT}" font-size="12" fill="{INK}">• Đúng γ tử số; nhầm γ₀ → <tspan font-weight="700" fill="{RED}">f₀</tspan>, thiếu &#125;.</text>
+  <text x="968" y="540" font-family="{FONT}" font-size="12" fill="{MUTED}">• ~3% dự đoán mất cân bằng &#123;&#125;.</text>
+
+  <rect x="56" y="590" width="1168" height="72" rx="8" fill="{ACCENT_BG}" stroke="{ACCENT}" stroke-width="1"/>
+  <text x="80" y="618" font-family="{FONT}" font-size="13.5" font-weight="700" fill="{ACCENT}">Phân tích theo độ dài chuỗi trên CoMER (CROHME 2014 / 2016 / 2019):</text>
+  <text x="80" y="644" font-family="{FONT}" font-size="13" fill="{INK}">• ≤10 token: <tspan font-weight="700">72,75% / 74,82% / 77,26%</tspan>   |   11–20 token: <tspan font-weight="700">62,02% / 57,01% / 64,85%</tspan>   |   21–50 token: <tspan font-weight="700">49,27% / 48,58% / 40,64%</tspan>   |   &gt;50 token: <tspan font-weight="700" fill="{RED}">8,00% / 10,26% / 9,09%</tspan></text>
+"""
+write_slide("03_crohme_examples.svg", slide_shell(3, TOTAL, "02 · VÍ DỤ THỰC TẾ CROHME", "Mẫu ảnh CROHME 2014 & Phân tích ca đúng / sai", "4 mẫu ảnh thực tế (nét đen trên nền trắng) minh họa từ biểu thức đơn giản đến cấu trúc lồng sâu", s03_body))
+
+# ==============================================================================
+# SLIDE 04: CoMER ARCHITECTURE DIAGRAM (diagram-design/type-architecture.md)
+# ==============================================================================
+s04_body = f"""
+  <!-- Zone 1: Visual Encoder -->
+  <rect x="56" y="136" width="536" height="220" rx="8" fill="{CARD}" stroke="{RULE}" stroke-width="1.2"/>
+  <rect x="72" y="128" width="160" height="16" rx="3" fill="{BG}"/>
+  <text x="152" y="140" font-family="{MONO}" font-size="10" font-weight="700" fill="{SOFT}" text-anchor="middle" letter-spacing="1.2">VISUAL ENCODER</text>
+
+  <!-- Zone 2: Transformer Decoder (3 layers) -->
+  <rect x="616" y="136" width="608" height="220" rx="8" fill="{CARD}" stroke="{ACCENT}" stroke-width="1.2"/>
+  <rect x="632" y="128" width="230" height="16" rx="3" fill="{BG}"/>
+  <text x="747" y="140" font-family="{MONO}" font-size="10" font-weight="700" fill="{ACCENT}" text-anchor="middle" letter-spacing="1.2">TRANSFORMER DECODER (3 LỚP)</text>
+
+  <!-- Zone 3: Internal ARM Pipeline -->
+  <rect x="56" y="384" width="1168" height="278" rx="8" fill="{CARD}" stroke="{BLUE}" stroke-width="1.2"/>
+  <rect x="72" y="376" width="340" height="16" rx="3" fill="{BG}"/>
+  <text x="242" y="388" font-family="{MONO}" font-size="10" font-weight="700" fill="{BLUE}" text-anchor="middle" letter-spacing="1.2">LUỒNG BÊN TRONG ARM (FUSION COVERAGE)</text>
+
+  <!-- Connectors drawn BEFORE boxes (z-order) -->
+  <!-- Top row arrows -->
+  <line x1="168" y1="226" x2="196" y2="226" stroke="{MUTED}" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+  <line x1="296" y1="226" x2="324" y2="226" stroke="{MUTED}" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+  <line x1="444" y1="226" x2="472" y2="226" stroke="{MUTED}" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+  <line x1="572" y1="226" x2="640" y2="226" stroke="{ACCENT}" stroke-width="1.8" marker-end="url(#arr-accent)"/>
+  <line x1="772" y1="226" x2="804" y2="226" stroke="{MUTED}" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+  <line x1="948" y1="226" x2="980" y2="226" stroke="{MUTED}" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+  <line x1="1076" y1="226" x2="1104" y2="226" stroke="{MUTED}" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+  <!-- Orthogonal connector from Cross-Attn+ARM down to ARM detail zone -->
+  <path d="M 876,268 V 370 H 128 V 418" fill="none" stroke="{ACCENT}" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-accent)"/>
+
+  <!-- Top Row Nodes: Encoder -->
+  <rect x="72" y="184" width="96" height="84" rx="6" fill="{CARD_ALT}" stroke="{RULE}" stroke-width="1"/>
+  <text x="120" y="212" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}" text-anchor="middle">Ảnh xám</text>
+  <text x="120" y="232" font-family="{MONO}" font-size="10" fill="{MUTED}" text-anchor="middle">[B, 1, H, W]</text>
+  <text x="120" y="252" font-family="{FONT}" font-size="10" fill="{SOFT}" text-anchor="middle">Nét trắng/đen</text>
+
+  <rect x="196" y="184" width="100" height="84" rx="6" fill="{CARD_ALT}" stroke="{RULE}" stroke-width="1"/>
+  <text x="246" y="210" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}" text-anchor="middle">Stem</text>
+  <text x="246" y="230" font-family="{MONO}" font-size="10" fill="{MUTED}" text-anchor="middle">Conv7×7/2</text>
+  <text x="246" y="248" font-family="{MONO}" font-size="10" fill="{SOFT}" text-anchor="middle">BN+MaxPool</text>
+
+  <rect x="324" y="184" width="120" height="84" rx="6" fill="{CARD_ALT}" stroke="{RULE}" stroke-width="1"/>
+  <text x="384" y="208" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}" text-anchor="middle">3× DenseBlock</text>
+  <text x="384" y="228" font-family="{MONO}" font-size="10" fill="{MUTED}" text-anchor="middle">16 bottle, k=24</text>
+  <text x="384" y="248" font-family="{MONO}" font-size="10" fill="{SOFT}" text-anchor="middle">+Trans (θ=0.5)</text>
+
+  <rect x="472" y="184" width="100" height="84" rx="6" fill="{BLUE_BG}" stroke="{BLUE}" stroke-width="1.2"/>
+  <text x="522" y="208" font-family="{FONT}" font-size="12" font-weight="700" fill="{BLUE}" text-anchor="middle">Conv1×1+PE</text>
+  <text x="522" y="228" font-family="{MONO}" font-size="9.5" fill="{INK}" text-anchor="middle">[B,H/16,W/16,</text>
+  <text x="522" y="244" font-family="{MONO}" font-size="9.5" fill="{INK}" text-anchor="middle">256] + 2D PE</text>
+
+  <!-- Tensor label on bridge arrow -->
+  <rect x="576" y="200" width="60" height="18" rx="3" fill="{BG}"/>
+  <text x="606" y="213" font-family="{MONO}" font-size="9.5" font-weight="700" fill="{ACCENT}" text-anchor="middle">Memory</text>
+
+  <!-- Top Row Nodes: Decoder -->
+  <rect x="640" y="184" width="132" height="84" rx="6" fill="{CARD_ALT}" stroke="{RULE}" stroke-width="1"/>
+  <text x="706" y="208" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}" text-anchor="middle">Masked Self-Attn</text>
+  <text x="706" y="228" font-family="{MONO}" font-size="10" fill="{MUTED}" text-anchor="middle">[2B, T, 256]</text>
+  <text x="706" y="248" font-family="{FONT}" font-size="10" fill="{SOFT}" text-anchor="middle">nhead=8 (L2R+R2L)</text>
+
+  <rect x="804" y="184" width="144" height="84" rx="6" fill="{ACCENT_BG}" stroke="{ACCENT}" stroke-width="1.8"/>
+  <text x="876" y="210" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{ACCENT}" text-anchor="middle">Cross-Attn + ARM</text>
+  <text x="876" y="230" font-family="{MONO}" font-size="10" fill="{INK}" text-anchor="middle">Từ lớp 2 trở đi</text>
+  <text x="876" y="248" font-family="{FONT}" font-size="10" fill="{MUTED}" text-anchor="middle">Chia sẻ trọng số ARM</text>
+
+  <rect x="980" y="184" width="96" height="84" rx="6" fill="{CARD_ALT}" stroke="{RULE}" stroke-width="1"/>
+  <text x="1028" y="212" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}" text-anchor="middle">FFN</text>
+  <text x="1028" y="232" font-family="{MONO}" font-size="10" fill="{MUTED}" text-anchor="middle">dim_ff=1024</text>
+  <text x="1028" y="252" font-family="{FONT}" font-size="10" fill="{SOFT}" text-anchor="middle">drop=0.3</text>
+
+  <rect x="1104" y="184" width="102" height="84" rx="6" fill="{INK}"/>
+  <text x="1155" y="210" font-family="{FONT}" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Linear +</text>
+  <text x="1155" y="228" font-family="{FONT}" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Softmax</text>
+  <text x="1155" y="250" font-family="{MONO}" font-size="10" fill="#FED7AA" text-anchor="middle">113 vocab</text>
+
+  <!-- Bidirectional L2R/R2L note inside Encoder/Decoder -->
+  <rect x="72" y="286" width="500" height="52" rx="6" fill="{CARD_ALT}"/>
+  <text x="88" y="308" font-family="{FONT}" font-size="11.5" font-weight="700" fill="{INK}">Thông số Encoder:</text>
+  <text x="212" y="308" font-family="{FONT}" font-size="11.5" fill="{MUTED}">48 → 432 → 216 → 600 → 300 → 684 → Conv1×1 (256 kênh), dropout=0.2</text>
+  <text x="88" y="326" font-family="{FONT}" font-size="11.5" fill="{SOFT}">Giảm độ phân giải không gian 16× (H/16 × W/16), chuẩn hóa LayerNorm sau 2D PE.</text>
+
+  <rect x="640" y="286" width="566" height="52" rx="6" fill="{ACCENT_BG}"/>
+  <text x="656" y="308" font-family="{FONT}" font-size="11.5" font-weight="700" fill="{ACCENT}">Huấn luyện 2 chiều L2R + R2L [2B, T, 256]:</text>
+  <text x="936" y="308" font-family="{FONT}" font-size="11.5" fill="{INK}">Ghép chuỗi xuôi &amp; ngược vào cùng batch;</text>
+  <text x="656" y="326" font-family="{FONT}" font-size="11.5" fill="{INK}">Khi test dùng Approximate Joint Search (beam=10, KV-cache) chấm lại hai chiều.</text>
+
+  <!-- Bottom Row: Internal ARM Flow (10 steps) -->
+  <!-- Arrows first -->
+  <line x1="176" y1="454" x2="200" y2="454" stroke="{MUTED}" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+  <line x1="300" y1="454" x2="324" y2="454" stroke="{MUTED}" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+  <line x1="436" y1="454" x2="460" y2="454" stroke="{MUTED}" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+  <line x1="564" y1="454" x2="588" y2="454" stroke="{MUTED}" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+  <line x1="704" y1="454" x2="728" y2="454" stroke="{MUTED}" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+  <line x1="836" y1="454" x2="860" y2="454" stroke="{MUTED}" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+  <line x1="976" y1="454" x2="1000" y2="454" stroke="{MUTED}" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+  <line x1="1104" y1="454" x2="1126" y2="454" stroke="{ACCENT}" stroke-width="1.8" marker-end="url(#arr-accent)"/>
+
+  <!-- ARM Step Boxes -->
+  <rect x="80" y="420" width="96" height="68" rx="6" fill="{CARD_ALT}" stroke="{RULE}" stroke-width="1"/>
+  <text x="128" y="446" font-family="{MONO}" font-size="11" font-weight="700" fill="{INK}" text-anchor="middle">E (Raw)</text>
+  <text x="128" y="466" font-family="{FONT}" font-size="10.5" fill="{MUTED}" text-anchor="middle">Q·Kᵀ / √d_k</text>
+
+  <rect x="200" y="420" width="100" height="68" rx="6" fill="{CARD_ALT}" stroke="{RULE}" stroke-width="1"/>
+  <text x="250" y="446" font-family="{MONO}" font-size="11" font-weight="700" fill="{INK}" text-anchor="middle">Softmax</text>
+  <text x="250" y="466" font-family="{MONO}" font-size="10.5" fill="{MUTED}" text-anchor="middle">→ A (mask)</text>
+
+  <rect x="324" y="420" width="112" height="68" rx="6" fill="{BLUE_BG}" stroke="{BLUE}" stroke-width="1.2"/>
+  <text x="380" y="444" font-family="{MONO}" font-size="10.5" font-weight="700" fill="{BLUE}" text-anchor="middle">Excl. Cumsum</text>
+  <text x="380" y="464" font-family="{MONO}" font-size="10" fill="{INK}" text-anchor="middle">C = Σ(i&lt;t) A</text>
+
+  <rect x="460" y="420" width="104" height="68" rx="6" fill="{CARD_ALT}" stroke="{RULE}" stroke-width="1"/>
+  <text x="512" y="444" font-family="{FONT}" font-size="11" font-weight="700" fill="{INK}" text-anchor="middle">Reshape 2D</text>
+  <text x="512" y="464" font-family="{MONO}" font-size="9.5" fill="{MUTED}" text-anchor="middle">[cross; self] 2h</text>
+
+  <rect x="588" y="420" width="116" height="68" rx="6" fill="{CARD_ALT}" stroke="{RULE}" stroke-width="1"/>
+  <text x="646" y="444" font-family="{MONO}" font-size="11" font-weight="700" fill="{INK}" text-anchor="middle">Conv5×5+ReLU</text>
+  <text x="646" y="464" font-family="{MONO}" font-size="10" fill="{MUTED}" text-anchor="middle">d_c=32 (pad=0)</text>
+
+  <rect x="728" y="420" width="108" height="68" rx="6" fill="{CARD_ALT}" stroke="{RULE}" stroke-width="1"/>
+  <text x="782" y="444" font-family="{MONO}" font-size="11" font-weight="700" fill="{INK}" text-anchor="middle">Conv1×1 (Lin)</text>
+  <text x="782" y="464" font-family="{MONO}" font-size="10" fill="{MUTED}" text-anchor="middle">d_c → h heads</text>
+
+  <rect x="860" y="420" width="116" height="68" rx="6" fill="{CARD_ALT}" stroke="{RULE}" stroke-width="1"/>
+  <text x="918" y="444" font-family="{MONO}" font-size="11" font-weight="700" fill="{INK}" text-anchor="middle">Masked BN</text>
+  <text x="918" y="464" font-family="{FONT}" font-size="10" fill="{MUTED}" text-anchor="middle">chỉ ô không pad</text>
+
+  <rect x="1000" y="420" width="104" height="68" rx="6" fill="{ACCENT_BG}" stroke="{ACCENT}" stroke-width="1.2"/>
+  <text x="1052" y="444" font-family="{MONO}" font-size="11" font-weight="700" fill="{ACCENT}" text-anchor="middle">R → Ê = E − R</text>
+  <text x="1052" y="464" font-family="{FONT}" font-size="10" fill="{INK}" text-anchor="middle">Trừ năng lượng</text>
+
+  <rect x="1126" y="420" width="80" height="68" rx="6" fill="{ACCENT}"/>
+  <text x="1166" y="448" font-family="{MONO}" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Softmax</text>
+  <text x="1166" y="466" font-family="{MONO}" font-size="10.5" fill="#FFE4D6" text-anchor="middle">→ Ã</text>
+
+  <!-- ARM bottom summary strip -->
+  <rect x="80" y="512" width="1126" height="128" rx="8" fill="{CARD_ALT}"/>
+  <text x="100" y="538" font-family="{FONT}" font-size="13" font-weight="700" fill="{INK}">Ý nghĩa thiết kế bên trong CoMER Fusion:</text>
+  <text x="100" y="562" font-family="{FONT}" font-size="12.5" fill="{MUTED}">• <tspan font-weight="700" fill="{INK}">Fusion [cross; self]:</tspan> kết hợp lịch sử attention của cả bản thân lớp hiện tại và lớp trước đó (2h = 16 kênh), giúp ngữ cảnh phủ không gian đầy đủ hơn.</text>
+  <text x="100" y="586" font-family="{FONT}" font-size="12.5" fill="{MUTED}">• <tspan font-weight="700" fill="{INK}">Che vùng pad nghiêm ngặt:</tspan> đặt R = 0 tại vùng pad và tính thống kê BatchNorm chỉ trên ô ảnh thật, đảm bảo không rò rỉ thông tin padding.</text>
+  <text x="100" y="610" font-family="{FONT}" font-size="12.5" fill="{MUTED}">• <tspan font-weight="700" fill="{INK}">Quy mô gọn:</tspan> Tổng <tspan font-weight="700" fill="{ACCENT}">6.375.937 tham số (6,38M)</tspan> · Giải mã với KV-cache giảm thời gian CPU từ 121s xuống 12,5s (~10×).</text>
+"""
+write_slide("04_arch_comer_diagram.svg", slide_shell(4, TOTAL, "03 · KIẾN TRÚC COMER (SƠ ĐỒ)", "Sơ đồ Kiến trúc Chi tiết CoMER & Luồng ARM", "Từ ảnh xám [B,1,H,W] qua DenseNet-B, Transformer Decoder 3 lớp và chi tiết luồng Fusion ARM", s04_body, ARROW_DEFS))
+
+# ==============================================================================
+# SLIDE 05: PosFormer ARCHITECTURE DIAGRAM (diagram-design/type-architecture.md)
+# ==============================================================================
+s05_body = f"""
+  <!-- Zone 1: Shared Backbone -->
+  <rect x="56" y="136" width="260" height="328" rx="8" fill="{CARD}" stroke="{RULE}" stroke-width="1.2"/>
+  <rect x="72" y="128" width="170" height="16" rx="3" fill="{BG}"/>
+  <text x="157" y="140" font-family="{MONO}" font-size="10" font-weight="700" fill="{SOFT}" text-anchor="middle" letter-spacing="1.2">SHARED BACKBONE</text>
+
+  <!-- Zone 2: Recognition Branch (Top) -->
+  <rect x="340" y="136" width="884" height="156" rx="8" fill="{CARD}" stroke="{ACCENT}" stroke-width="1.2"/>
+  <rect x="356" y="128" width="250" height="16" rx="3" fill="{BG}"/>
+  <text x="481" y="140" font-family="{MONO}" font-size="10" font-weight="700" fill="{ACCENT}" text-anchor="middle" letter-spacing="1.2">NHÁNH 1: RECOGNITION (TRAIN + INFER)</text>
+
+  <!-- Zone 3: Position Forest Branch (Middle) -->
+  <rect x="340" y="308" width="884" height="156" rx="8" fill="{CARD}" stroke="{BLUE}" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <rect x="356" y="300" width="330" height="16" rx="3" fill="{BG}"/>
+  <text x="521" y="312" font-family="{MONO}" font-size="10" font-weight="700" fill="{BLUE}" text-anchor="middle" letter-spacing="1.2">NHÁNH 2: POSITION FOREST (CHỈ KHI TRAIN)</text>
+
+  <!-- Zone 4: IAC Gate inside ARM -->
+  <rect x="56" y="484" width="1168" height="178" rx="8" fill="{CARD}" stroke="{ACCENT}" stroke-width="1.2"/>
+  <rect x="72" y="476" width="380" height="16" rx="3" fill="{BG}"/>
+  <text x="262" y="488" font-family="{MONO}" font-size="10" font-weight="700" fill="{ACCENT}" text-anchor="middle" letter-spacing="1.2">CỔNG IAC (IMPLICIT ATTENTION CORRECTION) TRONG ARM</text>
+
+  <!-- Orthogonal Connectors BEFORE boxes -->
+  <!-- Backbone vertical -->
+  <line x1="186" y1="224" x2="186" y2="256" stroke="{MUTED}" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+  <line x1="186" y1="326" x2="186" y2="358" stroke="{MUTED}" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+  <!-- Memory to Rec Decoder & PF Decoder (routed cleanly around embedding boxes) -->
+  <path d="M 288,386 H 300 Q 308,386 308,378 V 160 Q 308,152 316,152 H 708 Q 716,152 716,160 V 168" fill="none" stroke="{ACCENT}" stroke-width="1.6" marker-end="url(#arr-accent)"/>
+  <path d="M 288,406 H 300 Q 308,406 308,414 V 444 Q 308,452 316,452 H 708 Q 716,452 716,444 V 432" fill="none" stroke="{BLUE}" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <!-- Rec branch horizontal -->
+  <line x1="564" y1="214" x2="612" y2="214" stroke="{MUTED}" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+  <line x1="820" y1="214" x2="868" y2="214" stroke="{MUTED}" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+  <line x1="1028" y1="214" x2="1076" y2="214" stroke="{ACCENT}" stroke-width="1.5" marker-end="url(#arr-accent)"/>
+  <!-- PF branch horizontal -->
+  <line x1="484" y1="386" x2="512" y2="386" stroke="{BLUE}" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <line x1="596" y1="386" x2="612" y2="386" stroke="{BLUE}" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <!-- Shared weights vertical dashed between decoders -->
+  <line x1="716" y1="262" x2="716" y2="340" stroke="{MUTED}" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <!-- PF Decoder to 2 heads -->
+  <path d="M 820,386 H 844 V 358 H 868" fill="none" stroke="{BLUE}" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <path d="M 844,386 V 418 H 868" fill="none" stroke="{BLUE}" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <!-- 2 heads to L_pos -->
+  <path d="M 1036,358 H 1056 V 386 H 1076" fill="none" stroke="{BLUE}" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <path d="M 1036,418 H 1056 V 386" fill="none" stroke="{BLUE}" stroke-width="1.5"/>
+
+  <!-- Backbone Nodes -->
+  <rect x="84" y="160" width="204" height="64" rx="6" fill="{CARD_ALT}" stroke="{RULE}" stroke-width="1"/>
+  <text x="186" y="186" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{INK}" text-anchor="middle">Ảnh xám [B, 1, H, W]</text>
+  <text x="186" y="206" font-family="{MONO}" font-size="10" fill="{MUTED}" text-anchor="middle">Scale aug [0.7, 1.4]</text>
+
+  <rect x="84" y="256" width="204" height="70" rx="6" fill="{CARD_ALT}" stroke="{RULE}" stroke-width="1"/>
+  <text x="186" y="284" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{INK}" text-anchor="middle">DenseNet-B Encoder</text>
+  <text x="186" y="304" font-family="{MONO}" font-size="10" fill="{MUTED}" text-anchor="middle">k=24, 3×16, θ=0.5</text>
+
+  <rect x="84" y="358" width="204" height="76" rx="6" fill="{BLUE_BG}" stroke="{BLUE}" stroke-width="1.2"/>
+  <text x="186" y="384" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{BLUE}" text-anchor="middle">Conv1×1 + 2D PE</text>
+  <text x="186" y="404" font-family="{MONO}" font-size="10" fill="{INK}" text-anchor="middle">[B, H/16, W/16, 256]</text>
+  <text x="186" y="422" font-family="{FONT}" font-size="10" fill="{MUTED}" text-anchor="middle">Memory dùng chung</text>
+
+  <!-- Branch 1: Recognition Nodes -->
+  <rect x="364" y="172" width="200" height="84" rx="6" fill="{CARD_ALT}" stroke="{RULE}" stroke-width="1"/>
+  <text x="464" y="200" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}" text-anchor="middle">LaTeX Embedding</text>
+  <text x="464" y="220" font-family="{MONO}" font-size="10" fill="{MUTED}" text-anchor="middle">[2B, T, 256] + 1D PE</text>
+  <text x="464" y="238" font-family="{FONT}" font-size="10" fill="{SOFT}" text-anchor="middle">112 vocab (L2R + R2L)</text>
+
+  <rect x="612" y="168" width="208" height="92" rx="6" fill="{ACCENT_BG}" stroke="{ACCENT}" stroke-width="1.5"/>
+  <text x="716" y="196" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{ACCENT}" text-anchor="middle">Decoder 3 lớp + ARM + IAC</text>
+  <text x="716" y="218" font-family="{MONO}" font-size="10" fill="{INK}" text-anchor="middle">d=256, nhead=8, ff=1024</text>
+  <text x="716" y="238" font-family="{FONT}" font-size="10" fill="{MUTED}" text-anchor="middle">Dùng chung trọng số 2 nhánh</text>
+
+  <rect x="868" y="172" width="160" height="84" rx="6" fill="{CARD_ALT}" stroke="{RULE}" stroke-width="1"/>
+  <text x="948" y="202" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{INK}" text-anchor="middle">Symbol Head</text>
+  <text x="948" y="222" font-family="{MONO}" font-size="10" fill="{MUTED}" text-anchor="middle">Linear 256 → 112</text>
+  <text x="948" y="240" font-family="{FONT}" font-size="10" fill="{SOFT}" text-anchor="middle">Dự đoán ký hiệu</text>
+
+  <rect x="1076" y="176" width="124" height="76" rx="6" fill="{ACCENT}"/>
+  <text x="1138" y="208" font-family="{MONO}" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">L_rec</text>
+  <text x="1138" y="230" font-family="{FONT}" font-size="11" fill="#FFE4D6" text-anchor="middle">CE 2 chiều</text>
+
+  <!-- Branch 2: Position Forest Nodes -->
+  <rect x="364" y="344" width="120" height="84" rx="6" fill="{BLUE_BG}" stroke="{BLUE}" stroke-width="1"/>
+  <text x="424" y="370" font-family="{FONT}" font-size="12" font-weight="700" fill="{BLUE}" text-anchor="middle">Algorithm 1</text>
+  <text x="424" y="390" font-family="{MONO}" font-size="10" fill="{INK}" text-anchor="middle">Mã hóa M/L/R</text>
+  <text x="424" y="408" font-family="{FONT}" font-size="10" fill="{MUTED}" text-anchor="middle">Position Forest</text>
+
+  <rect x="512" y="344" width="84" height="84" rx="6" fill="{CARD_ALT}" stroke="{RULE}" stroke-width="1"/>
+  <text x="554" y="372" font-family="{FONT}" font-size="11" font-weight="700" fill="{INK}" text-anchor="middle">ID Emb</text>
+  <text x="554" y="392" font-family="{MONO}" font-size="9.5" fill="{MUTED}" text-anchor="middle">[2B,T,256]</text>
+
+  <rect x="612" y="340" width="208" height="92" rx="6" fill="{BLUE_BG}" stroke="{BLUE}" stroke-width="1.5"/>
+  <text x="716" y="370" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{BLUE}" text-anchor="middle">Decoder (Dùng chung)</text>
+  <text x="716" y="392" font-family="{MONO}" font-size="10" fill="{INK}" text-anchor="middle">Shared weights với Nhánh 1</text>
+  <text x="716" y="410" font-family="{FONT}" font-size="10" fill="{MUTED}" text-anchor="middle">Học cấu trúc cây 2D</text>
+
+  <rect x="868" y="330" width="168" height="54" rx="6" fill="{CARD_ALT}" stroke="{BLUE}" stroke-width="1"/>
+  <text x="952" y="352" font-family="{FONT}" font-size="11.5" font-weight="700" fill="{INK}" text-anchor="middle">Nested Level Head</text>
+  <text x="952" y="370" font-family="{MONO}" font-size="10" fill="{BLUE}" text-anchor="middle">4 lớp (depth 0..3)</text>
+
+  <rect x="868" y="392" width="168" height="54" rx="6" fill="{CARD_ALT}" stroke="{BLUE}" stroke-width="1"/>
+  <text x="952" y="414" font-family="{FONT}" font-size="11.5" font-weight="700" fill="{INK}" text-anchor="middle">Rel Pos Head</text>
+  <text x="952" y="432" font-family="{MONO}" font-size="10" fill="{BLUE}" text-anchor="middle">6 lớp (quan hệ vị trí)</text>
+
+  <rect x="1076" y="348" width="124" height="76" rx="6" fill="{BLUE}"/>
+  <text x="1138" y="376" font-family="{MONO}" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">L_pos</text>
+  <text x="1138" y="396" font-family="{FONT}" font-size="10.5" fill="#DBEAFE" text-anchor="middle">13K params</text>
+  <text x="1138" y="412" font-family="{FONT}" font-size="10" fill="#FEF08A" text-anchor="middle">(Bỏ khi Infer!)</text>
+
+  <!-- Zone 4: IAC Gate Internal Flow -->
+  <line x1="212" y1="546" x2="256" y2="546" stroke="{MUTED}" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+  <line x1="436" y1="546" x2="480" y2="546" stroke="{ACCENT}" stroke-width="1.8" marker-end="url(#arr-accent)"/>
+  <line x1="680" y1="546" x2="724" y2="546" stroke="{MUTED}" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+  <line x1="904" y1="546" x2="948" y2="546" stroke="{MUTED}" stroke-width="1.5" marker-end="url(#arr-muted)"/>
+
+  <rect x="80" y="514" width="132" height="64" rx="6" fill="{CARD_ALT}" stroke="{RULE}" stroke-width="1"/>
+  <text x="146" y="540" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{INK}" text-anchor="middle">Attention Ẽ^(i)</text>
+  <text x="146" y="560" font-family="{FONT}" font-size="10.5" fill="{MUTED}" text-anchor="middle">Sau Cross-Attn</text>
+
+  <rect x="256" y="514" width="180" height="64" rx="6" fill="{RED_BG}" stroke="{RED}" stroke-width="1.2"/>
+  <text x="346" y="538" font-family="{FONT}" font-size="11.5" font-weight="700" fill="{RED}" text-anchor="middle">Kiểm tra tập Ω</text>
+  <text x="346" y="558" font-family="{MONO}" font-size="10.5" fill="{INK}" text-anchor="middle">&#123; ^, _, &#123;, &#125;, \limits &#125;</text>
+
+  <rect x="480" y="514" width="200" height="64" rx="6" fill="{ACCENT_BG}" stroke="{ACCENT}" stroke-width="1.5"/>
+  <text x="580" y="538" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{ACCENT}" text-anchor="middle">Cổng IAC: Ẽ ⊙ I_Ω(y)</text>
+  <text x="580" y="558" font-family="{FONT}" font-size="10.5" fill="{INK}" text-anchor="middle">I_Ω=0 nếu y∈Ω, ngược lại 1</text>
+
+  <rect x="724" y="514" width="180" height="64" rx="6" fill="{BLUE_BG}" stroke="{BLUE}" stroke-width="1.2"/>
+  <text x="814" y="538" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{BLUE}" text-anchor="middle">Excl. Cumsum</text>
+  <text x="814" y="558" font-family="{FONT}" font-size="10.5" fill="{INK}" text-anchor="middle">Chỉ cộng nét chữ thật</text>
+
+  <rect x="948" y="514" width="252" height="64" rx="6" fill="{CARD_ALT}" stroke="{RULE}" stroke-width="1"/>
+  <text x="1074" y="538" font-family="{FONT}" font-size="11.5" font-weight="700" fill="{INK}" text-anchor="middle">ARM Fusion → Ê = E − R</text>
+  <text x="1074" y="558" font-family="{FONT}" font-size="10.5" fill="{MUTED}" text-anchor="middle">6,43M (train) → 6,42M (infer)</text>
+
+  <text x="80" y="616" font-family="{FONT}" font-size="12.5" fill="{MUTED}">• <tspan font-weight="700" fill="{INK}">Tại sao cần IAC?</tspan> Các ký hiệu cấu trúc (^ _ &#123; &#125; \limits) không có nét mực trên ảnh. Nếu cộng dồn vào coverage như CoMER, bản đồ phủ bị nhiễu;</text>
+  <text x="80" y="638" font-family="{FONT}" font-size="12.5" fill="{MUTED}">  IAC nhân với mặt nạ I_Ω(y)=0 trước khi cumsum, giữ coverage sạch sẽ mà <tspan font-weight="700" fill="{GREEN}">không phát sinh thêm tham số</tspan>.</text>
+"""
+write_slide("05_arch_posformer_diagram.svg", slide_shell(5, TOTAL, "04 · KIẾN TRÚC POSFORMER (SƠ ĐỒ)", "Sơ đồ Kiến trúc Chi tiết PosFormer & Cổng IAC", "Hai nhánh song song (Recognition + Position Forest) khi huấn luyện và cơ chế lọc structure symbols IAC", s05_body, ARROW_DEFS))
+
+# ==============================================================================
+# SLIDE 06: MATHEMATICAL FORMULATIONS (native-formula.md)
+# ==============================================================================
+s06_body = f"""
+  <!-- Left Card: CoMER Formulas -->
+  <rect x="56" y="138" width="572" height="524" rx="10" fill="{CARD}" stroke="{ACCENT}" stroke-width="1.5"/>
+  <rect x="56" y="138" width="572" height="42" rx="10" fill="{ACCENT}"/>
+  <rect x="56" y="166" width="572" height="14" fill="{ACCENT}"/>
+  <text x="80" y="165" font-family="{FONT}" font-size="15.5" font-weight="700" fill="#FFFFFF">Công thức Toán học — CoMER (ARM &amp; BTTR)</text>
+
+  <text x="80" y="212" font-family="{FONT}" font-size="13" font-weight="700" fill="{INK}">1. Tích lũy Coverage loại trừ bước hiện tại (Exclusive Cumsum):</text>
+{block_formula("math-comer-cumsum", 80, 222, 524, 62, r"C = \mathrm{cumsum}(A) - A", "C = cumsum(A) − A", font_size=24, color=INK, align="center")}
+  <text x="80" y="302" font-family="{FONT}" font-size="12" fill="{MUTED}">Bước t chỉ sử dụng tổng attention từ các bước 0..t−1 (tránh rò thông tin tương lai).</text>
+
+  <text x="80" y="344" font-family="{FONT}" font-size="13" font-weight="700" fill="{INK}">2. Tinh chỉnh năng lượng Attention trước Softmax:</text>
+{block_formula("math-comer-refine", 80, 354, 524, 62, r"\hat{E} = E - R", "Ê = E − R", font_size=24, color=ACCENT, align="center")}
+  <text x="80" y="434" font-family="{FONT}" font-size="12" fill="{MUTED}">R = MaskedBN(Conv1×1(ReLU(Conv5×5([C_cross; C_self])))) từ lớp Decoder thứ 2.</text>
+
+  <text x="80" y="476" font-family="{FONT}" font-size="13" font-weight="700" fill="{INK}">3. Hàm mất mát 2 chiều (Bidirectional Cross-Entropy):</text>
+{block_formula("math-comer-loss", 80, 488, 524, 86, r"L_{\mathrm{rec}} = \frac{1}{2ZL} \sum_{z} \sum_{j} \left( L_{\rightarrow} + L_{\leftarrow} \right)", "L_rec = (1 / 2ZL) Σ_z Σ_j (L→ + L←)", font_size=22, color=INK, align="center")}
+  <text x="80" y="596" font-family="{FONT}" font-size="12" fill="{MUTED}">Trung bình trên mọi token không phải pad của cả hai chiều L2R và R2L.</text>
+  <text x="80" y="618" font-family="{FONT}" font-size="12" fill="{MUTED}">• Suy luận AJS (beam=10): Điểm = Σ log p / (len)^α (α = 1,0).</text>
+
+  <!-- Right Card: PosFormer Formulas -->
+  <rect x="652" y="138" width="572" height="524" rx="10" fill="{CARD}" stroke="{BLUE}" stroke-width="1.5"/>
+  <rect x="652" y="138" width="572" height="42" rx="10" fill="{BLUE}"/>
+  <rect x="652" y="166" width="572" height="14" fill="{BLUE}"/>
+  <text x="676" y="165" font-family="{FONT}" font-size="15.5" font-weight="700" fill="#FFFFFF">Công thức Toán học — PosFormer (PF &amp; IAC)</text>
+
+  <text x="676" y="212" font-family="{FONT}" font-size="13" font-weight="700" fill="{INK}">1. Biểu thức minh họa cây Position Forest (Algorithm 1):</text>
+{block_formula("math-pf-expr", 676, 222, 524, 74, r"A y_{1}^{3} + \frac{y_{2}^{\beta_1} B}{C}", "A y₁³ + (y₂^β₁ B) / C", font_size=22, color=BLUE, align="center")}
+  <text x="676" y="314" font-family="{FONT}" font-size="12" fill="{MUTED}">Mỗi ký hiệu được gán nhãn độ sâu lồng nhau (4 lớp) &amp; quan hệ vị trí (6 lớp).</text>
+
+  <text x="676" y="352" font-family="{FONT}" font-size="13" font-weight="700" fill="{INK}">2. Implicit Attention Correction (IAC) lọc tập Ω = &#123;^, _, &#123;, &#125;, \limits&#125;:</text>
+{block_formula("math-pf-iac", 676, 362, 524, 84, r"A_k^{(t)} = \sum_{i=1}^{t-1} \left( \tilde{E}_k^{(i)} \odot I_{\Omega}\!\left(y_c^{(i)}\right) \right)", "A_k^(t) = Σ_{i=1}^{t-1} (Ẽ_k^(i) ⊙ I_Ω(y_c^(i)))", font_size=21, color=INK, align="center")}
+  <text x="676" y="464" font-family="{FONT}" font-size="12" fill="{MUTED}">Chỉ tích lũy coverage đối với ký hiệu có nét mực thật (I_Ω = 1).</text>
+
+  <text x="676" y="502" font-family="{FONT}" font-size="13" font-weight="700" fill="{INK}">3. Hàm mục tiêu đa nhiệm (Multi-task Loss):</text>
+{block_formula("math-pf-loss", 676, 514, 524, 72, r"L_{\mathrm{all}} = \lambda_1 L_{\mathrm{rec}} + \lambda_2 L_{\mathrm{pos}}", "L_all = λ₁ L_rec + λ₂ L_pos", font_size=24, color=BLUE, align="center")}
+  <text x="676" y="606" font-family="{FONT}" font-size="12" fill="{MUTED}">Thực nghiệm dùng λ₁ = 1,0 và λ₂ = 1,0; L_pos = CE(level) + CE(rel_pos).</text>
+  <text x="676" y="628" font-family="{FONT}" font-size="12" fill="{MUTED}">• Khi xuất bản suy luận: gỡ bỏ 2 head phụ trợ (13K params), giữ nguyên tốc độ.</text>
+"""
+write_slide("06_arch_math.svg", slide_shell(6, TOTAL, "05 · CƠ SỞ TOÁN HỌC", "Công thức Toán học cốt lõi của CoMER & PosFormer", "Chuẩn hóa toàn bộ các biểu thức Coverage, tinh chỉnh năng lượng Attention, IAC và Multi-task Loss", s06_body))
+
+# ==============================================================================
+# SLIDE 07: STRENGTHS & WEAKNESSES
+# ==============================================================================
+s07_body = f"""
+  <rect x="56" y="138" width="572" height="524" rx="10" fill="{CARD}" stroke="{ACCENT}" stroke-width="1.5"/>
+  <rect x="56" y="138" width="572" height="44" rx="10" fill="{ACCENT}"/>
+  <rect x="56" y="168" width="572" height="14" fill="{ACCENT}"/>
+  <text x="80" y="166" font-family="{FONT}" font-size="16" font-weight="700" fill="#FFFFFF">CoMER (Fusion Coverage)</text>
+  <text x="604" y="166" font-family="{MONO}" font-size="12" fill="#FFE4D6" text-anchor="end">6,38M params · 60,74% TB</text>
+
+  <rect x="80" y="200" width="524" height="214" rx="8" fill="{GREEN_BG}" stroke="{GREEN}" stroke-width="1"/>
+  <text x="98" y="226" font-family="{MONO}" font-size="11" font-weight="700" fill="{GREEN}">ĐIỂM MẠNH</text>
+  <text x="98" y="252" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Gọn nhẹ &amp; hội tụ ổn định:</tspan> Chỉ 6,38M tham số, không cần head phụ trợ.</text>
+  <text x="98" y="278" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">KV-Cache tối ưu:</tspan> Giảm ~10× thời gian giải mã, cho phép validation bằng</text>
+  <text x="108" y="298" font-family="{FONT}" font-size="13" fill="{INK}">chính Approximate Joint Search (beam=10), khớp hoàn toàn lúc test.</text>
+  <text x="98" y="324" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Gom batch an toàn:</tspan> Giới hạn chặt (area × n ≤ 320k, W ≤ 1024), 0 lỗi OOM.</text>
+  <text x="98" y="350" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Lịch LR mượt:</tspan> ReduceLROnPlateau (factor=0.25) giảm 2 lần đúng nhịp,</text>
+  <text x="108" y="370" font-family="{FONT}" font-size="13" fill="{INK}">đạt 61,46% trên CROHME 2014 (vượt 59,33% của paper gốc).</text>
+
+  <rect x="80" y="428" width="524" height="214" rx="8" fill="{RED_BG}" stroke="{RED}" stroke-width="1"/>
+  <text x="98" y="454" font-family="{MONO}" font-size="11" font-weight="700" fill="{RED}">ĐIỂM YẾU</text>
+  <text x="98" y="480" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Học cấu trúc ngầm định:</tspan> Không có giám sát vị trí cây 2D tường minh.</text>
+  <text x="98" y="506" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Nhiễu coverage:</tspan> Cộng dồn attention của cả structure symbols (^ _ &#123; &#125;).</text>
+  <text x="98" y="532" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Lỗi ngoặc &amp; chuỗi dài:</tspan> ~3% dự đoán mất cân bằng &#123;&#125;; chuỗi &gt;50 token</text>
+  <text x="108" y="552" font-family="{FONT}" font-size="13" fill="{INK}">chỉ đạt 8–10% ExpRate do tích lũy sai số.</text>
+  <text x="98" y="578" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Nhạy nhiễu pixel biên:</tspan> Lệch 1,4% pixel nhị phân hoặc resize nhẹ có thể</text>
+  <text x="108" y="598" font-family="{FONT}" font-size="13" fill="{INK}">làm đổi ký hiệu tương tự (ví dụ 9 → 3, 8 → h) trên ảnh ngoài phân phối.</text>
+
+  <rect x="652" y="138" width="572" height="524" rx="10" fill="{CARD}" stroke="{BLUE}" stroke-width="1.5"/>
+  <rect x="652" y="138" width="572" height="44" rx="10" fill="{BLUE}"/>
+  <rect x="652" y="168" width="572" height="14" fill="{BLUE}"/>
+  <text x="676" y="166" font-family="{FONT}" font-size="16" font-weight="700" fill="#FFFFFF">PosFormer (Position Forest + IAC)</text>
+  <text x="1200" y="166" font-family="{MONO}" font-size="12" fill="#DBEAFE" text-anchor="end">6,42M infer · 57,93% TB</text>
+
+  <rect x="676" y="200" width="524" height="214" rx="8" fill="{GREEN_BG}" stroke="{GREEN}" stroke-width="1"/>
+  <text x="694" y="226" font-family="{MONO}" font-size="11" font-weight="700" fill="{GREEN}">ĐIỂM MẠNH</text>
+  <text x="694" y="252" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Hiểu cấu trúc 2D tường minh:</tspan> Position Forest giám sát nested level &amp;</text>
+  <text x="704" y="272" font-family="{FONT}" font-size="13" fill="{INK}">relative position, giúp biểu diễn đặc trưng hình học tốt hơn.</text>
+  <text x="694" y="298" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">0 chi phí suy luận tăng thêm:</tspan> Loại bỏ 13K tham số PF khi export infer.</text>
+  <text x="694" y="324" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Tối ưu tốc độ &amp; bộ nhớ:</tspan> KV-cache + bfloat16 + A100 đạt ~1,8 phút/ep.</text>
+  <text x="694" y="350" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Tiệm cận &amp; vượt dung sai 2019:</tspan> CROHME 2019 đạt 61,13% (gần CoMER 61,38%)</text>
+  <text x="704" y="370" font-family="{FONT}" font-size="13" fill="{INK}">và mức ≤1 / ≤2 / ≤3 lỗi đạt <tspan font-weight="700" fill="{GREEN}">78,48% / 85,24% / 89,24%</tspan> (đều vượt CoMER).</text>
+
+  <rect x="676" y="428" width="524" height="214" rx="8" fill="{RED_BG}" stroke="{RED}" stroke-width="1"/>
+  <text x="694" y="454" font-family="{MONO}" font-size="11" font-weight="700" fill="{RED}">ĐIỂM YẾU (TRONG CẤU HÌNH THỰC NGHIỆM)</text>
+  <text x="694" y="480" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Lệch tiêu chí chọn checkpoint:</tspan> Validation vẫn dùng <tspan font-weight="700">greedy</tspan> (55,58%)</text>
+  <text x="704" y="500" font-family="{FONT}" font-size="13" fill="{INK}">để chọn best.pt thay vì beam=10, nên điểm beam test chưa tối ưu nhất.</text>
+  <text x="694" y="526" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Khoảng cách trên CROHME 2014:</tspan> Đạt 55,48% so với 61,46% của CoMER</text>
+  <text x="704" y="546" font-family="{FONT}" font-size="13" fill="{INK}">(−5,98 điểm %), kéo trung bình 3 tập còn 57,93% vs 60,74%.</text>
+  <text x="694" y="572" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Chưa chạy detailed_evaluate:</tspan> Chưa đo riêng TER, lỗi ngoặc &#123;&#125;</text>
+  <text x="704" y="592" font-family="{FONT}" font-size="13" fill="{INK}">và thời gian test thực tế của KV-cache trên bộ test 2014/16/19.</text>
+"""
+write_slide("07_strengths_weaknesses.svg", slide_shell(7, TOTAL, "06 · ĐIỂM MẠNH & ĐIỂM YẾU", "Phân tích Điểm mạnh & Điểm yếu hai mô hình", "Đối chiếu ưu thế thiết kế lý thuyết và các hạn chế phát sinh trong quá trình huấn luyện thực tế", s07_body))
+
+# ==============================================================================
+# SLIDE 08: LINE CHART 1 - VAL EXPRATE BY EPOCH
+# ==============================================================================
+def sx_ep(ep, max_ep=185):
+    return round(120 + (ep / max_ep) * 1020, 1)
+
+def sy_pct(val, max_v=70.0):
+    return round(535 - (val / max_v) * 360, 1)
+
+c_val_pts = " ".join(f"{sx_ep(e)},{sy_pct(v)}" for e, v in data["c_val"])
+p_val_pts = " ".join(f"{sx_ep(e)},{sy_pct(v)}" for e, v in data["p_val"])
+
+y_grids_8 = "".join(
+    f'<line x1="120" y1="{sy_pct(v)}" x2="1140" y2="{sy_pct(v)}" stroke="{RULE_LIGHT}" stroke-width="1"/>'
+    f'<text x="108" y="{sy_pct(v)+4}" font-family="{MONO}" font-size="11" fill="{MUTED}" text-anchor="end">{v}%</text>'
+    for v in [10, 20, 30, 40, 50, 60, 70]
+)
+x_ticks_8 = "".join(
+    f'<line x1="{sx_ep(e)}" y1="535" x2="{sx_ep(e)}" y2="541" stroke="{MUTED}" stroke-width="1"/>'
+    f'<text x="{sx_ep(e)}" y="558" font-family="{MONO}" font-size="11" fill="{MUTED}" text-anchor="middle">ep {e}</text>'
+    for e in [0, 20, 40, 60, 80, 100, 120, 140, 160, 180]
+)
+
+s08_body = f"""
+  <rect x="56" y="136" width="1168" height="464" rx="10" fill="{CARD}" stroke="{RULE_LIGHT}" stroke-width="1.5"/>
+  <text x="120" y="162" font-family="{MONO}" font-size="11" font-weight="700" fill="{MUTED}">VAL EXPRATE (%) TRÊN CROHME 2014 THEO EPOCH (NGUỒN: log.csv &amp; history.json)</text>
+
+  {y_grids_8}
+  <line x1="120" y1="535" x2="1140" y2="535" stroke="{MUTED}" stroke-width="1.5"/>
+  <line x1="120" y1="175" x2="120" y2="535" stroke="{MUTED}" stroke-width="1.5"/>
+  <text x="108" y="539" font-family="{MONO}" font-size="11" fill="{MUTED}" text-anchor="end">0%</text>
+  {x_ticks_8}
+
+  <line x1="{sx_ep(71)}" y1="175" x2="{sx_ep(71)}" y2="535" stroke="{BLUE}" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <rect x="{sx_ep(71)-182}" y="182" width="176" height="22" rx="4" fill="{BLUE_BG}"/>
+  <text x="{sx_ep(71)-10}" y="197" font-family="{MONO}" font-size="10.5" font-weight="700" fill="{BLUE}" text-anchor="end">PF LR → 0.02 (ep 71)</text>
+
+  <line x1="{sx_ep(127)}" y1="175" x2="{sx_ep(127)}" y2="535" stroke="{BLUE}" stroke-width="1.2" stroke-dasharray="3,4" opacity="0.8"/>
+  <rect x="{sx_ep(127)+6}" y="238" width="150" height="22" rx="4" fill="{BLUE_BG}"/>
+  <text x="{sx_ep(127)+12}" y="253" font-family="{MONO}" font-size="10.5" font-weight="700" fill="{BLUE}">PF → 0.005 (ep 127)</text>
+
+  <line x1="{sx_ep(110)}" y1="175" x2="{sx_ep(110)}" y2="535" stroke="{ACCENT}" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <rect x="{sx_ep(110)-202}" y="182" width="196" height="22" rx="4" fill="{ACCENT_BG}"/>
+  <text x="{sx_ep(110)-10}" y="197" font-family="{MONO}" font-size="10.5" font-weight="700" fill="{ACCENT}" text-anchor="end">CoMER LR → 0.02 (ep 110)</text>
+
+  <line x1="{sx_ep(144)}" y1="175" x2="{sx_ep(144)}" y2="535" stroke="{ACCENT}" stroke-width="1.2" stroke-dasharray="3,4" opacity="0.75"/>
+  <rect x="{sx_ep(144)+6}" y="210" width="144" height="22" rx="4" fill="{ACCENT_BG}"/>
+  <text x="{sx_ep(144)+12}" y="225" font-family="{MONO}" font-size="10.5" font-weight="700" fill="{ACCENT}">LR → 0.005 (ep 144)</text>
+
+  <polyline points="{p_val_pts}" fill="none" stroke="{BLUE}" stroke-width="2.0" stroke-linejoin="round"/>
+  <polyline points="{c_val_pts}" fill="none" stroke="{ACCENT}" stroke-width="2.6" stroke-linejoin="round"/>
+
+  <circle cx="{sx_ep(121)}" cy="{sy_pct(61.46)}" r="5.5" fill="{ACCENT}" stroke="#FFFFFF" stroke-width="2"/>
+  <rect x="{sx_ep(121)-72}" y="{sy_pct(61.46)-32}" width="144" height="22" rx="4" fill="{ACCENT}"/>
+  <text x="{sx_ep(121)}" y="{sy_pct(61.46)-17}" font-family="{MONO}" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">61,46% (ep 121)</text>
+
+  <circle cx="{sx_ep(172)}" cy="{sy_pct(55.58)}" r="5.5" fill="{BLUE}" stroke="#FFFFFF" stroke-width="2"/>
+  <rect x="{sx_ep(172)-72}" y="{sy_pct(55.58)+12}" width="144" height="22" rx="4" fill="{BLUE}"/>
+  <text x="{sx_ep(172)}" y="{sy_pct(55.58)+27}" font-family="{MONO}" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">55,58% (ep 172)</text>
+
+  <line x1="120" y1="572" x2="1140" y2="572" stroke="{RULE_LIGHT}" stroke-width="1"/>
+  <rect x="120" y="580" width="18" height="9" rx="2" fill="{ACCENT}"/>
+  <text x="146" y="589" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}">CoMER Fusion (AJS beam=10, 161 epoch)</text>
+  <rect x="460" y="580" width="18" height="9" rx="2" fill="{BLUE}"/>
+  <text x="486" y="589" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}">PosFormer (Greedy decode, 180 epoch)</text>
+
+  <rect x="56" y="612" width="572" height="54" rx="8" fill="{ACCENT_BG}" stroke="{ACCENT}" stroke-width="1"/>
+  <text x="76" y="635" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{ACCENT}">Bước ngoặt giảm LR ở CoMER (ep 110):</text>
+  <text x="76" y="654" font-family="{FONT}" font-size="12" fill="{INK}">ExpRate nhảy +8,2% (51,83% → 60,04% ở ep 111) và dao động thu hẹp từ ±5% còn ±1%.</text>
+
+  <rect x="652" y="612" width="572" height="54" rx="8" fill="{BLUE_BG}" stroke="{BLUE}" stroke-width="1"/>
+  <text x="672" y="635" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{BLUE}">PosFormer giảm LR 2 lần (ep 71 &amp; 127):</text>
+  <text x="672" y="654" font-family="{FONT}" font-size="12" fill="{INK}">Val greedy đạt đỉnh 55,58% tại ep 172, đường hội tụ ổn định ở pha LR nhỏ.</text>
+"""
+write_slide("08_chart_val_exprate.svg", slide_shell(8, TOTAL, "07 · DIỄN BIẾN HUẤN LUYỆN (1/2)", "Biểu đồ Validation ExpRate (%) theo Epoch", "So sánh đường cong hội tụ trên CROHME 2014 và tác động của các mốc giảm Learning Rate", s08_body))
+
+# ==============================================================================
+# SLIDE 09: LINE CHART 2 - TRAIN LOSS BY EPOCH
+# ==============================================================================
+def sy_loss(val, max_l=4.8):
+    v = min(val, max_l)
+    return round(535 - (v / max_l) * 360, 1)
+
+y_grids_9 = "".join(
+    f'<line x1="120" y1="{sy_loss(v)}" x2="1140" y2="{sy_loss(v)}" stroke="{RULE_LIGHT}" stroke-width="1"/>'
+    f'<text x="108" y="{sy_loss(v)+4}" font-family="{MONO}" font-size="11" fill="{MUTED}" text-anchor="end">{v:.1f}</text>'
+    for v in [1.0, 2.0, 3.0, 4.0]
+)
+
+c_loss_pts = " ".join(f"{sx_ep(e)},{sy_loss(v)}" for e, v in data["c_loss"])
+p_loss_pts = " ".join(f"{sx_ep(e)},{sy_loss(v)}" for e, v in data["p_loss"])
+p_rec_pts = " ".join(f"{sx_ep(e)},{sy_loss(v)}" for e, v in data["p_rec"])
+p_pos_pts = " ".join(f"{sx_ep(e)},{sy_loss(v)}" for e, v in data["p_pos"])
+
+s09_body = f"""
+  <rect x="56" y="136" width="1168" height="464" rx="10" fill="{CARD}" stroke="{RULE_LIGHT}" stroke-width="1.5"/>
+  <text x="120" y="162" font-family="{MONO}" font-size="11" font-weight="700" fill="{MUTED}">TRAIN LOSS THEO EPOCH — COMER vs POSFORMER (TỔNG &amp; TÁCH NHÁNH LOSS_REC / LOSS_POS)</text>
+
+  {y_grids_9}
+  <line x1="120" y1="535" x2="1140" y2="535" stroke="{MUTED}" stroke-width="1.5"/>
+  <line x1="120" y1="175" x2="120" y2="535" stroke="{MUTED}" stroke-width="1.5"/>
+  <text x="108" y="539" font-family="{MONO}" font-size="11" fill="{MUTED}" text-anchor="end">0.0</text>
+  {x_ticks_8}
+
+  <polyline points="{p_loss_pts}" fill="none" stroke="{BLUE}" stroke-width="2.2" stroke-linejoin="round"/>
+  <polyline points="{p_rec_pts}" fill="none" stroke="{SAGE}" stroke-width="1.8" stroke-dasharray="6,3" stroke-linejoin="round"/>
+  <polyline points="{p_pos_pts}" fill="none" stroke="{MUSTARD}" stroke-width="1.8" stroke-dasharray="3,2" stroke-linejoin="round"/>
+  <polyline points="{c_loss_pts}" fill="none" stroke="{ACCENT}" stroke-width="2.4" stroke-linejoin="round"/>
+
+  <circle cx="{sx_ep(161)}" cy="{sy_loss(0.015)}" r="4.5" fill="{ACCENT}" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="{sx_ep(161)+8}" y="{sy_loss(0.015)-4}" font-family="{MONO}" font-size="11" font-weight="700" fill="{ACCENT}">0.015</text>
+
+  <circle cx="{sx_ep(180)}" cy="{sy_loss(0.067)}" r="4.5" fill="{BLUE}" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="{sx_ep(180)-42}" y="{sy_loss(0.067)-8}" font-family="{MONO}" font-size="11" font-weight="700" fill="{BLUE}">0.067</text>
+
+  <line x1="120" y1="572" x2="1140" y2="572" stroke="{RULE_LIGHT}" stroke-width="1"/>
+  <rect x="120" y="580" width="18" height="9" rx="2" fill="{ACCENT}"/>
+  <text x="146" y="589" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}">CoMER train_loss (cuối: 0,015)</text>
+  <rect x="380" y="580" width="18" height="9" rx="2" fill="{BLUE}"/>
+  <text x="406" y="589" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}">PosFormer loss tổng (0,067)</text>
+  <rect x="640" y="580" width="18" height="9" rx="2" fill="{SAGE}"/>
+  <text x="666" y="589" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}">PF loss_rec (0,031)</text>
+  <rect x="860" y="580" width="18" height="9" rx="2" fill="{MUSTARD}"/>
+  <text x="886" y="589" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}">PF loss_pos (0,037)</text>
+
+  <rect x="56" y="612" width="572" height="54" rx="8" fill="{CARD_ALT}" stroke="{RULE}" stroke-width="1"/>
+  <text x="76" y="635" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{INK}">Hội tụ song song của Position Forest:</text>
+  <text x="76" y="654" font-family="{FONT}" font-size="12" fill="{MUTED}">loss_pos giảm đều từ 1,748 (ep 1) → 0,037 (ep 180), cân bằng với loss_rec (0,031).</text>
+
+  <rect x="652" y="612" width="572" height="54" rx="8" fill="{ACCENT_BG}" stroke="{ACCENT}" stroke-width="1"/>
+  <text x="672" y="635" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{ACCENT}">Tác động của 2 nhịp giảm LR ở PosFormer:</text>
+  <text x="672" y="654" font-family="{FONT}" font-size="12" fill="{INK}">Tổng loss giảm sâu từ 5,48 (ep 1) xuống 0,067 (ep 180) khi LR hạ về 0,005.</text>
+"""
+write_slide("09_chart_train_loss.svg", slide_shell(9, TOTAL, "08 · DIỄN BIẾN HUẤN LUYỆN (2/2)", "Biểu đồ Train Loss theo Epoch & Tách nhánh PosFormer", "Theo dõi tốc độ giảm loss tổng và sự hội tụ đồng thời của nhánh nhận dạng (loss_rec) và vị trí (loss_pos)", s09_body))
+
+# ==============================================================================
+# SLIDE 10: BAR CHART - CROHME RESULTS
+# ==============================================================================
+def sy_bar(val):
+    return round(535 - (val / 70.0) * 360, 1)
+
+y_grids_10 = "".join(
+    f'<line x1="110" y1="{sy_bar(v)}" x2="820" y2="{sy_bar(v)}" stroke="{RULE_LIGHT}" stroke-width="1"/>'
+    f'<text x="100" y="{sy_bar(v)+4}" font-family="{MONO}" font-size="11" fill="{MUTED}" text-anchor="end">{v}%</text>'
+    for v in [10, 20, 30, 40, 50, 60, 70]
+)
+
+groups_10 = [
+    ("CROHME 2014", [("CoMER Exp", 61.46, ACCENT), ("PF Exp", 55.48, BLUE), ("CoMER Paper", 59.33, "#94A3B8"), ("PF Paper", 62.68, "#CBD5E1")]),
+    ("CROHME 2016", [("CoMER Exp", 59.37, ACCENT), ("PF Exp", 57.19, BLUE), ("CoMER Paper", 59.81, "#94A3B8"), ("PF Paper", 61.03, "#CBD5E1")]),
+    ("CROHME 2019", [("CoMER Exp", 61.38, ACCENT), ("PF Exp", 61.13, BLUE), ("CoMER Paper", 62.97, "#94A3B8"), ("PF Paper", 64.97, "#CBD5E1")]),
+]
+bars_10 = []
+gx_list = [145, 375, 605]
+for gi, (gname, items) in enumerate(groups_10):
+    gx = gx_list[gi]
+    for bi, (lbl, val, col) in enumerate(items):
+        bx = gx + bi * 46
+        by = sy_bar(val)
+        bh = round(535 - by, 1)
+        bars_10.append(f'<rect x="{bx}" y="{by}" width="38" height="{bh}" fill="{col}" rx="3"/>')
+        bars_10.append(f'<text x="{bx+19}" y="{by-6}" font-family="{MONO}" font-size="10" font-weight="700" fill="{INK}" text-anchor="middle">{val:.2f}</text>')
+    bars_10.append(f'<text x="{gx+88}" y="558" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{INK}" text-anchor="middle">{gname}</text>')
+
+s10_body = f"""
+  <rect x="56" y="136" width="790" height="526" rx="10" fill="{CARD}" stroke="{RULE_LIGHT}" stroke-width="1.5"/>
+  <text x="110" y="162" font-family="{MONO}" font-size="11" font-weight="700" fill="{MUTED}">SO SÁNH EXPRATE (%) TRÊN 3 TẬP CROHME (BEAM = 10)</text>
+  {y_grids_10}
+  <line x1="110" y1="535" x2="820" y2="535" stroke="{MUTED}" stroke-width="1.5"/>
+  <line x1="110" y1="175" x2="110" y2="535" stroke="{MUTED}" stroke-width="1.5"/>
+  <text x="100" y="539" font-family="{MONO}" font-size="11" fill="{MUTED}" text-anchor="end">0%</text>
+  {"".join(bars_10)}
+  <line x1="110" y1="582" x2="820" y2="582" stroke="{RULE_LIGHT}" stroke-width="1"/>
+  <rect x="110" y="596" width="16" height="9" rx="2" fill="{ACCENT}"/><text x="134" y="605" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}">CoMER Thực nghiệm</text>
+  <rect x="285" y="596" width="16" height="9" rx="2" fill="{BLUE}"/><text x="309" y="605" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}">PosFormer Thực nghiệm</text>
+  <rect x="485" y="596" width="16" height="9" rx="2" fill="#94A3B8"/><text x="509" y="605" font-family="{FONT}" font-size="12" fill="{MUTED}">CoMER Paper</text>
+  <rect x="635" y="596" width="16" height="9" rx="2" fill="#CBD5E1"/><text x="659" y="605" font-family="{FONT}" font-size="12" fill="{MUTED}">PosFormer Paper</text>
+  <text x="110" y="638" font-family="{FONT}" font-size="12" fill="{SOFT}">Trung bình 3 tập thực nghiệm: CoMER đạt 60,74% (khớp mức 60,7% paper) vs PosFormer đạt 57,93%.</text>
+
+  <rect x="866" y="136" width="358" height="526" rx="10" fill="{CARD}" stroke="{RULE_LIGHT}" stroke-width="1.5"/>
+  <text x="890" y="168" font-family="{MONO}" font-size="11" font-weight="700" fill="{BLUE}">CHỈ SỐ MỞ RỘNG (≤1 / ≤2 / ≤3 LỖI)</text>
+
+  <rect x="890" y="186" width="310" height="114" rx="8" fill="{CARD_ALT}"/>
+  <text x="906" y="210" font-family="{FONT}" font-size="13" font-weight="700" fill="{INK}">CROHME 2014 (n=986)</text>
+  <text x="906" y="234" font-family="{FONT}" font-size="12" fill="{ACCENT}">CoMER: 61,46% · ≤1: 75,96 · ≤2: 82,56 · ≤3: 86,31</text>
+  <text x="906" y="256" font-family="{FONT}" font-size="12" fill="{BLUE}">PosFormer: 55,48% · ≤1: 73,63 · ≤2: 80,63 · ≤3: 85,70</text>
+  <text x="906" y="280" font-family="{FONT}" font-size="11.5" fill="{MUTED}">Chênh lệch ExpRate: −5,98 điểm %</text>
+
+  <rect x="890" y="314" width="310" height="114" rx="8" fill="{CARD_ALT}"/>
+  <text x="906" y="338" font-family="{FONT}" font-size="13" font-weight="700" fill="{INK}">CROHME 2016 (n=1.147)</text>
+  <text x="906" y="362" font-family="{FONT}" font-size="12" fill="{ACCENT}">CoMER: 59,37% · ≤1: 75,59 · ≤2: 82,39 · ≤3: 87,18</text>
+  <text x="906" y="384" font-family="{FONT}" font-size="12" fill="{BLUE}">PosFormer: 57,19% · ≤1: 74,72 · ≤2: 82,30 · ≤3: 86,84</text>
+  <text x="906" y="408" font-family="{FONT}" font-size="11.5" fill="{MUTED}">Chênh lệch ExpRate: −2,18 điểm %</text>
+
+  <rect x="890" y="442" width="310" height="114" rx="8" fill="{BLUE_BG}" stroke="{BLUE}" stroke-width="1"/>
+  <text x="906" y="466" font-family="{FONT}" font-size="13" font-weight="700" fill="{BLUE}">CROHME 2019 (n=1.199) — Tiệm cận</text>
+  <text x="906" y="490" font-family="{FONT}" font-size="12" fill="{ACCENT}">CoMER: 61,38% · ≤1: 78,40 · ≤2: 84,57 · ≤3: 88,24</text>
+  <text x="906" y="512" font-family="{FONT}" font-size="12" fill="{BLUE}">PosFormer: 61,13% · ≤1: <tspan font-weight="700">78,48</tspan> · ≤2: <tspan font-weight="700">85,24</tspan> · ≤3: <tspan font-weight="700">89,24</tspan></text>
+  <text x="906" y="536" font-family="{FONT}" font-size="11.5" fill="{INK}">Chênh lệch chỉ −0,25%; ≤1, ≤2, ≤3 vượt CoMER!</text>
+
+  <rect x="890" y="572" width="310" height="68" rx="8" fill="{ACCENT_BG}" stroke="{ACCENT}" stroke-width="1"/>
+  <text x="906" y="596" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{ACCENT}">Nhận xét chính:</text>
+  <text x="906" y="616" font-family="{FONT}" font-size="12" fill="{INK}">PosFormer tiệm cận CoMER trên 2019 (61,13%);</text>
+  <text x="906" y="632" font-family="{FONT}" font-size="12" fill="{INK}">vẫn chọn checkpoint bằng greedy (55,58%).</text>
+"""
+write_slide("10_chart_results_bar.svg", slide_shell(10, TOTAL, "09 · KẾT QUẢ ĐỊNH LƯỢNG", "Kết quả Thực nghiệm trên CROHME 2014 / 2016 / 2019", "Đối chiếu ExpRate (%) thực nghiệm (Beam=10) với số liệu công bố trong Paper gốc", s10_body))
+
+# ==============================================================================
+# SLIDE 11: CoMER DEEP RESULTS (metrics.json)
+# ==============================================================================
+# Horizontal bar helper for length breakdown
+len_rows = [
+    ("≤ 10 token", 72.75, 74.82, 77.26, "400 / 421 / 431"),
+    ("11–20 token", 62.02, 57.01, 64.85, "287 / 335 / 404"),
+    ("21–50 token", 49.27, 48.58, 40.64, "274 / 352 / 342"),
+    ("&gt; 50 token", 8.00, 10.26, 9.09, "25 / 39 / 22"),
+]
+len_bars = []
+for idx, (lbl, v14, v16, v19, cnt) in enumerate(len_rows):
+    y0 = 204 + idx * 72
+    avg_v = (v14 + v16 + v19) / 3.0
+    bw = round((avg_v / 85.0) * 360, 1)
+    bar_col = ACCENT if idx < 3 else RED
+    len_bars.append(f'<text x="80" y="{y0+16}" font-family="{FONT}" font-size="13" font-weight="700" fill="{INK}">{lbl}</text>')
+    len_bars.append(f'<text x="80" y="{y0+36}" font-family="{MONO}" font-size="10.5" fill="{SOFT}">n = {cnt}</text>')
+    len_bars.append(f'<rect x="210" y="{y0+4}" width="360" height="22" rx="4" fill="{CARD_ALT}"/>')
+    len_bars.append(f'<rect x="210" y="{y0+4}" width="{bw}" height="22" rx="4" fill="{bar_col}"/>')
+    len_bars.append(f'<text x="{218+bw}" y="{y0+19}" font-family="{MONO}" font-size="11" font-weight="700" fill="{bar_col}">TB {avg_v:.1f}%</text>')
+    len_bars.append(f'<text x="210" y="{y0+42}" font-family="{MONO}" font-size="11" fill="{MUTED}">2014: {v14:.2f}%  |  2016: {v16:.2f}%  |  2019: {v19:.2f}%</text>')
+
+s11_body = f"""
+  <!-- Left Card: ExpRate by Length -->
+  <rect x="56" y="138" width="600" height="390" rx="10" fill="{CARD}" stroke="{RULE_LIGHT}" stroke-width="1.5"/>
+  <text x="80" y="170" font-family="{MONO}" font-size="11" font-weight="700" fill="{ACCENT}" letter-spacing="1.2">EXPRATE (%) THEO ĐỘ DÀI CHUỖI LATEX (metrics.json)</text>
+  {"".join(len_bars)}
+  <rect x="80" y="486" width="552" height="28" rx="6" fill="{RED_BG}"/>
+  <text x="92" y="504" font-family="{FONT}" font-size="11.5" font-weight="700" fill="{RED}">Sụt giảm mạnh khi &gt;50 token: từ ~75% (≤10) xuống chỉ ~9% (&gt;50) do tích lũy lỗi.</text>
+
+  <!-- Right Card: TER, Unbalanced Braces, Eval Time -->
+  <rect x="676" y="138" width="548" height="390" rx="10" fill="{CARD}" stroke="{RULE_LIGHT}" stroke-width="1.5"/>
+  <text x="700" y="170" font-family="{MONO}" font-size="11" font-weight="700" fill="{BLUE}" letter-spacing="1.2">CHỈ SỐ CHẤT LƯỢNG &amp; TỐC ĐỘ ĐÁNH GIÁ (AJS BEAM=10)</text>
+
+  <rect x="700" y="190" width="500" height="36" rx="4" fill="{INK}"/>
+  <text x="716" y="213" font-family="{FONT}" font-size="12" font-weight="700" fill="#FFFFFF">Tập dữ liệu</text>
+  <text x="860" y="213" font-family="{FONT}" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">ExpRate</text>
+  <text x="950" y="213" font-family="{FONT}" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">TER</text>
+  <text x="1080" y="213" font-family="{FONT}" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">Ngoặc &#123;&#125; lỗi</text>
+  <text x="1184" y="213" font-family="{FONT}" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">Time (s)</text>
+
+  <rect x="700" y="230" width="500" height="44" fill="{CARD_ALT}"/>
+  <text x="716" y="257" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{INK}">CROHME 2014 (986)</text>
+  <text x="860" y="257" font-family="{MONO}" font-size="12.5" font-weight="700" fill="{ACCENT}" text-anchor="end">61,46%</text>
+  <text x="950" y="257" font-family="{MONO}" font-size="12.5" fill="{INK}" text-anchor="end">9,76%</text>
+  <text x="1080" y="257" font-family="{MONO}" font-size="12.5" fill="{RED}" text-anchor="end">3,14%</text>
+  <text x="1184" y="257" font-family="{MONO}" font-size="12.5" fill="{MUTED}" text-anchor="end">99,2s</text>
+
+  <rect x="700" y="276" width="500" height="44" fill="{CARD}"/>
+  <text x="716" y="303" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{INK}">CROHME 2016 (1.147)</text>
+  <text x="860" y="303" font-family="{MONO}" font-size="12.5" font-weight="700" fill="{ACCENT}" text-anchor="end">59,37%</text>
+  <text x="950" y="303" font-family="{MONO}" font-size="12.5" fill="{INK}" text-anchor="end">9,03%</text>
+  <text x="1080" y="303" font-family="{MONO}" font-size="12.5" fill="{RED}" text-anchor="end">3,49%</text>
+  <text x="1184" y="303" font-family="{MONO}" font-size="12.5" fill="{MUTED}" text-anchor="end">110,3s</text>
+
+  <rect x="700" y="322" width="500" height="44" fill="{CARD_ALT}"/>
+  <text x="716" y="349" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{INK}">CROHME 2019 (1.199)</text>
+  <text x="860" y="349" font-family="{MONO}" font-size="12.5" font-weight="700" fill="{ACCENT}" text-anchor="end">61,38%</text>
+  <text x="950" y="349" font-family="{MONO}" font-size="12.5" fill="{INK}" text-anchor="end">8,68%</text>
+  <text x="1080" y="349" font-family="{MONO}" font-size="12.5" fill="{RED}" text-anchor="end">2,75%</text>
+  <text x="1184" y="349" font-family="{MONO}" font-size="12.5" fill="{MUTED}" text-anchor="end">112,1s</text>
+
+  <rect x="700" y="384" width="500" height="126" rx="8" fill="{BLUE_BG}" stroke="{BLUE}" stroke-width="1"/>
+  <text x="716" y="410" font-family="{FONT}" font-size="13" font-weight="700" fill="{BLUE}">Phát hiện quan trọng từ metrics.json</text>
+  <text x="716" y="434" font-family="{FONT}" font-size="12" fill="{INK}">• <tspan font-weight="700">TER ổn định ~8,7–9,8%:</tspan> Phần lớn token đúng dù chuỗi sai 1–2 chỗ.</text>
+  <text x="716" y="456" font-family="{FONT}" font-size="12" fill="{INK}">• <tspan font-weight="700">Ngoặc &#123;&#125; không cân (~3,1%):</tspan> Chắc chắn sai cú pháp LaTeX — có thể sửa</text>
+  <text x="726" y="474" font-family="{FONT}" font-size="12" fill="{INK}">trực tiếp bằng ràng buộc đếm ngoặc khi beam search.</text>
+  <text x="716" y="496" font-family="{FONT}" font-size="12" fill="{INK}">• <tspan font-weight="700">Tập con 985 mẫu (2014):</tspan> Bỏ mẫu 505_em_51 (204 token) đạt <tspan font-weight="700">61,52%</tspan>.</text>
+
+  <!-- Bottom Strip -->
+  <rect x="56" y="546" width="1168" height="116" rx="10" fill="{CARD}" stroke="{RULE_LIGHT}" stroke-width="1.5"/>
+  <text x="80" y="576" font-family="{MONO}" font-size="11" font-weight="700" fill="{INK}">Ý NGHĨA ĐỐI VỚI THỰC NGHIỆM &amp; ỨNG DỤNG THỰC TẾ</text>
+  <text x="80" y="602" font-family="{FONT}" font-size="13" fill="{MUTED}">• Với biểu thức ngắn và vừa (≤20 token, chiếm ~70% tập test), CoMER đạt độ tin cậy cao (~62–77% khớp tuyệt đối, ~83–88% ≤2 lỗi).</text>
+  <text x="80" y="626" font-family="{FONT}" font-size="13" fill="{MUTED}">• Tốc độ suy luận toàn tập ~100–112 giây/tập trên 1 GPU T4 (~0,1s/ảnh) nhờ KV-cache; trên CPU demo đạt 0,3–0,8s/ảnh.</text>
+  <text x="80" y="648" font-family="{FONT}" font-size="13" fill="{ACCENT}">• Điểm nghẽn lớn nhất nằm ở biểu thức dài &gt;50 token (8–10%) và 3% lỗi mất cân bằng ngoặc &#123;&#125;.</text>
+"""
+write_slide("11_results_comer_deep.svg", slide_shell(11, TOTAL, "10 · KẾT QUẢ SÂU COMER", "Phân tích Chi tiết Hiệu năng CoMER (metrics.json)", "Đánh giá theo độ dài biểu thức, Token Error Rate (TER), lỗi cú pháp ngoặc và thời gian suy luận", s11_body))
+
+# ==============================================================================
+# SLIDE 12: PosFormer DEEP RESULTS + ABLATION + MNE (detailed_results.json)
+# ==============================================================================
+s12_body = f"""
+  <!-- Top Left: Detailed Metrics (results.json) -->
+  <rect x="56" y="138" width="600" height="256" rx="10" fill="{CARD}" stroke="{BLUE}" stroke-width="1.5"/>
+  <text x="80" y="168" font-family="{MONO}" font-size="11" font-weight="700" fill="{BLUE}" letter-spacing="1.2">CHỈ SỐ POSFORMER BEAM=10 (results.json)</text>
+
+  <rect x="80" y="184" width="552" height="32" rx="4" fill="{BLUE}"/>
+  <text x="92" y="205" font-family="{FONT}" font-size="11.5" font-weight="700" fill="#FFFFFF">Tập (n)</text>
+  <text x="242" y="205" font-family="{FONT}" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="end">Đúng</text>
+  <text x="330" y="205" font-family="{FONT}" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="end">ExpRate</text>
+  <text x="425" y="205" font-family="{FONT}" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="end">≤1 (%)</text>
+  <text x="520" y="205" font-family="{FONT}" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="end">≤2 (%)</text>
+  <text x="615" y="205" font-family="{FONT}" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="end">≤3 (%)</text>
+
+  <rect x="80" y="220" width="552" height="36" fill="{CARD_ALT}"/>
+  <text x="92" y="243" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}">2014 (986)</text>
+  <text x="242" y="243" font-family="{MONO}" font-size="11.5" fill="{INK}" text-anchor="end">547</text>
+  <text x="330" y="243" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{BLUE}" text-anchor="end">55,48%</text>
+  <text x="425" y="243" font-family="{MONO}" font-size="11.5" fill="{MUTED}" text-anchor="end">73,63%</text>
+  <text x="520" y="243" font-family="{MONO}" font-size="11.5" fill="{MUTED}" text-anchor="end">80,63%</text>
+  <text x="615" y="243" font-family="{MONO}" font-size="11.5" fill="{MUTED}" text-anchor="end">85,70%</text>
+
+  <rect x="80" y="258" width="552" height="36" fill="{CARD}"/>
+  <text x="92" y="281" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}">2016 (1.147)</text>
+  <text x="242" y="281" font-family="{MONO}" font-size="11.5" fill="{INK}" text-anchor="end">656</text>
+  <text x="330" y="281" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{BLUE}" text-anchor="end">57,19%</text>
+  <text x="425" y="281" font-family="{MONO}" font-size="11.5" fill="{MUTED}" text-anchor="end">74,72%</text>
+  <text x="520" y="281" font-family="{MONO}" font-size="11.5" fill="{MUTED}" text-anchor="end">82,30%</text>
+  <text x="615" y="281" font-family="{MONO}" font-size="11.5" fill="{MUTED}" text-anchor="end">86,84%</text>
+
+  <rect x="80" y="296" width="552" height="36" fill="{BLUE_BG}"/>
+  <text x="92" y="319" font-family="{FONT}" font-size="12" font-weight="700" fill="{BLUE}">2019 (1.199)</text>
+  <text x="242" y="319" font-family="{MONO}" font-size="11.5" fill="{INK}" text-anchor="end">733</text>
+  <text x="330" y="319" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{BLUE}" text-anchor="end">61,13%</text>
+  <text x="425" y="319" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{GREEN}" text-anchor="end">78,48%</text>
+  <text x="520" y="319" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{GREEN}" text-anchor="end">85,24%</text>
+  <text x="615" y="319" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{GREEN}" text-anchor="end">89,24%</text>
+
+  <text x="80" y="356" font-family="{FONT}" font-size="12" fill="{INK}">• <tspan font-weight="700" fill="{GREEN}">CROHME 2019:</tspan> ≤1 (78,48%), ≤2 (85,24%) &amp; ≤3 (89,24%) đều vượt CoMER.</text>
+  <text x="80" y="376" font-family="{FONT}" font-size="12" fill="{MUTED}">• Train 180 epoch trên Modal A100 (bfloat16, KV-cache): ~1,6–2,0 phút/epoch.</text>
+
+  <!-- Top Right: ExpRate by Length -->
+  <rect x="672" y="138" width="552" height="256" rx="10" fill="{CARD}" stroke="{RULE_LIGHT}" stroke-width="1.5"/>
+  <text x="696" y="168" font-family="{MONO}" font-size="11" font-weight="700" fill="{ACCENT}" letter-spacing="1.2">EXPRATE (%) THEO ĐỘ DÀI CHUỖI (detailed_results.json)</text>
+
+  <rect x="696" y="184" width="504" height="32" rx="4" fill="{INK}"/>
+  <text x="710" y="205" font-family="{FONT}" font-size="11.5" font-weight="700" fill="#FFFFFF">Nhóm độ dài</text>
+  <text x="898" y="205" font-family="{FONT}" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="end">CROHME 2014</text>
+  <text x="1042" y="205" font-family="{FONT}" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="end">CROHME 2016</text>
+  <text x="1186" y="205" font-family="{FONT}" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="end">CROHME 2019</text>
+
+  <rect x="696" y="220" width="504" height="34" fill="{CARD_ALT}"/>
+  <text x="710" y="242" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}">≤ 10 token</text>
+  <text x="898" y="242" font-family="{MONO}" font-size="11.5" fill="{INK}" text-anchor="end">71,50% (286/400)</text>
+  <text x="1042" y="242" font-family="{MONO}" font-size="11.5" fill="{INK}" text-anchor="end">74,35% (313/421)</text>
+  <text x="1186" y="242" font-family="{MONO}" font-size="11.5" fill="{INK}" text-anchor="end">76,10% (328/431)</text>
+
+  <rect x="696" y="256" width="504" height="34" fill="{CARD}"/>
+  <text x="710" y="278" font-family="{FONT}" font-size="12" font-weight="700" fill="{BLUE}">11–20 token</text>
+  <text x="898" y="278" font-family="{MONO}" font-size="11.5" fill="{INK}" text-anchor="end">55,75% (160/287)</text>
+  <text x="1042" y="278" font-family="{MONO}" font-size="11.5" fill="{INK}" text-anchor="end">54,93% (184/335)</text>
+  <text x="1186" y="278" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{GREEN}" text-anchor="end">65,59% (265/404)</text>
+
+  <rect x="696" y="292" width="504" height="34" fill="{CARD_ALT}"/>
+  <text x="710" y="314" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}">21–50 token</text>
+  <text x="898" y="314" font-family="{MONO}" font-size="11.5" fill="{MUTED}" text-anchor="end">39,78% (109/274)</text>
+  <text x="1042" y="314" font-family="{MONO}" font-size="11.5" fill="{MUTED}" text-anchor="end">38,07% (134/352)</text>
+  <text x="1186" y="314" font-family="{MONO}" font-size="11.5" fill="{MUTED}" text-anchor="end">39,77% (136/342)</text>
+
+  <rect x="696" y="328" width="504" height="34" fill="{RED_BG}"/>
+  <text x="710" y="350" font-family="{FONT}" font-size="12" font-weight="700" fill="{RED}">&gt; 50 token</text>
+  <text x="898" y="350" font-family="{MONO}" font-size="11.5" fill="{RED}" text-anchor="end">4,00% (1/25)</text>
+  <text x="1042" y="350" font-family="{MONO}" font-size="11.5" fill="{RED}" text-anchor="end">5,13% (2/39)</text>
+  <text x="1186" y="350" font-family="{MONO}" font-size="11.5" fill="{RED}" text-anchor="end">9,09% (2/22)</text>
+
+  <text x="696" y="382" font-family="{FONT}" font-size="11.5" fill="{INK}">• Nhóm 11–20 trên CROHME 2019 đạt <tspan font-weight="700" fill="{GREEN}">65,59%</tspan>, vượt CoMER (64,85%).</text>
+
+  <!-- Bottom Card: Ablation + MNE (PosFormer.pdf) -->
+  <rect x="56" y="410" width="1168" height="252" rx="10" fill="{CARD}" stroke="{RULE_LIGHT}" stroke-width="1.5"/>
+  <text x="80" y="440" font-family="{MONO}" font-size="11" font-weight="700" fill="{INK}" letter-spacing="1.2">ĐỐI CHIẾU LÝ THUYẾT: ABLATION (+PF / +IAC) &amp; TẬP LỒNG SÂU MNE (PAPER POSFORMER)</text>
+
+  <!-- Left Half: Ablation -->
+  <rect x="80" y="458" width="540" height="30" rx="4" fill="{ACCENT}"/>
+  <text x="94" y="478" font-family="{FONT}" font-size="11.5" font-weight="700" fill="#FFFFFF">Ablation (CROHME 2014)</text>
+  <text x="410" y="478" font-family="{FONT}" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="end">ExpRate</text>
+  <text x="515" y="478" font-family="{FONT}" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="end">Mức tăng</text>
+  <text x="606" y="478" font-family="{FONT}" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="end">Params</text>
+
+  <rect x="80" y="490" width="540" height="32" fill="{CARD_ALT}"/>
+  <text x="94" y="511" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}">Baseline (CoMER)</text>
+  <text x="410" y="511" font-family="{MONO}" font-size="12" fill="{INK}" text-anchor="end">59,33%</text>
+  <text x="515" y="511" font-family="{MONO}" font-size="12" fill="{MUTED}" text-anchor="end">—</text>
+  <text x="606" y="511" font-family="{MONO}" font-size="12" fill="{MUTED}" text-anchor="end">6,38M</text>
+
+  <rect x="80" y="524" width="540" height="32" fill="{CARD}"/>
+  <text x="94" y="545" font-family="{FONT}" font-size="12" font-weight="700" fill="{BLUE}">+ Position Forest (PF)</text>
+  <text x="410" y="545" font-family="{MONO}" font-size="12" font-weight="700" fill="{BLUE}" text-anchor="end">62,13%</text>
+  <text x="515" y="545" font-family="{MONO}" font-size="12" font-weight="700" fill="{GREEN}" text-anchor="end">+2,80%</text>
+  <text x="606" y="545" font-family="{MONO}" font-size="12" fill="{MUTED}" text-anchor="end">6,42M</text>
+
+  <rect x="80" y="558" width="540" height="32" fill="{ACCENT_BG}"/>
+  <text x="94" y="579" font-family="{FONT}" font-size="12" font-weight="700" fill="{ACCENT}">+ PF + IAC (PosFormer)</text>
+  <text x="410" y="579" font-family="{MONO}" font-size="12" font-weight="700" fill="{ACCENT}" text-anchor="end">62,64%</text>
+  <text x="515" y="579" font-family="{MONO}" font-size="12" font-weight="700" fill="{GREEN}" text-anchor="end">+3,31%</text>
+  <text x="606" y="579" font-family="{MONO}" font-size="12" fill="{MUTED}" text-anchor="end">6,42M</text>
+
+  <!-- Right Half: MNE Cards -->
+  <rect x="644" y="458" width="174" height="132" rx="8" fill="{CARD_ALT}"/>
+  <text x="660" y="484" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{SOFT}">MNE N1 (Cấp 1)</text>
+  <text x="660" y="530" font-family="{FONT}" font-size="30" font-weight="700" fill="{BLUE}">60,59%</text>
+  <text x="660" y="566" font-family="{FONT}" font-size="11.5" fill="{MUTED}">Mũ / phân số đơn tầng.</text>
+
+  <rect x="834" y="458" width="174" height="132" rx="8" fill="{CARD_ALT}"/>
+  <text x="850" y="484" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{SOFT}">MNE N2 (Cấp 2)</text>
+  <text x="850" y="530" font-family="{FONT}" font-size="30" font-weight="700" fill="{BLUE}">38,82%</text>
+  <text x="850" y="566" font-family="{FONT}" font-size="11.5" fill="{MUTED}">Cấu trúc lồng 2 tầng.</text>
+
+  <rect x="1024" y="458" width="176" height="132" rx="8" fill="{GREEN_BG}" stroke="{GREEN}" stroke-width="1.5"/>
+  <text x="1040" y="484" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{GREEN}">MNE N3 (≥3 tầng)</text>
+  <text x="1040" y="524" font-family="{FONT}" font-size="28" font-weight="700" fill="{GREEN}">34,08%</text>
+  <text x="1040" y="550" font-family="{MONO}" font-size="14" font-weight="700" fill="{GREEN}">(+10,04%)</text>
+  <text x="1040" y="576" font-family="{FONT}" font-size="11.5" fill="{INK}">Vượt trội baseline!</text>
+
+  <text x="80" y="622" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{INK}">Tổng kết đối chiếu:</text>
+  <text x="218" y="622" font-family="{FONT}" font-size="12.5" fill="{MUTED}">PosFormer có trần hiệu năng rất cao trên cấu trúc lồng sâu (N3 +10,04%), thực nghiệm 120 ep đã bắt kịp ở TER 2019 (8,18%) và ≤1 lỗi (78,57%).</text>
+  <text x="80" y="644" font-family="{FONT}" font-size="12" fill="{SOFT}">Khoảng cách ở chuỗi 21–50 token (38–40% vs 41–49% của CoMER) phản ánh rõ việc PosFormer mới giảm LR 1 lần và chưa có pha tinh chỉnh ở LR nhỏ.</text>
+"""
+write_slide("12_results_posformer_deep.svg", slide_shell(12, TOTAL, "11 · KẾT QUẢ SÂU POSFORMER", "Số liệu Chi tiết PosFormer, Ablation & Tập MNE", "Phân tích theo độ dài, TER, lỗi ngoặc, thời gian eval (detailed_results.json) và đối chiếu lý thuyết", s12_body))
+
+# ==============================================================================
+# SLIDE 13: COMPREHENSIVE COMPARISON
+# ==============================================================================
+rows_13 = [
+    ("Backbone &amp; Decoder", "DenseNet-B (24, 3×16) + Transformer 3 lớp (d=256)", "Giống hệt CoMER", True),
+    ("Coverage &amp; Vị trí", "ARM Fusion (self + cross)", "ARM Fusion + IAC + Position Forest (M/L/R)", False),
+    ("Tham số (Train / Infer)", "6,38M / 6,38M", "6,43M / 6,42M (bỏ 13K PF khi infer)", True),
+    ("Vocabulary &amp; Batching", "113 token · max_batch_pixels=320k, W≤1024", "112 token · bs=16, accum=2, W≤1024 (0 OOM)", False),
+    ("Optimizer &amp; Grad Clip", "SGD (lr=0.08, mom=0.9), không clip grad", "SGD (lr=0.08, mom=0.9), clip grad norm = 1.0", True),
+    ("LR Scheduler &amp; Epoch", "161 ep · factor=0.25 (0.08→0.02→0.005)", "180 ep · factor=0.25 (0.08→0.02→0.005)", True),
+    ("Validation Decode", "AJS (beam=10) — khớp hoàn toàn lúc Test", "Greedy + KV-cache — vẫn lệch tiêu chí Beam Test", False),
+    ("ExpRate TB (2014/16/19)", "60,74% (61,46% / 59,37% / 61,38%)", "57,93% (55,48% / 57,19% / 61,13%)", False),
+    ("Dung sai ≤1 / ≤3 (2019)", "78,40% / 88,24%", "78,48% / 89,24% (vượt CoMER)", False),
+    ("Hỗ trợ KV-cache", "Có (AJS beam=10)", "Có (greedy_batch &amp; beam_search)", True),
+    ("Precision &amp; Phần cứng", "fp32 (Kaggle T4)", "bfloat16 (Modal A100)", True),
+    ("Tốc độ Train", "~6,8–7,1 phút/epoch (Kaggle T4, fp32)", "~1,6–2,0 phút/epoch (Modal A100, bfloat16)", True),
+]
+tbl_rows = []
+for idx, (k, c_v, p_v, neutral) in enumerate(rows_13):
+    ry = 180 + idx * 30
+    bg_r = CARD_ALT if idx % 2 == 0 else CARD
+    tbl_rows.append(f'<rect x="56" y="{ry}" width="1168" height="30" fill="{bg_r}"/>')
+    tbl_rows.append(f'<text x="74" y="{ry+20}" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}">{k}</text>')
+    tbl_rows.append(f'<text x="330" y="{ry+20}" font-family="{FONT}" font-size="11.5" fill="{INK}">{c_v}</text>')
+    tbl_rows.append(f'<text x="780" y="{ry+20}" font-family="{FONT}" font-size="11.5" fill="{BLUE if not neutral else INK}">{p_v}</text>')
+
+s13_body = f"""
+  <rect x="56" y="138" width="1168" height="40" rx="6" fill="{INK}"/>
+  <text x="74" y="163" font-family="{FONT}" font-size="12.5" font-weight="700" fill="#FFFFFF">Hạng mục so sánh</text>
+  <text x="330" y="163" font-family="{FONT}" font-size="12.5" font-weight="700" fill="#FED7AA">CoMER (E4 – Fusion)</text>
+  <text x="780" y="163" font-family="{FONT}" font-size="12.5" font-weight="700" fill="#BFDBFE">PosFormer (Modal A100)</text>
+  {"".join(tbl_rows)}
+  <rect x="56" y="138" width="1168" height="402" rx="6" fill="none" stroke="{RULE}" stroke-width="1"/>
+
+  <rect x="56" y="556" width="376" height="108" rx="8" fill="{ACCENT_BG}" stroke="{ACCENT}" stroke-width="1"/>
+  <text x="74" y="580" font-family="{FONT}" font-size="13" font-weight="700" fill="{ACCENT}">Tối ưu hệ thống (A100)</text>
+  <text x="74" y="602" font-family="{FONT}" font-size="12" fill="{INK}">180 ep, factor=0.25, bfloat16, KV-cache</text>
+  <text x="74" y="620" font-family="{FONT}" font-size="12" fill="{INK}">&amp; W≤1024 giúp train ~1,6–2,0 phút/ep</text>
+  <text x="74" y="638" font-family="{FONT}" font-size="12" fill="{INK}">với 0 lần OOM và 2 nhịp giảm LR.</text>
+
+  <rect x="452" y="556" width="376" height="108" rx="8" fill="{BLUE_BG}" stroke="{BLUE}" stroke-width="1"/>
+  <text x="470" y="580" font-family="{FONT}" font-size="13" font-weight="700" fill="{BLUE}">Nguyên nhân còn lệch (−2,81%)</text>
+  <text x="470" y="602" font-family="{FONT}" font-size="12" fill="{INK}">CoMER chọn checkpoint bằng AJS (beam=10),</text>
+  <text x="470" y="620" font-family="{FONT}" font-size="12" fill="{INK}">còn PosFormer vẫn chọn bằng greedy</text>
+  <text x="470" y="638" font-family="{FONT}" font-size="12" fill="{INK}">nên best.pt chưa tối ưu nhất cho beam=10.</text>
+
+  <rect x="848" y="556" width="376" height="108" rx="8" fill="{CARD}" stroke="{RULE}" stroke-width="1.2"/>
+  <text x="866" y="580" font-family="{FONT}" font-size="13" font-weight="700" fill="{INK}">Khác biệt tập 2019 vs 2014</text>
+  <text x="866" y="602" font-family="{FONT}" font-size="12" fill="{MUTED}">Trên CROHME 2019, PosFormer đạt 61,13%</text>
+  <text x="866" y="620" font-family="{FONT}" font-size="12" fill="{MUTED}">(chỉ kém CoMER 0,25%) và vượt hẳn ở các chỉ</text>
+  <text x="866" y="638" font-family="{FONT}" font-size="12" fill="{MUTED}">số dung sai ≤1 (78,48%), ≤2 (85,24%), ≤3 (89,24%).</text>
+"""
+write_slide("13_comprehensive_comparison.svg", slide_shell(13, TOTAL, "12 · SO SÁNH TOÀN DIỆN", "Đối chiếu Cấu hình, Tham số & Kết quả", "Tổng hợp khác biệt thực thi giữa CoMER Fusion (60,74%) và PosFormer (57,93%)", s13_body))
+
+# ==============================================================================
+# SLIDE 14: CONCLUSION & RECOMMENDATIONS
+# ==============================================================================
+s14_body = f"""
+  <rect x="56" y="138" width="1168" height="122" rx="10" fill="{INK}"/>
+  <text x="84" y="170" font-family="{MONO}" font-size="11" font-weight="700" fill="#FDBA74" letter-spacing="1.2">KẾT LUẬN CHÍNH</text>
+  <text x="84" y="200" font-family="{FONT}" font-size="15.5" font-weight="700" fill="#FFFFFF">1. Tái tạo thành công CoMER Fusion từ đầu: đạt trung bình 60,74% trên 3 tập CROHME (khớp mức 60,7% của paper gốc).</text>
+  <text x="84" y="226" font-family="{FONT}" font-size="15.5" font-weight="700" fill="#FFFFFF">2. PosFormer (180 ep, A100, KV-cache, bf16) đạt 57,93% TB: CROHME 2016 đạt 57,19%, 2019 đạt 61,13% (≤3: 89,24%).</text>
+  <text x="84" y="248" font-family="{FONT}" font-size="13" fill="#CBD5E1">Tốc độ train đạt ~1,6–2,0 phút/epoch (0 OOM); khoảng cách −2,81% TB chủ yếu do validation vẫn dùng greedy.</text>
+
+  <text x="56" y="294" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{ACCENT}" letter-spacing="1.2">ĐIỂM ĐẠT ĐƯỢC &amp; HƯỚNG PHÁT TRIỂN TIẾP THEO</text>
+
+  <rect x="56" y="312" width="572" height="164" rx="10" fill="{CARD}" stroke="{BLUE}" stroke-width="1.5"/>
+  <rect x="80" y="334" width="32" height="32" rx="16" fill="{BLUE}"/>
+  <text x="96" y="355" font-family="{MONO}" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="126" y="355" font-family="{FONT}" font-size="16" font-weight="700" fill="{BLUE}">Tối ưu hóa đã triển khai ở PosFormer</text>
+  <text x="80" y="388" font-family="{FONT}" font-size="13" fill="{INK}">• Tích hợp KV-cache cho decoder &amp; chuyển sang <tspan font-weight="700">bfloat16</tspan>.</text>
+  <text x="80" y="412" font-family="{FONT}" font-size="13" fill="{INK}">• Kéo dài 180 epoch (<tspan font-family="{MONO}" font-weight="700">factor=0.25, patience=8</tspan>), chặn W≤1024,</text>
+  <text x="90" y="432" font-family="{FONT}" font-size="13" fill="{INK}">tăng batch=16, accum=2 giúp đạt ~1,6–2,0 phút/ep (0 OOM).</text>
+
+  <rect x="652" y="312" width="572" height="164" rx="10" fill="{CARD}" stroke="{ACCENT}" stroke-width="1.5"/>
+  <rect x="676" y="334" width="32" height="32" rx="16" fill="{ACCENT}"/>
+  <text x="692" y="355" font-family="{MONO}" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="722" y="355" font-family="{FONT}" font-size="16" font-weight="700" fill="{ACCENT}">Chọn Checkpoint bằng Beam Search (AJS)</text>
+  <text x="676" y="388" font-family="{FONT}" font-size="13" fill="{INK}">• Dùng <tspan font-family="{MONO}" font-weight="700">beam_search</tspan> (đã có KV-cache) ngay lúc validation</text>
+  <text x="676" y="412" font-family="{FONT}" font-size="13" fill="{INK}">để chọn <tspan font-family="{MONO}" font-weight="700">posformer_best.pt</tspan> trực tiếp cho beam=10,</text>
+  <text x="686" y="432" font-family="{FONT}" font-size="13" fill="{INK}">đồng bộ hoàn toàn tiêu chí chọn mô hình với CoMER.</text>
+
+  <rect x="56" y="494" width="572" height="164" rx="10" fill="{CARD}" stroke="{RULE}" stroke-width="1.5"/>
+  <rect x="80" y="516" width="32" height="32" rx="16" fill="{INK}"/>
+  <text x="96" y="537" font-family="{MONO}" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="126" y="537" font-family="{FONT}" font-size="16" font-weight="700" fill="{INK}">Đánh giá chi tiết &amp; đồng bộ Vocabulary</text>
+  <text x="80" y="570" font-family="{FONT}" font-size="13" fill="{INK}">• Chạy <tspan font-family="{MONO}" font-weight="700">detailed_evaluate</tspan> trên PosFormer để đo TER,</text>
+  <text x="90" y="590" font-family="{FONT}" font-size="13" fill="{INK}">lỗi ngoặc &#123;&#125; và thời gian test thực tế với KV-cache.</text>
+  <text x="80" y="614" font-family="{FONT}" font-size="13" fill="{INK}">• Dùng chung <tspan font-family="{MONO}">dictionary.txt</tspan> (113 token) giữa hai mô hình.</text>
+
+  <rect x="652" y="494" width="572" height="164" rx="10" fill="{CARD}" stroke="{GREEN}" stroke-width="1.5"/>
+  <rect x="676" y="516" width="32" height="32" rx="16" fill="{GREEN}"/>
+  <text x="692" y="537" font-family="{MONO}" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="722" y="537" font-family="{FONT}" font-size="16" font-weight="700" fill="{GREEN}">Cải tiến Decode Cú pháp &amp; Dữ liệu thực tế</text>
+  <text x="676" y="570" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Ràng buộc ngoặc &#123;&#125; khi beam search:</tspan> khắc phục ~3% lỗi</text>
+  <text x="686" y="590" font-family="{FONT}" font-size="13" fill="{INK}">mất cân bằng ngoặc (như ca RIT_2014_101).</text>
+  <text x="676" y="614" font-family="{FONT}" font-size="13" fill="{INK}">• Bổ sung augmentation (xoay nhẹ, độ dày nét) &amp; MathWriting.</text>
+"""
+write_slide("14_conclusion_recommendations.svg", slide_shell(14, TOTAL, "13 · KẾT LUẬN & ĐỀ XUẤT", "Tổng kết Thực nghiệm & Hướng Cải tiến", "Lộ trình tối ưu hóa PosFormer và nâng cao độ bền nhận dạng công thức toán học viết tay", s14_body))
+
+print("Generated 14 SVG slides successfully!")

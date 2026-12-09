@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="vi" data-pptx-page-role="cover" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="60%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F2942"/>
+    </linearGradient>
+    <linearGradient id="accentBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="url(#bgGrad)"/>
+
+  <circle id="deco-ring-1" cx="1140" cy="140" r="220" fill="#1E3A8A" fill-opacity="0.18" data-pptx-role="decoration"/>
+  <circle id="deco-ring-2" cx="1140" cy="140" r="140" fill="#0D9488" fill-opacity="0.14" data-pptx-role="decoration"/>
+  <rect id="deco-left-bar" x="0" y="0" width="12" height="720" fill="url(#accentBar)" data-pptx-role="decoration"/>
+
+  <g id="cover-hero" data-pptx-bounds="88 108 1104 290">
+    <rect x="88" y="108" width="380" height="36" rx="18" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+    <text x="108" y="131" font-size="13" font-weight="bold" fill="#38BDF8" letter-spacing="1.2">BÁO CÁO THỰC NGHIỆM HMER — CROHME</text>
+
+    <text x="88" y="218" font-size="44" font-weight="bold" fill="#FFFFFF">Nhận dạng Biểu thức Toán học Viết tay</text>
+    <text x="88" y="274" font-size="40" font-weight="bold" fill="#38BDF8">CoMER (ECCV 2022) vs PosFormer (ECCV 2024)</text>
+
+    <rect x="88" y="304" width="220" height="5" rx="2.5" fill="url(#accentBar)"/>
+
+    <text x="88" y="352" font-size="20" fill="#CBD5E1">Phân tích bài toán, kiến trúc, điểm mạnh/yếu, quá trình huấn luyện
+      <tspan x="88" dy="30">và đối chiếu kết quả thực nghiệm trên bộ dữ liệu CROHME 2014 / 2016 / 2019</tspan>
+    </text>
+  </g>
+
+  <g id="cover-cards" data-pptx-bounds="88 452 1104 148">
+    <rect x="88" y="452" width="340" height="148" rx="12" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+    <rect x="88" y="452" width="340" height="6" rx="3" fill="#3B82F6"/>
+    <text x="112" y="488" font-size="14" font-weight="bold" fill="#93C5FD">BASELINE — CoMER (Fusion)</text>
+    <text x="112" y="536" font-size="34" font-weight="bold" fill="#FFFFFF">60,74%</text>
+    <text x="112" y="566" font-size="13" fill="#94A3B8">ExpRate TB (161 epochs, Kaggle T4, 6,38M params)</text>
+
+    <rect x="468" y="452" width="340" height="148" rx="12" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+    <rect x="468" y="452" width="340" height="6" rx="3" fill="#14B8A6"/>
+    <text x="492" y="488" font-size="14" font-weight="bold" fill="#5EEAD4">NÂNG CẤP — PosFormer (PF + IAC)</text>
+    <text x="492" y="536" font-size="34" font-weight="bold" fill="#FFFFFF">57,52%</text>
+    <text x="492" y="566" font-size="13" fill="#94A3B8">ExpRate TB (120 epochs, Modal A10G, 6,42M infer)</text>
+
+    <rect x="848" y="452" width="344" height="148" rx="12" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+    <rect x="848" y="452" width="344" height="6" rx="3" fill="#F59E0B"/>
+    <text x="872" y="488" font-size="14" font-weight="bold" fill="#FCD34D">BỘ DỮ LIỆU CHUNG (TRAIN TỪ ĐẦU)</text>
+    <text x="872" y="536" font-size="34" font-weight="bold" fill="#FFFFFF">8.834 / 3.332</text>
+    <text x="872" y="566" font-size="13" fill="#94A3B8">Train / Test (14: 986, 16: 1.147, 19: 1.199)</text>
+  </g>
+
+  <text id="footer-text" x="88" y="668" font-size="13" fill="#64748B" data-pptx-role="footer">Môn Học máy — Đại học Bách Khoa, Đại học Đà Nẵng | Huấn luyện từ đầu (không dùng pretrained weights)</text>
+</svg>

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="vi">
+
+  <rect width="1280" height="720" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="1280" height="5" fill="#BF4520"/>
+  <text x="56" y="42" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#BF4520" letter-spacing="1.5">11 · KẾT QUẢ SÂU POSFORMER</text>
+  <text x="56" y="76" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1E293B">Số liệu Chi tiết PosFormer, Ablation &amp; Tập MNE</text>
+  <text x="56" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#475569">Đối chiếu số mẫu đúng tuyệt đối, đóng góp của Position Forest + IAC và sức mạnh trên biểu thức lồng sâu</text>
+  <line x1="56" y1="118" x2="1224" y2="118" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Top Left: Experimental Exact Counts -->
+  <rect x="56" y="138" width="608" height="260" rx="10" fill="#FFFFFF" stroke="#2E5AA8" stroke-width="1.5"/>
+  <text x="80" y="170" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#2E5AA8" letter-spacing="1.2">KẾT QUẢ THỰC NGHIỆM POSFORMER (results.json · 120 EPOCH)</text>
+
+  <rect x="80" y="188" width="560" height="34" rx="4" fill="#2E5AA8"/>
+  <text x="96" y="210" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Tập dữ liệu</text>
+  <text x="290" y="210" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">Mẫu đúng</text>
+  <text x="380" y="210" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">ExpRate</text>
+  <text x="466" y="210" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">≤1 lỗi</text>
+  <text x="546" y="210" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">≤2 lỗi</text>
+  <text x="626" y="210" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">≤3 lỗi</text>
+
+  <rect x="80" y="226" width="560" height="36" fill="#F1F5F9"/>
+  <text x="96" y="249" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">CROHME 2014</text>
+  <text x="290" y="249" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#1E293B" text-anchor="end">556 / 986</text>
+  <text x="380" y="249" font-family="Consolas, Courier New, monospace" font-size="12.5" font-weight="700" fill="#2E5AA8" text-anchor="end">56,39%</text>
+  <text x="466" y="249" font-family="Consolas, Courier New, monospace" font-size="12" fill="#475569" text-anchor="end">73,53%</text>
+  <text x="546" y="249" font-family="Consolas, Courier New, monospace" font-size="12" fill="#475569" text-anchor="end">80,83%</text>
+  <text x="626" y="249" font-family="Consolas, Courier New, monospace" font-size="12" fill="#475569" text-anchor="end">85,70%</text>
+
+  <rect x="80" y="264" width="560" height="36" fill="#FFFFFF"/>
+  <text x="96" y="287" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">CROHME 2016</text>
+  <text x="290" y="287" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#1E293B" text-anchor="end">633 / 1.147</text>
+  <text x="380" y="287" font-family="Consolas, Courier New, monospace" font-size="12.5" font-weight="700" fill="#2E5AA8" text-anchor="end">55,19%</text>
+  <text x="466" y="287" font-family="Consolas, Courier New, monospace" font-size="12" fill="#475569" text-anchor="end">73,50%</text>
+  <text x="546" y="287" font-family="Consolas, Courier New, monospace" font-size="12" fill="#475569" text-anchor="end">81,87%</text>
+  <text x="626" y="287" font-family="Consolas, Courier New, monospace" font-size="12" fill="#475569" text-anchor="end">86,57%</text>
+
+  <rect x="80" y="302" width="560" height="36" fill="#EFF6FF"/>
+  <text x="96" y="325" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#2E5AA8">CROHME 2019</text>
+  <text x="290" y="325" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#1E293B" text-anchor="end">731 / 1.199</text>
+  <text x="380" y="325" font-family="Consolas, Courier New, monospace" font-size="12.5" font-weight="700" fill="#2E5AA8" text-anchor="end">60,97%</text>
+  <text x="466" y="325" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#15803D" text-anchor="end">78,57%</text>
+  <text x="546" y="325" font-family="Consolas, Courier New, monospace" font-size="12" fill="#475569" text-anchor="end">83,57%</text>
+  <text x="626" y="325" font-family="Consolas, Courier New, monospace" font-size="12" fill="#475569" text-anchor="end">88,07%</text>
+
+  <text x="80" y="366" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">• Tốc độ train trên Modal A10G (fp16): <tspan font-weight="700" fill="#1E293B">~4,1 phút/epoch</tspan> (~8 giờ cho 120 epoch).</text>
+  <text x="80" y="386" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">• Best Val (greedy): <tspan font-weight="700" fill="#1E293B">54,26%</tspan> tại epoch 114 (loss=0,1137; rec=0,0589; pos=0,0548).</text>
+
+  <!-- Top Right: Ablation Table 4 from PosFormer.pdf -->
+  <rect x="684" y="138" width="540" height="260" rx="10" fill="#FFFFFF" stroke="#BF4520" stroke-width="1.5"/>
+  <text x="708" y="170" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#BF4520" letter-spacing="1.2">NGHIÊN CỨU ABLATION (+PF / +IAC · TABLE 4 PAPER)</text>
+
+  <rect x="708" y="188" width="492" height="34" rx="4" fill="#1E293B"/>
+  <text x="724" y="210" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Cấu hình mô hình</text>
+  <text x="980" y="210" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">CROHME 2014</text>
+  <text x="1100" y="210" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">Mức tăng</text>
+  <text x="1186" y="210" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">Params</text>
+
+  <rect x="708" y="226" width="492" height="38" fill="#F1F5F9"/>
+  <text x="724" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">Baseline (CoMER)</text>
+  <text x="980" y="250" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#1E293B" text-anchor="end">59,33%</text>
+  <text x="1100" y="250" font-family="Consolas, Courier New, monospace" font-size="12" fill="#475569" text-anchor="end">—</text>
+  <text x="1186" y="250" font-family="Consolas, Courier New, monospace" font-size="12" fill="#475569" text-anchor="end">6,38M</text>
+
+  <rect x="708" y="266" width="492" height="38" fill="#FFFFFF"/>
+  <text x="724" y="290" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#2E5AA8">+ Position Forest (PF)</text>
+  <text x="980" y="290" font-family="Consolas, Courier New, monospace" font-size="12.5" font-weight="700" fill="#2E5AA8" text-anchor="end">62,13%</text>
+  <text x="1100" y="290" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#15803D" text-anchor="end">+2,80%</text>
+  <text x="1186" y="290" font-family="Consolas, Courier New, monospace" font-size="12" fill="#475569" text-anchor="end">6,42M*</text>
+
+  <rect x="708" y="306" width="492" height="38" fill="#FEF2EE"/>
+  <text x="724" y="330" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#BF4520">+ PF + IAC (PosFormer)</text>
+  <text x="980" y="330" font-family="Consolas, Courier New, monospace" font-size="12.5" font-weight="700" fill="#BF4520" text-anchor="end">62,64%</text>
+  <text x="1100" y="330" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#15803D" text-anchor="end">+3,31%</text>
+  <text x="1186" y="330" font-family="Consolas, Courier New, monospace" font-size="12" fill="#475569" text-anchor="end">6,42M*</text>
+
+  <text x="708" y="368" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">• Position Forest đóng góp phần lớn mức tăng (+2,80%), IAC tinh chỉnh thêm +0,51%.</text>
+  <text x="708" y="386" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">• (*Khi có scale-aug đạt 62,68% trên 2014; 13K tham số PF bỏ khi suy luận).</text>
+
+  <!-- Bottom Card: MNE Complex Nested Expressions -->
+  <rect x="56" y="416" width="1168" height="246" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="80" y="448" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#1E293B" letter-spacing="1.2">HIỆU NĂNG TRÊN TẬP BIỂU THỨC LỒNG NHAU PHỨC TẠP MNE (PAPER POSFORMER)</text>
+
+  <rect x="80" y="468" width="356" height="122" rx="8" fill="#F1F5F9"/>
+  <text x="100" y="496" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#64748B">MNE N1 (Độ sâu lồng cấp 1)</text>
+  <text x="100" y="540" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#2E5AA8">60,59%</text>
+  <text x="100" y="570" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">Xử lý tốt các phân số / mũ đơn tầng.</text>
+
+  <rect x="462" y="468" width="356" height="122" rx="8" fill="#F1F5F9"/>
+  <text x="482" y="496" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#64748B">MNE N2 (Độ sâu lồng cấp 2)</text>
+  <text x="482" y="540" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#2E5AA8">38,82%</text>
+  <text x="482" y="570" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">Giữ vững cấu trúc khi lồng 2 tầng.</text>
+
+  <rect x="844" y="468" width="356" height="122" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.5"/>
+  <text x="864" y="496" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#15803D">MNE N3 (Lồng sâu ≥3 tầng)</text>
+  <text x="864" y="540" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#15803D">34,08%</text>
+  <text x="1010" y="540" font-family="Consolas, Courier New, monospace" font-size="18" font-weight="700" fill="#15803D">(+10,04%)</text>
+  <text x="864" y="570" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1E293B">Vượt trội +10,04% so với baseline không có PF!</text>
+
+  <text x="80" y="622" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E293B">Giải thích khoảng cách Thực nghiệm vs Lý thuyết:</text>
+  <text x="80" y="644" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#475569">PosFormer có trần hiệu năng rất cao ở cấu trúc lồng sâu (N3 +10,04%), nhưng thực nghiệm hiện tại mới dừng ở 120 epoch (1 lần giảm LR), chưa khai thác hết pha hội tụ.</text>
+
+  <line x1="56" y1="680" x2="1224" y2="680" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="56" y="702" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748B">HMER trên CROHME · So sánh thực nghiệm CoMER Fusion vs PosFormer</text>
+  <text x="1224" y="702" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#475569" text-anchor="end">12 / 14</text>
+</svg>

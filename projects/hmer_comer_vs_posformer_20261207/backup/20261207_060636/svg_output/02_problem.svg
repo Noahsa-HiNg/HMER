@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="vi" data-pptx-page-role="content" font-family="Segoe UI, Arial, sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F8FAFC"/>
+  <rect id="top-bar" x="0" y="0" width="1280" height="6" fill="#2563EB" data-pptx-role="decoration"/>
+
+  <g id="header" data-pptx-bounds="48 24 1184 134">
+    <text x="48" y="44" font-size="13" font-weight="bold" fill="#2563EB">01 / ĐẶT VẤN ĐỀ</text>
+    <text x="48" y="80" font-size="30" font-weight="bold" fill="#0F172A">Bài toán HMER và Thách thức Cấu trúc 2D</text>
+    <line x1="48" y1="98" x2="1232" y2="98" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="48" y="114" width="1184" height="44" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+    <text x="68" y="142" font-size="15" font-weight="bold" fill="#1E40AF">Mục tiêu: Chuyển ảnh xám biểu thức toán viết tay thành chuỗi LaTeX hợp lệ — train hoàn toàn từ đầu trên CROHME.</text>
+  </g>
+
+  <g id="problem-io" data-pptx-bounds="48 178 560 240">
+    <rect x="48" y="178" width="560" height="240" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="72" y="212" font-size="18" font-weight="bold" fill="#0F172A">Đầu vào &amp; Đầu ra của bài toán</text>
+    <line x1="72" y1="226" x2="584" y2="226" stroke="#E2E8F0" stroke-width="1"/>
+
+    <rect x="72" y="246" width="210" height="104" rx="8" fill="#0F172A"/>
+    <text x="177" y="286" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">√(x² + 1) / y</text>
+    <text x="177" y="324" text-anchor="middle" font-size="12" fill="#94A3B8">Ảnh xám nét trắng / nền đen</text>
+
+    <line x1="292" y1="298" x2="342" y2="298" stroke="#2563EB" stroke-width="3"/>
+    <polygon points="342,292 356,298 342,304" fill="#2563EB"/>
+
+    <rect x="364" y="246" width="220" height="104" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="380" y="280" font-size="14" font-weight="bold" fill="#0D9488">\frac { \sqrt {
+      <tspan x="380" dy="24">x ^ { 2 } + 1 } }</tspan>
+      <tspan x="380" dy="24">{ y }</tspan>
+    </text>
+
+    <text x="72" y="388" font-size="13" fill="#475569">Từ điển: 112–113 token LaTeX | Kích thước ảnh biến thiên (lên tới ~480×2100 px).</text>
+  </g>
+
+  <!-- Right column: 3 Core Challenges -->
+  <g id="challenges" data-pptx-bounds="632 178 600 240">
+    <rect x="632" y="178" width="600" height="240" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="656" y="212" font-size="18" font-weight="bold" fill="#0F172A">3 Thách thức cốt lõi của HMER</text>
+    <line x1="656" y1="226" x2="1208" y2="226" stroke="#E2E8F0" stroke-width="1"/>
+
+    <circle cx="674" cy="260" r="14" fill="#2563EB"/>
+    <text x="674" y="265" text-anchor="middle" font-size="13" font-weight="bold" fill="#FFFFFF">1</text>
+    <text x="700" y="256" font-size="15" font-weight="bold" fill="#0F172A">Cấu trúc không gian 2D &amp; lồng nhau sâu</text>
+    <text x="700" y="276" font-size="13" fill="#475569">Chỉ số trên/dưới (^, _), phân số (\frac), căn thức (\sqrt) lồng nhiều tầng.</text>
+
+    <circle cx="674" cy="320" r="14" fill="#0D9488"/>
+    <text x="674" y="325" text-anchor="middle" font-size="13" font-weight="bold" fill="#FFFFFF">2</text>
+    <text x="700" y="316" font-size="15" font-weight="bold" fill="#0F172A">Lỗi Coverage (Over-parsing &amp; Under-parsing)</text>
+    <text x="700" y="336" font-size="13" fill="#475569">Decoder dễ lặp lại hoặc bỏ sót ký hiệu khi biểu thức dài (&gt; 20–50 token).</text>
+
+    <circle cx="674" cy="380" r="14" fill="#D97706"/>
+    <text x="674" y="385" text-anchor="middle" font-size="13" font-weight="bold" fill="#FFFFFF">3</text>
+    <text x="700" y="376" font-size="15" font-weight="bold" fill="#0F172A">Ký hiệu cấu trúc không có thực thể trên ảnh</text>
+    <text x="700" y="396" font-size="13" fill="#475569">Các token ^, _, {, } chỉ mô tả quan hệ vị trí — gây nhiễu attention khi trừ coverage.</text>
+  </g>
+
+  <!-- Bottom: Dataset & Constraints -->
+  <g id="dataset-band" data-pptx-bounds="48 438 1184 214">
+    <rect x="48" y="438" width="1184" height="214" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="72" y="472" font-size="18" font-weight="bold" fill="#0F172A">Bộ dữ liệu CROHME &amp; Ràng buộc Thực nghiệm</text>
+    <line x1="72" y1="486" x2="1208" y2="486" stroke="#E2E8F0" stroke-width="1"/>
+
+    <rect x="72" y="504" width="260" height="124" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="92" y="534" font-size="13" font-weight="bold" fill="#2563EB">TRAIN</text>
+    <text x="92" y="574" font-size="30" font-weight="bold" fill="#0F172A">8.834</text>
+    <text x="92" y="606" font-size="13" fill="#475569">Độ dài TB 13 (max 97 token)</text>
+
+    <rect x="356" y="504" width="260" height="124" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="376" y="534" font-size="13" font-weight="bold" fill="#0D9488">VAL / TEST 2014</text>
+    <text x="376" y="574" font-size="30" font-weight="bold" fill="#0F172A">986</text>
+    <text x="376" y="606" font-size="13" fill="#475569">Tập chọn checkpoint tốt nhất</text>
+
+    <rect x="640" y="504" width="260" height="124" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="660" y="534" font-size="13" font-weight="bold" fill="#475569">TEST 2016 / 2019</text>
+    <text x="660" y="574" font-size="30" font-weight="bold" fill="#0F172A">1.147 / 1.199</text>
+    <text x="660" y="606" font-size="13" fill="#475569">Đánh giá độc lập hoàn toàn</text>
+
+    <rect x="924" y="504" width="284" height="124" rx="8" fill="#FEF3C7" stroke="#FDE68A"/>
+    <text x="944" y="534" font-size="13" font-weight="bold" fill="#B45309">RÀNG BUỘC MÔN HỌC</text>
+    <text x="944" y="564" font-size="14" font-weight="bold" fill="#78350F">Train từ đầu (Random Init)</text>
+    <text x="944" y="588" font-size="13" fill="#92400E">Không dùng pretrained weights.</text>
+    <text x="944" y="608" font-size="13" fill="#92400E">Thước đo chính: ExpRate (%).</text>
+  </g>
+
+  <text id="footer-text" x="48" y="692" font-size="12" fill="#64748B" data-pptx-role="footer">Nguồn: CLAUDE.md &amp; docs/nhat_ky.md — Khảo sát dữ liệu CROHME</text>
+  <text id="page-num" x="1232" y="692" text-anchor="end" font-size="12" fill="#64748B" data-pptx-role="page-number">2 / 9</text>
+</svg>

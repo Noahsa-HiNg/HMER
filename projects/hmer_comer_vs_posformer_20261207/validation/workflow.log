@@ -1,0 +1,503 @@
+
+=== 2026-12-07T06:01:40.220Z NOTE id=29ea29a06a8a ===
+Project initialized: profile=quick; path=/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207
+
+=== 2026-12-07T06:01:55.349Z PYTHON run=fd61deb99135 ===
+cwd: /home/hieu/personal/semeter7/machinelearning/HMER
+argv: ["/home/hieu/personal/semeter7/machinelearning/HMER/.venv/bin/python", "/mnt/c/Users/quyen/.gemini/config/skills/ppt-master/skills/ppt-master/scripts/project_manager.py", "import-sources", "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207", "/home/hieu/personal/semeter7/machinelearning/HMER/docs/bao_cao_posformer.md", "/home/hieu/personal/semeter7/machinelearning/HMER/docs/so_sanh_comer_vs_posformer.md", "/home/hieu/personal/semeter7/machinelearning/HMER/docs/nhat_ky.md"]
+stdout:
+  [OK] Imported sources into: /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207
+=== 2026-12-07T06:02:00.830Z END run=fd61deb99135 elapsed_ms=5481 output_lines=9 retained=1 omitted=8 ===
+
+=== 2026-12-07T06:02:03.088Z PYTHON run=f78d545ef8df ===
+cwd: /home/hieu/personal/semeter7/machinelearning/HMER
+argv: ["/home/hieu/personal/semeter7/machinelearning/HMER/.venv/bin/python", "/mnt/c/Users/quyen/.gemini/config/skills/ppt-master/skills/ppt-master/scripts/text_measure.py", "calibrate", "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207", "--role", "title:Segoe_UI:30", "--role", "subtitle:Segoe_UI:18", "--role", "h2:Segoe_UI:17", "--role", "body:Segoe_UI:14", "--role", "small:Segoe_UI:12", "--role", "kpi:Segoe_UI:36"]
+=== 2026-12-07T06:02:07.512Z END run=f78d545ef8df elapsed_ms=4423 output_lines=14 retained=0 omitted=14 ===
+
+=== 2026-12-07T06:03:05.225Z PYTHON run=b5fa8a3dcc4f ===
+cwd: /home/hieu/personal/semeter7/machinelearning/HMER
+argv: ["/home/hieu/personal/semeter7/machinelearning/HMER/.venv/bin/python", "/mnt/c/Users/quyen/.gemini/config/skills/ppt-master/skills/ppt-master/scripts/svg_quality_checker.py", "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207", "--quick-generate", "--canonical-authoring", "--stage", "early", "--json"]
+stdout:
+  [ERROR] 01_cover.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] Detected 1 visible root-level <g> module(s) without explicit data-pptx-bounds (<g id="cover-cards">); every final-page/template root <g> other than a compact authored-preset atom declares its root-coordinate layout subcanvas even when it also carries native coordinates
+     [WARN] 11 ungrouped top-level Slide-local element(s) in svg_output (<circle> #2, <circle> #3, <rect> #4, ...); group only logical content units in a top-level <g id="...">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as "background" or "decoration"
+  [ERROR] 02_problem.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] Detected 3 visible root-level <g> module(s) without explicit data-pptx-bounds (<g id="problem-io">; <g id="challenges">; <g id="dataset-band">); every final-page/template root <g> other than a compact authored-preset atom declares its root-coordinate layout subcanvas even when it also carries native coordinates
+     [WARN] Detected 1 paragraph-like line run(s) split across sibling <text> elements (<g id="problem-io"> x=380.0, y=280.0..328.0, 3 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+     [WARN] 8 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id="...">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as "background" or "decoration"
+  [ERROR] 03_arch_comer.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] Detected 2 visible root-level <g> module(s) without explicit data-pptx-bounds (<g id="comer-pipeline">; <g id="comer-details">); every final-page/template root <g> other than a compact authored-preset atom declares its root-coordinate layout subcanvas even when it also carries native coordinates
+     [WARN] 6 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id="...">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as "background" or "decoration"
+  [ERROR] 04_arch_posformer.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] Detected 2 visible root-level <g> module(s) without explicit data-pptx-bounds (<g id="pf-module">; <g id="iac-module">); every final-page/template root <g> other than a compact authored-preset atom declares its root-coordinate layout subcanvas even when it also carries native coordinates
+     [WARN] Detected 2 paragraph-like line run(s) split across sibling <text> elements (<g id="iac-module"> x=694.0, y=512.0..578.0, 4 lines; <g id="iac-module"> x=970.0, y=512.0..578.0, 4 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+     [WARN] 8 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id="...">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as "background" or "decoration"
+  [ERROR] 05_strengths_weaknesses.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] Detected 2 visible root-level <g> module(s) without explicit data-pptx-bounds (<g id="comer-sw">; <g id="posformer-sw">); every final-page/template root <g> other than a compact authored-preset atom declares its root-coordinate layout subcanvas even when it also carries native coordinates
+     [WARN] 6 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id="...">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as "background" or "decoration"
+  [SUMMARY] Check Summary
+  Total files: 5
+    [OK] Fully passed: 0 (0%)
+    [WARN] With warnings: 0 (0%)
+    [ERROR] With errors: 5 (100%)
+  Provenance categories:
+    blocking: 5          hard findings; gate also requires exit 0
+    introduced: 7        advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 5 | text: 158 | images: 0 | icons: 0
+    Geometry: SVG elements 81 | native presets 0 | page-frame elements 5 | marker uses 0
+    Effects: inline emphasis 0 (pages 0) | gradients 3 (pages 1) | filters 0 (pages 0) | text effects 0 (pages 0)
+    Native objects: charts 0 | tables 0 | formulas 0
+    Presets: (none)
+  [REPORT] JSON quality report exported: /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/validation/svg_quality_early_report.json
+=== 2026-12-07T06:03:14.768Z END run=b5fa8a3dcc4f elapsed_ms=9543 output_lines=51 retained=39 omitted=12 ===
+
+=== 2026-12-07T06:03:52.349Z PYTHON run=1fd5bf1182ed ===
+cwd: /home/hieu/personal/semeter7/machinelearning/HMER
+argv: ["/home/hieu/personal/semeter7/machinelearning/HMER/.venv/bin/python", "/mnt/c/Users/quyen/.gemini/config/skills/ppt-master/skills/ppt-master/scripts/svg_quality_checker.py", "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207", "--quick-generate", "--canonical-authoring", "--stage", "early", "--json"]
+stdout:
+  [ERROR] 01_cover.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <circle> with data-pptx-role requires a stable id
+     [ERROR] <circle> with data-pptx-role requires a stable id
+     [ERROR] <rect> with data-pptx-role requires a stable id
+     [ERROR] <text> with data-pptx-role requires a stable id
+     [WARN] <text> (x=872, y=566; text='Mẫu Train / Test (20…') exceeds <g id="cover-cards"> data-pptx-bounds on the horizontal axis: content (872.0, 555.0)-(1199.9, 570.5), container (88.0, 452.0)-(1192.0, 600.0), overflow horizontal 0.7%, vertical 0.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text; ≈7.3 px per mixed char at 13px incl. headroom; ≈151 chars fit in 1104 px
+  [ERROR] 02_problem.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <rect> with data-pptx-role requires a stable id
+     [ERROR] <text> with data-pptx-role requires a stable id
+     [ERROR] <text> with data-pptx-role requires a stable id
+  [ERROR] 03_arch_comer.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <rect> with data-pptx-role requires a stable id
+     [ERROR] <text> with data-pptx-role requires a stable id
+     [ERROR] <text> with data-pptx-role requires a stable id
+  [ERROR] 04_arch_posformer.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <rect> with data-pptx-role requires a stable id
+     [ERROR] <text> with data-pptx-role requires a stable id
+     [ERROR] <text> with data-pptx-role requires a stable id
+  [ERROR] 05_strengths_weaknesses.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <rect> with data-pptx-role requires a stable id
+     [ERROR] <text> with data-pptx-role requires a stable id
+     [ERROR] <text> with data-pptx-role requires a stable id
+  [SUMMARY] Check Summary
+  Total files: 5
+    [OK] Fully passed: 0 (0%)
+    [WARN] With warnings: 0 (0%)
+    [ERROR] With errors: 5 (100%)
+  Provenance categories:
+    blocking: 16         hard findings; gate also requires exit 0
+    introduced: 1        advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 5 | text: 149 | images: 0 | icons: 0
+    Geometry: SVG elements 81 | native presets 0 | page-frame elements 12 | marker uses 0
+    Effects: inline emphasis 0 (pages 0) | gradients 3 (pages 1) | filters 0 (pages 0) | text effects 0 (pages 0)
+    Native objects: charts 0 | tables 0 | formulas 0
+    Presets: (none)
+    Pages carrying a preset or connector: 0
+  [REPORT] JSON quality report exported: /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/validation/svg_quality_early_report.json
+=== 2026-12-07T06:04:02.736Z END run=1fd5bf1182ed elapsed_ms=10387 output_lines=56 retained=45 omitted=11 ===
+
+=== 2026-12-07T06:05:18.826Z PYTHON run=1fbd2bab2251 ===
+cwd: /home/hieu/personal/semeter7/machinelearning/HMER
+argv: ["/home/hieu/personal/semeter7/machinelearning/HMER/.venv/bin/python", "/mnt/c/Users/quyen/.gemini/config/skills/ppt-master/skills/ppt-master/scripts/svg_quality_checker.py", "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207", "--quick-generate", "--canonical-authoring", "--stage", "final", "--json"]
+stdout:
+  [OK] 01_cover.svg - Passed
+  [WARN] 06_training_process.svg - Passed (with warnings)
+     [WARN] Cannot verify root viewBox bounds for visible text with unsupported or unresolved geometry: <text> (x=72, y=380; text='• Epoch 1–109 (lr=0,…'), <text> (x=680, y=380; text='• Hai nhánh loss hội…'); use supported explicit text positioning when page fit matters (continuation <tspan> lines repeat the parent x; a hanging indent needs its own <text>)
+  [WARN] 07_results_eval.svg - Passed (with warnings)
+     [WARN] Cannot verify root viewBox bounds for visible text with unsupported or unresolved geometry: <text> (x=768, y=488; text='1. Số epoch ít hơn: …'); use supported explicit text positioning when page fit matters (continuation <tspan> lines repeat the parent x; a hanging indent needs its own <text>)
+  [SUMMARY] Check Summary
+  Total files: 9
+    [OK] Fully passed: 6 (66%)
+    [WARN] With warnings: 3 (33%)
+    [ERROR] With errors: 0 (0%)
+  Provenance categories:
+    blocking: 0          hard findings; gate also requires exit 0
+    introduced: 5        advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 9 | text: 266 | images: 0 | icons: 0
+    Geometry: SVG elements 141 | native presets 0 | page-frame elements 20 | marker uses 0
+  [REPORT] JSON quality report exported: /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/validation/svg_quality_report.json
+=== 2026-12-07T06:05:28.840Z END run=1fbd2bab2251 elapsed_ms=10013 output_lines=50 retained=19 omitted=31 ===
+
+=== 2026-12-07T06:05:51.737Z PYTHON run=48afcc879bc5 ===
+cwd: /home/hieu/personal/semeter7/machinelearning/HMER
+argv: ["/home/hieu/personal/semeter7/machinelearning/HMER/.venv/bin/python", "/mnt/c/Users/quyen/.gemini/config/skills/ppt-master/skills/ppt-master/scripts/svg_quality_checker.py", "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207", "--quick-generate", "--canonical-authoring", "--stage", "final", "--json"]
+stdout:
+  [OK] 01_cover.svg - Passed
+  [WARN] 06_training_process.svg - Passed (with warnings)
+     [WARN] Cannot verify root viewBox bounds for visible text with unsupported or unresolved geometry: <text> (x=72, y=380; text='• Epoch 1–109 (lr=0,…'), <text> (x=680, y=380; text='• Hai nhánh loss hội…'); use supported explicit text positioning when page fit matters (continuation <tspan> lines repeat the parent x; a hanging indent needs its own <text>)
+  [WARN] 07_results_eval.svg - Passed (with warnings)
+     [WARN] Cannot verify root viewBox bounds for visible text with unsupported or unresolved geometry: <text> (x=768, y=488; text='1. Số epoch ít hơn: …'); use supported explicit text positioning when page fit matters (continuation <tspan> lines repeat the parent x; a hanging indent needs its own <text>)
+  [SUMMARY] Check Summary
+  Total files: 9
+    [OK] Fully passed: 6 (66%)
+    [WARN] With warnings: 3 (33%)
+    [ERROR] With errors: 0 (0%)
+  Provenance categories:
+    blocking: 0          hard findings; gate also requires exit 0
+    introduced: 4        advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 9 | text: 266 | images: 0 | icons: 0
+    Geometry: SVG elements 141 | native presets 0 | page-frame elements 20 | marker uses 0
+  [REPORT] JSON quality report exported: /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/validation/svg_quality_report.json
+=== 2026-12-07T06:06:09.761Z END run=48afcc879bc5 elapsed_ms=18024 output_lines=49 retained=19 omitted=30 ===
+
+=== 2026-12-07T06:06:20.558Z PYTHON run=b72cf814f30c ===
+cwd: /home/hieu/personal/semeter7/machinelearning/HMER
+argv: ["/home/hieu/personal/semeter7/machinelearning/HMER/.venv/bin/python", "/mnt/c/Users/quyen/.gemini/config/skills/ppt-master/skills/ppt-master/scripts/svg_to_pptx.py", "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207", "--quick-generate", "--no-notes"]
+stdout:
+  [Done] Saved: /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/exports/hmer_comer_vs_posformer_20261207_060636.pptx
+    [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=9 warning_categories=1
+    [POSTFLIGHT][WARNING] quality_introduced_warnings=4
+    [PPTX] /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/exports/hmer_comer_vs_posformer_20261207_060636.pptx
+    [REPORT] /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/validation/hmer_comer_vs_posformer_20261207_060636.report.json
+=== 2026-12-07T06:06:41.082Z END run=b72cf814f30c elapsed_ms=20524 output_lines=48 retained=5 omitted=43 ===
+
+=== 2026-12-07T06:15:19.293Z PYTHON run=7608f4784eb5 ===
+cwd: /home/hieu/personal/semeter7/machinelearning/HMER
+argv: ["/home/hieu/personal/semeter7/machinelearning/HMER/.venv/bin/python", "/mnt/c/Users/quyen/.gemini/config/skills/ppt-master/skills/ppt-master/scripts/analyze_images.py", "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/images"]
+stdout:
+  [REPORT] Image analysis CSV: /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/analysis/image_analysis.csv
+=== 2026-12-07T06:15:19.453Z END run=7608f4784eb5 elapsed_ms=160 output_lines=22 retained=1 omitted=21 ===
+
+=== 2026-12-07T06:18:22.999Z PYTHON run=bb5ed237504b ===
+cwd: /home/hieu/personal/semeter7/machinelearning/HMER
+argv: ["/home/hieu/personal/semeter7/machinelearning/HMER/.venv/bin/python", "/mnt/c/Users/quyen/.gemini/config/skills/ppt-master/skills/ppt-master/scripts/svg_quality_checker.py", "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207", "--quick-generate", "--canonical-authoring", "--stage", "final", "--json"]
+stdout:
+  [WARN] 01_cover.svg - Passed (with warnings)
+     [WARN] Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (26 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Segoe UI, Arial, sans-serif'; text[8]:font-family 'Segoe UI, Arial, sans-serif' -> None; text[9]:font-family 'Segoe UI, Arial, sans-serif' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] 43 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <rect> #3, <rect> #4, ...); group only logical content units in a top-level <g id="...">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as "background" or "decoration"
+  [SUMMARY] Check Summary
+  Total files: 11
+    [OK] Fully passed: 0 (0%)
+    [WARN] With warnings: 11 (100%)
+    [ERROR] With errors: 0 (0%)
+  Provenance categories:
+    blocking: 0          hard findings; gate also requires exit 0
+    introduced: 44       advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 11 | text: 420 | images: 4 | icons: 0
+    Geometry: SVG elements 235 | native presets 0 | page-frame elements 0 | marker uses 0
+  [REPORT] JSON quality report exported: /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/validation/svg_quality_report.json
+=== 2026-12-07T06:18:31.829Z END run=bb5ed237504b elapsed_ms=8829 output_lines=94 retained=18 omitted=76 ===
+
+=== 2026-12-07T06:18:41.662Z PYTHON run=64c012d096f1 ===
+cwd: /home/hieu/personal/semeter7/machinelearning/HMER
+argv: ["/home/hieu/personal/semeter7/machinelearning/HMER/.venv/bin/python", "/mnt/c/Users/quyen/.gemini/config/skills/ppt-master/skills/ppt-master/scripts/svg_to_pptx.py", "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207", "--quick-generate", "--no-notes"]
+stdout:
+  [Done] Saved: /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/exports/hmer_comer_vs_posformer_20261207_061848.pptx
+    [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=11 warning_categories=1
+    [POSTFLIGHT][WARNING] quality_introduced_warnings=44
+    [PPTX] /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/exports/hmer_comer_vs_posformer_20261207_061848.pptx
+    [REPORT] /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/validation/hmer_comer_vs_posformer_20261207_061848.report.json
+=== 2026-12-07T06:18:50.907Z END run=64c012d096f1 elapsed_ms=9245 output_lines=46 retained=5 omitted=41 ===
+
+=== 2026-12-07T06:20:07.525Z PYTHON run=6f6364144323 ===
+cwd: /home/hieu/personal/semeter7/machinelearning/HMER
+argv: ["/home/hieu/personal/semeter7/machinelearning/HMER/.venv/bin/python", "/mnt/c/Users/quyen/.gemini/config/skills/ppt-master/skills/ppt-master/scripts/svg_quality_checker.py", "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207", "--quick-generate", "--canonical-authoring", "--stage", "final"]
+stdout:
+  [WARN] 01_cover.svg - Passed (with warnings)
+     [WARN] Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (26 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Segoe UI, Arial, sans-serif'; text[8]:font-family 'Segoe UI, Arial, sans-serif' -> None; text[9]:font-family 'Segoe UI, Arial, sans-serif' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] 43 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <rect> #3, <rect> #4, ...); group only logical content units in a top-level <g id="...">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as "background" or "decoration"
+  [SUMMARY] Check Summary
+  Total files: 11
+    [OK] Fully passed: 0 (0%)
+    [WARN] With warnings: 11 (100%)
+    [ERROR] With errors: 0 (0%)
+  Provenance categories:
+    blocking: 0          hard findings; gate also requires exit 0
+    introduced: 44       advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 11 | text: 420 | images: 4 | icons: 0
+    Geometry: SVG elements 235 | native presets 0 | page-frame elements 0 | marker uses 0
+=== 2026-12-07T06:20:17.011Z END run=6f6364144323 elapsed_ms=9485 output_lines=93 retained=17 omitted=76 ===
+
+=== 2026-12-07T06:21:12.122Z PYTHON run=07903f1b5e12 ===
+cwd: /home/hieu/personal/semeter7/machinelearning/HMER
+argv: ["/home/hieu/personal/semeter7/machinelearning/HMER/.venv/bin/python", "/mnt/c/Users/quyen/.gemini/config/skills/ppt-master/skills/ppt-master/scripts/svg_quality_checker.py", "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207", "--quick-generate", "--canonical-authoring", "--stage", "final", "--json"]
+stdout:
+  [WARN] 01_cover.svg - Passed (with warnings)
+     [WARN] Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (26 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Segoe UI, Arial, sans-serif'; text[8]:font-family 'Segoe UI, Arial, sans-serif' -> None; text[9]:font-family 'Segoe UI, Arial, sans-serif' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] 43 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <rect> #3, <rect> #4, ...); group only logical content units in a top-level <g id="...">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as "background" or "decoration"
+  [SUMMARY] Check Summary
+  Total files: 11
+    [OK] Fully passed: 0 (0%)
+    [WARN] With warnings: 11 (100%)
+    [ERROR] With errors: 0 (0%)
+  Provenance categories:
+    blocking: 0          hard findings; gate also requires exit 0
+    introduced: 44       advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 11 | text: 420 | images: 4 | icons: 0
+    Geometry: SVG elements 235 | native presets 0 | page-frame elements 0 | marker uses 0
+  [REPORT] JSON quality report exported: /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/validation/svg_quality_report.json
+=== 2026-12-07T06:21:25.035Z END run=07903f1b5e12 elapsed_ms=12913 output_lines=94 retained=18 omitted=76 ===
+
+=== 2026-12-07T06:21:29.104Z PYTHON run=33011c3de517 ===
+cwd: /home/hieu/personal/semeter7/machinelearning/HMER
+argv: ["/home/hieu/personal/semeter7/machinelearning/HMER/.venv/bin/python", "/mnt/c/Users/quyen/.gemini/config/skills/ppt-master/skills/ppt-master/scripts/svg_quality_checker.py", "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207", "--quick-generate", "--canonical-authoring", "--stage", "final", "--json"]
+stdout:
+  [WARN] 01_cover.svg - Passed (with warnings)
+     [WARN] Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (26 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Segoe UI, Arial, sans-serif'; text[8]:font-family 'Segoe UI, Arial, sans-serif' -> None; text[9]:font-family 'Segoe UI, Arial, sans-serif' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] 43 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <rect> #3, <rect> #4, ...); group only logical content units in a top-level <g id="...">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as "background" or "decoration"
+  [SUMMARY] Check Summary
+  Total files: 11
+    [OK] Fully passed: 0 (0%)
+    [WARN] With warnings: 11 (100%)
+    [ERROR] With errors: 0 (0%)
+  Provenance categories:
+    blocking: 0          hard findings; gate also requires exit 0
+    introduced: 44       advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 11 | text: 420 | images: 4 | icons: 0
+    Geometry: SVG elements 235 | native presets 0 | page-frame elements 0 | marker uses 0
+  [REPORT] JSON quality report exported: /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/validation/svg_quality_report.json
+=== 2026-12-07T06:21:41.318Z END run=33011c3de517 elapsed_ms=12213 output_lines=94 retained=18 omitted=76 ===
+
+=== 2026-12-07T06:21:48.038Z PYTHON run=95f2004cd452 ===
+cwd: /home/hieu/personal/semeter7/machinelearning/HMER
+argv: ["/home/hieu/personal/semeter7/machinelearning/HMER/.venv/bin/python", "/mnt/c/Users/quyen/.gemini/config/skills/ppt-master/skills/ppt-master/scripts/svg_to_pptx.py", "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207", "--quick-generate", "--no-notes"]
+stdout:
+  [Done] Saved: /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/exports/hmer_comer_vs_posformer_20261207_062200.pptx
+    [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=11 warning_categories=1
+    [POSTFLIGHT][WARNING] quality_introduced_warnings=44
+    [PPTX] /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/exports/hmer_comer_vs_posformer_20261207_062200.pptx
+    [REPORT] /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/validation/hmer_comer_vs_posformer_20261207_062200.report.json
+=== 2026-12-07T06:22:04.218Z END run=95f2004cd452 elapsed_ms=16180 output_lines=46 retained=5 omitted=41 ===
+
+=== 2026-12-07T07:01:24.271Z PYTHON run=3d7f440342d8 ===
+cwd: /home/hieu/personal/semeter7/machinelearning/HMER
+argv: ["/home/hieu/personal/semeter7/machinelearning/HMER/.venv/bin/python", "/mnt/c/Users/quyen/.gemini/config/skills/ppt-master/skills/ppt-master/scripts/svg_quality_checker.py", "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207", "--quick-generate", "--canonical-authoring", "--stage", "final", "--json"]
+stdout:
+  [ERROR] No SVG files found in: /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207
+  [SUMMARY] Check Summary
+  Total files: 0
+    [OK] Fully passed: 0 (0%)
+    [WARN] With warnings: 0 (0%)
+    [ERROR] With errors: 1 (0%)
+  Provenance categories:
+    blocking: 0          hard findings; gate also requires exit 0
+    introduced: 0        advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  Issue categories:
+    Input issues: 1
+    1. XML well-formedness: write typography as raw Unicode (—, ©, →, NBSP); escape XML reserved chars as &amp; &lt; &gt; &quot; &apos; — never use HTML named entities like &nbsp; &mdash; &copy;
+    2. viewBox issues: root viewBox is the canvas authority (see references/canvas-formats.md)
+    3. Paint recommendation: generated SVG prefers uppercase #RRGGBB plus channel-specific opacity; compatible alternatives remain non-blocking
+    4. foreignObject: Use <text> + <tspan> for manual line breaks
+  [REPORT] JSON quality report exported: /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/validation/svg_quality_report.json
+=== 2026-12-07T07:01:31.302Z END run=3d7f440342d8 elapsed_ms=7030 output_lines=22 retained=18 omitted=4 ===
+
+=== 2026-12-07T07:01:40.582Z PYTHON run=cc242b823051 ===
+cwd: /home/hieu/personal/semeter7/machinelearning/HMER
+argv: ["/home/hieu/personal/semeter7/machinelearning/HMER/.venv/bin/python", "/mnt/c/Users/quyen/.gemini/config/skills/ppt-master/skills/ppt-master/scripts/svg_quality_checker.py", "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207", "--quick-generate", "--canonical-authoring", "--stage", "final", "--json"]
+stdout:
+  [WARN] 01_cover.svg - Passed (with warnings)
+     [WARN] Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (26 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Segoe UI, Arial, sans-serif'; text[8]:font-family 'Segoe UI, Arial, sans-serif' -> None; text[9]:font-family 'Segoe UI, Arial, sans-serif' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] 43 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <rect> #3, <rect> #4, ...); group only logical content units in a top-level <g id="...">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as "background" or "decoration"
+  [SUMMARY] Check Summary
+  Total files: 14
+    [OK] Fully passed: 0 (0%)
+    [WARN] With warnings: 14 (100%)
+    [ERROR] With errors: 0 (0%)
+  Provenance categories:
+    blocking: 0          hard findings; gate also requires exit 0
+    introduced: 56       advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 14 | text: 613 | images: 4 | icons: 0
+    Geometry: SVG elements 349 | native presets 0 | page-frame elements 0 | marker uses 32
+  [REPORT] JSON quality report exported: /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/validation/svg_quality_report.json
+=== 2026-12-07T07:01:51.975Z END run=cc242b823051 elapsed_ms=11392 output_lines=112 retained=18 omitted=94 ===
+
+=== 2026-12-07T07:01:58.543Z PYTHON run=36a376ee3e80 ===
+cwd: /home/hieu/personal/semeter7/machinelearning/HMER
+argv: ["/home/hieu/personal/semeter7/machinelearning/HMER/.venv/bin/python", "/mnt/c/Users/quyen/.gemini/config/skills/ppt-master/skills/ppt-master/scripts/svg_to_pptx.py", "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207", "--quick-generate", "--no-notes"]
+stdout:
+  [Done] Saved: /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/exports/hmer_comer_vs_posformer_20261207_070209.pptx
+    [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=14 warning_categories=1
+    [POSTFLIGHT][WARNING] quality_introduced_warnings=56
+    [PPTX] /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/exports/hmer_comer_vs_posformer_20261207_070209.pptx
+    [REPORT] /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/validation/hmer_comer_vs_posformer_20261207_070209.report.json
+=== 2026-12-07T07:02:13.804Z END run=36a376ee3e80 elapsed_ms=15260 output_lines=52 retained=5 omitted=47 ===
+
+=== 2026-12-07T09:01:02.681Z PYTHON run=396b178c3914 ===
+cwd: /home/hieu/personal/semeter7/machinelearning/HMER
+argv: ["/home/hieu/personal/semeter7/machinelearning/HMER/.venv/bin/python", "/mnt/c/Users/quyen/.gemini/config/skills/ppt-master/skills/ppt-master/scripts/svg_quality_checker.py", "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207", "--quick-generate", "--canonical-authoring", "--stage", "final", "--json"]
+stdout:
+  [WARN] 01_cover.svg - Passed (with warnings)
+     [WARN] Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (26 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Segoe UI, Arial, sans-serif'; text[8]:font-family 'Segoe UI, Arial, sans-serif' -> None; text[9]:font-family 'Segoe UI, Arial, sans-serif' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] 43 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <rect> #3, <rect> #4, ...); group only logical content units in a top-level <g id="...">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as "background" or "decoration"
+  [SUMMARY] Check Summary
+  Total files: 14
+    [OK] Fully passed: 0 (0%)
+    [WARN] With warnings: 14 (100%)
+    [ERROR] With errors: 0 (0%)
+  Provenance categories:
+    blocking: 0          hard findings; gate also requires exit 0
+    introduced: 56       advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 14 | text: 643 | images: 4 | icons: 0
+    Geometry: SVG elements 356 | native presets 0 | page-frame elements 0 | marker uses 32
+  [REPORT] JSON quality report exported: /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/validation/svg_quality_report.json
+=== 2026-12-07T09:01:11.335Z END run=396b178c3914 elapsed_ms=8654 output_lines=112 retained=18 omitted=94 ===
+
+=== 2026-12-07T09:01:20.629Z PYTHON run=72cfde042d11 ===
+cwd: /home/hieu/personal/semeter7/machinelearning/HMER
+argv: ["/home/hieu/personal/semeter7/machinelearning/HMER/.venv/bin/python", "/mnt/c/Users/quyen/.gemini/config/skills/ppt-master/skills/ppt-master/scripts/svg_to_pptx.py", "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207", "--quick-generate", "--no-notes"]
+stdout:
+  [Done] Saved: /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/exports/hmer_comer_vs_posformer_20261207_090129.pptx
+    [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=14 warning_categories=1
+    [POSTFLIGHT][WARNING] quality_introduced_warnings=56
+    [PPTX] /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/exports/hmer_comer_vs_posformer_20261207_090129.pptx
+    [REPORT] /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/validation/hmer_comer_vs_posformer_20261207_090129.report.json
+=== 2026-12-07T09:01:33.123Z END run=72cfde042d11 elapsed_ms=12494 output_lines=52 retained=5 omitted=47 ===
+
+=== 2026-12-07T18:03:23.218Z PYTHON run=2b48101b8c3f ===
+cwd: /home/hieu/personal/semeter7/machinelearning/HMER
+argv: ["/home/hieu/personal/semeter7/machinelearning/HMER/.venv/bin/python3", "/mnt/c/Users/quyen/.gemini/config/skills/ppt-master/skills/ppt-master/scripts/svg_quality_checker.py", "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/svg_output"]
+
+=== 2026-12-07T18:03:33.287Z PYTHON run=99d60e638441 ===
+cwd: /home/hieu/personal/semeter7/machinelearning/HMER
+argv: ["/home/hieu/personal/semeter7/machinelearning/HMER/.venv/bin/python3", "/mnt/c/Users/quyen/.gemini/config/skills/ppt-master/skills/ppt-master/scripts/svg_to_pptx.py", "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207"]
+stdout:
+  [WARN] 01_cover.svg - Passed (with warnings)
+     [WARN] 43 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <rect> #3, <rect> #4, ...); group only logical content units in a top-level <g id="...">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as "background" or "decoration"
+     [WARN] page SVG is missing root data-pptx-page-role
+  [WARN] 02_problem_and_dataset.svg - Passed (with warnings)
+  [SUMMARY] Check Summary
+  Total files: 14
+    [OK] Fully passed: 0 (0%)
+    [WARN] With warnings: 15 (100%)
+    [ERROR] With errors: 1 (7%)
+  Provenance categories:
+    blocking: 1          hard findings; gate also requires exit 0
+    introduced: 29       advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 14 | text: 646 | images: 4 | icons: 0
+    Geometry: SVG elements 360 | native presets 0 | page-frame elements 0 | marker uses 32
+    [ERROR] Master export requires spec_lock.md typography title and body rows
+    1. XML well-formedness: write typography as raw Unicode (—, ©, →, NBSP); escape XML reserved chars as &amp; &lt; &gt; &quot; &apos; — never use HTML named entities like &nbsp; &mdash; &copy;
+    2. viewBox issues: root viewBox is the canvas authority (see references/canvas-formats.md)
+    3. Paint recommendation: generated SVG prefers uppercase #RRGGBB plus channel-specific opacity; compatible alternatives remain non-blocking
+    4. foreignObject: Use <text> + <tspan> for manual line breaks
+=== 2026-12-07T18:03:36.083Z END run=2b48101b8c3f elapsed_ms=12864 output_lines=89 retained=22 omitted=67 ===
+stderr:
+  Error: spec_lock.md is required for release SVG export
+=== 2026-12-07T18:03:46.170Z END run=99d60e638441 elapsed_ms=12882 output_lines=1 retained=1 omitted=0 ===
+
+=== 2026-12-07T18:04:30.554Z PYTHON run=7510fa605804 ===
+cwd: /home/hieu/personal/semeter7/machinelearning/HMER
+argv: ["/home/hieu/personal/semeter7/machinelearning/HMER/.venv/bin/python3", "/mnt/c/Users/quyen/.gemini/config/skills/ppt-master/skills/ppt-master/scripts/svg_to_pptx.py", "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207", "--quick-generate"]
+stderr:
+  Error: --quick-generate requires a passing final SVG quality report for the current svg_output/; found stale.
+  Run: python3 skills/ppt-master/scripts/svg_quality_checker.py "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207" --quick-generate --canonical-authoring --stage final --json
+=== 2026-12-07T18:04:47.299Z END run=7510fa605804 elapsed_ms=16745 output_lines=3 retained=2 omitted=1 ===
+
+=== 2026-12-07T18:04:56.426Z PYTHON run=58005a3a4f9d ===
+cwd: /home/hieu/personal/semeter7/machinelearning/HMER
+argv: ["/home/hieu/personal/semeter7/machinelearning/HMER/.venv/bin/python3", "/mnt/c/Users/quyen/.gemini/config/skills/ppt-master/skills/ppt-master/scripts/svg_quality_checker.py", "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207", "--quick-generate", "--canonical-authoring", "--stage", "final", "--json"]
+stdout:
+  [WARN] 01_cover.svg - Passed (with warnings)
+     [WARN] Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (26 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Segoe UI, Arial, sans-serif'; text[8]:font-family 'Segoe UI, Arial, sans-serif' -> None; text[9]:font-family 'Segoe UI, Arial, sans-serif' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] 43 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <rect> #3, <rect> #4, ...); group only logical content units in a top-level <g id="...">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as "background" or "decoration"
+  [SUMMARY] Check Summary
+  Total files: 14
+    [OK] Fully passed: 0 (0%)
+    [WARN] With warnings: 14 (100%)
+    [ERROR] With errors: 0 (0%)
+  Provenance categories:
+    blocking: 0          hard findings; gate also requires exit 0
+    introduced: 56       advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 14 | text: 646 | images: 4 | icons: 0
+    Geometry: SVG elements 360 | native presets 0 | page-frame elements 0 | marker uses 32
+  [REPORT] JSON quality report exported: /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/validation/svg_quality_report.json
+=== 2026-12-07T18:05:15.879Z END run=58005a3a4f9d elapsed_ms=19454 output_lines=112 retained=18 omitted=94 ===
+
+=== 2026-12-07T18:05:25.375Z PYTHON run=7d7f1012c70a ===
+cwd: /home/hieu/personal/semeter7/machinelearning/HMER
+argv: ["/home/hieu/personal/semeter7/machinelearning/HMER/.venv/bin/python3", "/mnt/c/Users/quyen/.gemini/config/skills/ppt-master/skills/ppt-master/scripts/svg_to_pptx.py", "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207", "--quick-generate"]
+stdout:
+  [Done] Saved: /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/exports/hmer_comer_vs_posformer_20261207_180541.pptx
+    [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=14 warning_categories=1
+    [POSTFLIGHT][WARNING] quality_introduced_warnings=56
+    [PPTX] /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/exports/hmer_comer_vs_posformer_20261207_180541.pptx
+    [REPORT] /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/validation/hmer_comer_vs_posformer_20261207_180541.report.json
+=== 2026-12-07T18:05:47.896Z END run=7d7f1012c70a elapsed_ms=22520 output_lines=52 retained=5 omitted=47 ===
+
+=== 2026-12-07T18:19:52.277Z PYTHON run=9e482adca61f ===
+cwd: /home/hieu/personal/semeter7/machinelearning/HMER
+argv: ["/home/hieu/personal/semeter7/machinelearning/HMER/.venv/bin/python3", "/mnt/c/Users/quyen/.gemini/config/skills/ppt-master/skills/ppt-master/scripts/svg_quality_checker.py", "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207", "--quick-generate", "--canonical-authoring", "--stage", "final", "--json"]
+stdout:
+  [WARN] 01_cover.svg - Passed (with warnings)
+     [WARN] Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (26 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Segoe UI, Arial, sans-serif'; text[8]:font-family 'Segoe UI, Arial, sans-serif' -> None; text[9]:font-family 'Segoe UI, Arial, sans-serif' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] 43 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <rect> #3, <rect> #4, ...); group only logical content units in a top-level <g id="...">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as "background" or "decoration"
+  [SUMMARY] Check Summary
+  Total files: 14
+    [OK] Fully passed: 0 (0%)
+    [WARN] With warnings: 14 (100%)
+    [ERROR] With errors: 0 (0%)
+  Provenance categories:
+    blocking: 0          hard findings; gate also requires exit 0
+    introduced: 56       advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 14 | text: 642 | images: 4 | icons: 0
+    Geometry: SVG elements 360 | native presets 0 | page-frame elements 0 | marker uses 32
+  [REPORT] JSON quality report exported: /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/validation/svg_quality_report.json
+=== 2026-12-07T18:20:11.664Z END run=9e482adca61f elapsed_ms=19386 output_lines=112 retained=18 omitted=94 ===
+
+=== 2026-12-07T18:20:17.204Z PYTHON run=c776f9ec56be ===
+cwd: /home/hieu/personal/semeter7/machinelearning/HMER
+argv: ["/home/hieu/personal/semeter7/machinelearning/HMER/.venv/bin/python3", "/mnt/c/Users/quyen/.gemini/config/skills/ppt-master/skills/ppt-master/scripts/svg_to_pptx.py", "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207", "--quick-generate"]
+stdout:
+  [Done] Saved: /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/exports/hmer_comer_vs_posformer_20261207_182032.pptx
+    [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=14 warning_categories=1
+    [POSTFLIGHT][WARNING] quality_introduced_warnings=56
+    [PPTX] /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/exports/hmer_comer_vs_posformer_20261207_182032.pptx
+    [REPORT] /home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/validation/hmer_comer_vs_posformer_20261207_182032.report.json
+=== 2026-12-07T18:20:39.457Z END run=c776f9ec56be elapsed_ms=22252 output_lines=52 retained=5 omitted=47 ===

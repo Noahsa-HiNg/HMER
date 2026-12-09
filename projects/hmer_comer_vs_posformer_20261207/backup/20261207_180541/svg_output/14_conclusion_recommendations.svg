@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="vi">
+
+  <rect width="1280" height="720" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="1280" height="5" fill="#BF4520"/>
+  <text x="56" y="42" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#BF4520" letter-spacing="1.5">13 · KẾT LUẬN &amp; ĐỀ XUẤT</text>
+  <text x="56" y="76" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1E293B">Tổng kết Thực nghiệm &amp; Hướng Cải tiến</text>
+  <text x="56" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#475569">Lộ trình tối ưu hóa PosFormer và nâng cao độ bền nhận dạng công thức toán học viết tay</text>
+  <line x1="56" y1="118" x2="1224" y2="118" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <rect x="56" y="138" width="1168" height="122" rx="10" fill="#1E293B"/>
+  <text x="84" y="170" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#FDBA74" letter-spacing="1.2">KẾT LUẬN CHÍNH</text>
+  <text x="84" y="200" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#FFFFFF">1. Tái tạo thành công CoMER Fusion từ đầu: đạt trung bình 60,74% trên 3 tập CROHME (khớp mức 60,7% của paper gốc).</text>
+  <text x="84" y="226" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#FFFFFF">2. PosFormer v2 (180 ep, A100, KV-cache, bf16) đạt 57,93% TB: 2016 tăng +2,00% (57,19%), 2019 đạt 61,13% (≤3: 89,24%).</text>
+  <text x="84" y="248" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#CBD5E1">Tốc độ train tăng hơn 2× (~1,6–2,0 phút/epoch, 0 OOM); khoảng cách −2,81% TB chủ yếu do validation vẫn dùng greedy.</text>
+
+  <text x="56" y="294" font-family="Consolas, Courier New, monospace" font-size="11.5" font-weight="700" fill="#BF4520" letter-spacing="1.2">ĐÃ HOÀN THÀNH Ở V2 &amp; HƯỚNG PHÁT TRIỂN TIẾP THEO</text>
+
+  <rect x="56" y="312" width="572" height="164" rx="10" fill="#FFFFFF" stroke="#2E5AA8" stroke-width="1.5"/>
+  <rect x="80" y="334" width="32" height="32" rx="16" fill="#2E5AA8"/>
+  <text x="96" y="355" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="126" y="355" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#2E5AA8">Đã hoàn thành ở PosFormer v2</text>
+  <text x="80" y="388" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• Tích hợp KV-cache cho decoder &amp; chuyển sang <tspan font-weight="700">bfloat16</tspan>.</text>
+  <text x="80" y="412" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• Kéo dài 180 epoch (<tspan font-family="Consolas, Courier New, monospace" font-weight="700">factor=0.25, patience=8</tspan>), chặn W≤1024,</text>
+  <text x="90" y="432" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">tăng batch=16, accum=2 giúp đạt ~1,6–2,0 phút/ep (0 OOM).</text>
+
+  <rect x="652" y="312" width="572" height="164" rx="10" fill="#FFFFFF" stroke="#BF4520" stroke-width="1.5"/>
+  <rect x="676" y="334" width="32" height="32" rx="16" fill="#BF4520"/>
+  <text x="692" y="355" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="722" y="355" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#BF4520">Chọn Checkpoint bằng Beam Search (AJS)</text>
+  <text x="676" y="388" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• Dùng <tspan font-family="Consolas, Courier New, monospace" font-weight="700">beam_search</tspan> (đã có KV-cache) ngay lúc validation</text>
+  <text x="676" y="412" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">để chọn <tspan font-family="Consolas, Courier New, monospace" font-weight="700">posformer_best.pt</tspan> trực tiếp cho beam=10,</text>
+  <text x="686" y="432" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">đồng bộ hoàn toàn tiêu chí chọn mô hình với CoMER.</text>
+
+  <rect x="56" y="494" width="572" height="164" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="80" y="516" width="32" height="32" rx="16" fill="#1E293B"/>
+  <text x="96" y="537" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="126" y="537" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#1E293B">Đánh giá chi tiết &amp; đồng bộ Vocabulary</text>
+  <text x="80" y="570" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• Chạy <tspan font-family="Consolas, Courier New, monospace" font-weight="700">detailed_evaluate</tspan> trên PosFormer v2 để đo TER,</text>
+  <text x="90" y="590" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">lỗi ngoặc &#123;&#125; và thời gian test thực tế với KV-cache.</text>
+  <text x="80" y="614" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• Dùng chung <tspan font-family="Consolas, Courier New, monospace">dictionary.txt</tspan> (113 token) giữa hai mô hình.</text>
+
+  <rect x="652" y="494" width="572" height="164" rx="10" fill="#FFFFFF" stroke="#15803D" stroke-width="1.5"/>
+  <rect x="676" y="516" width="32" height="32" rx="16" fill="#15803D"/>
+  <text x="692" y="537" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="722" y="537" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#15803D">Cải tiến Decode Cú pháp &amp; Dữ liệu thực tế</text>
+  <text x="676" y="570" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• <tspan font-weight="700">Ràng buộc ngoặc &#123;&#125; khi beam search:</tspan> khắc phục ~3% lỗi</text>
+  <text x="686" y="590" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">mất cân bằng ngoặc (như ca RIT_2014_101).</text>
+  <text x="676" y="614" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• Bổ sung augmentation (xoay nhẹ, độ dày nét) &amp; MathWriting.</text>
+
+  <line x1="56" y1="680" x2="1224" y2="680" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="56" y="702" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748B">HMER trên CROHME · So sánh thực nghiệm CoMER Fusion vs PosFormer</text>
+  <text x="1224" y="702" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#475569" text-anchor="end">14 / 14</text>
+</svg>

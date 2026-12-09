@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="vi" data-pptx-page-role="content" font-family="Segoe UI, Arial, sans-serif">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F8FAFC"/>
+  <rect id="top-bar" x="0" y="0" width="1280" height="6" fill="#2563EB" data-pptx-role="decoration"/>
+
+  <g id="header" data-pptx-bounds="48 24 1184 74">
+    <text x="48" y="44" font-size="13" font-weight="bold" fill="#2563EB">02 / KIẾN TRÚC BASELINE</text>
+    <text x="48" y="80" font-size="30" font-weight="bold" fill="#0F172A">Kiến trúc CoMER (ECCV 2022) — DenseNet + Transformer + ARM</text>
+    <line x1="48" y1="98" x2="1232" y2="98" stroke="#E2E8F0" stroke-width="1.5"/>
+  </g>
+
+  <g id="comer-pipeline" data-pptx-bounds="48 122 1184 196">
+    <rect x="48" y="122" width="1184" height="196" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="72" y="152" font-size="16" font-weight="bold" fill="#0F172A">Luồng xử lý song song (Không dùng RNN — 6,38M tham số)</text>
+
+    <rect x="72" y="176" width="170" height="114" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+    <text x="157" y="212" text-anchor="middle" font-size="14" font-weight="bold" fill="#0F172A">Ảnh xám</text>
+    <text x="157" y="236" text-anchor="middle" font-size="13" fill="#475569">[B, 1, H, W]</text>
+    <text x="157" y="262" text-anchor="middle" font-size="12" fill="#64748B">+ Image Mask</text>
+
+    <line x1="242" y1="233" x2="274" y2="233" stroke="#2563EB" stroke-width="2.5"/>
+    <polygon points="274,227 286,233 274,239" fill="#2563EB"/>
+
+    <rect x="288" y="176" width="230" height="114" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="403" y="206" text-anchor="middle" font-size="15" font-weight="bold" fill="#1E40AF">DenseNet-B Encoder</text>
+    <text x="403" y="230" text-anchor="middle" font-size="13" fill="#1E3A8A">3 blocks × 16 bottleneck (k=24)</text>
+    <text x="403" y="252" text-anchor="middle" font-size="13" fill="#1E3A8A">Downsample 16× → Conv 1×1</text>
+    <text x="403" y="274" text-anchor="middle" font-size="12" fill="#3B82F6">+ 2D Sin/Cos PE (256-dim)</text>
+
+    <line x1="518" y1="233" x2="550" y2="233" stroke="#2563EB" stroke-width="2.5"/>
+    <polygon points="550,227 562,233 550,239" fill="#2563EB"/>
+
+    <rect x="564" y="176" width="280" height="114" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+    <text x="704" y="206" text-anchor="middle" font-size="15" font-weight="bold" fill="#1E3A8A">Transformer Decoder × 3</text>
+    <text x="704" y="230" text-anchor="middle" font-size="13" fill="#1E40AF">d_model=256, 8 heads, FFN=1024</text>
+    <text x="704" y="252" text-anchor="middle" font-size="13" font-weight="bold" fill="#1D4ED8">Cross-Attention tích hợp ARM</text>
+    <text x="704" y="274" text-anchor="middle" font-size="12" fill="#1E40AF">Huấn luyện 2 chiều (L2R + R2L)</text>
+
+    <line x1="844" y1="233" x2="876" y2="233" stroke="#2563EB" stroke-width="2.5"/>
+    <polygon points="876,227 888,233 876,239" fill="#2563EB"/>
+
+    <rect x="890" y="176" width="318" height="114" rx="10" fill="#0F172A"/>
+    <text x="1049" y="206" text-anchor="middle" font-size="15" font-weight="bold" fill="#FFFFFF">Suy luận AJS (Beam 10)</text>
+    <text x="1049" y="232" text-anchor="middle" font-size="13" fill="#CBD5E1">Approximate Joint Search</text>
+    <text x="1049" y="254" text-anchor="middle" font-size="13" fill="#93C5FD">Chấm điểm chéo L2R &amp; R2L</text>
+    <text x="1049" y="274" text-anchor="middle" font-size="12" fill="#64748B">KV-cache tăng tốc giải mã ~8–10×</text>
+  </g>
+
+  <!-- Bottom 2 cards: ARM + Bidirectional -->
+  <g id="comer-details" data-pptx-bounds="48 338 1184 314">
+    <rect x="48" y="338" width="660" height="314" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="72" y="372" font-size="18" font-weight="bold" fill="#1E40AF">Đóng góp chính: ARM (Attention Refinement Module)</text>
+    <line x1="72" y1="386" x2="684" y2="386" stroke="#E2E8F0" stroke-width="1"/>
+
+    <text x="72" y="416" font-size="14" fill="#0F172A">Gắn giữa logit thô E và softmax trong Cross-Attention (từ lớp decoder 2, chia sẻ trọng số):</text>
+
+    <rect x="72" y="434" width="612" height="44" rx="6" fill="#F1F5F9"/>
+    <text x="90" y="461" font-size="14" font-weight="bold" fill="#1E3A8A">C = cumsum(A, dim=T) − A   →   R = BN(Linear(ReLU(Conv5×5(C))))   →   Ê = E − R</text>
+
+    <text x="72" y="508" font-size="14" fill="#334155">• Exclusive cumsum giữ được tính song song khi train (khác RNN tuần tự).</text>
+    <text x="72" y="534" font-size="14" fill="#334155">• 3 biến thể coverage: Self (lớp j), Cross (lớp j−1), và Fusion ([Self; Cross]).</text>
+    <text x="72" y="560" font-size="14" fill="#334155">• Fusion đạt hiệu quả cao nhất: kết hợp ngữ cảnh hiện tại và lớp trước.</text>
+    <text x="72" y="586" font-size="14" fill="#334155">• Masking chặt vùng pad ở cả 2 lần softmax và trong BatchNorm của ARM.</text>
+    <text x="72" y="618" font-size="13" font-weight="bold" fill="#2563EB">Lưu ý: Khi tắt cả Self &amp; Cross coverage, CoMER trở về đúng baseline BTTR.</text>
+
+    <rect x="732" y="338" width="500" height="314" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="756" y="372" font-size="18" font-weight="bold" fill="#0F172A">Huấn luyện Hai chiều (từ BTTR)</text>
+    <line x1="756" y1="386" x2="1208" y2="386" stroke="#E2E8F0" stroke-width="1"/>
+
+    <rect x="756" y="406" width="452" height="58" rx="8" fill="#EFF6FF"/>
+    <text x="774" y="430" font-size="14" font-weight="bold" fill="#1E40AF">Chiều L2R: &lt;sos&gt; y₁ y₂ … yₙ &lt;eos&gt;</text>
+    <text x="774" y="452" font-size="14" font-weight="bold" fill="#0D9488">Chiều R2L: &lt;eos&gt; yₙ … y₂ y₁ &lt;sos&gt;</text>
+
+    <text x="756" y="494" font-size="14" fill="#334155">• Dùng chung 1 decoder &amp; 1 bộ trọng số.</text>
+    <text x="756" y="520" font-size="14" fill="#334155">• Encoder chỉ chạy 1 lần mỗi ảnh, nhân đôi feature sang 2B.</text>
+    <text x="756" y="546" font-size="14" fill="#334155">• Loss = trung bình cross-entropy trên cả 2 chiều.</text>
+    <text x="756" y="572" font-size="14" fill="#334155">• Giảm lỗi tích lũy (error accumulation) ở cuối chuỗi dài.</text>
+    <text x="756" y="618" font-size="13" fill="#64748B">Hạn chế còn lại: chỉ học cấu trúc 2D ngầm định qua chuỗi LaTeX.</text>
+  </g>
+
+  <text id="footer-text" x="48" y="692" font-size="12" fill="#64748B" data-pptx-role="footer">Nguồn: CoMER (Zhao &amp; Gao, ECCV 2022) &amp; src/models/{comer,arm,densenet,decoder}.py</text>
+  <text id="page-num" x="1232" y="692" text-anchor="end" font-size="12" fill="#64748B" data-pptx-role="page-number">3 / 9</text>
+</svg>

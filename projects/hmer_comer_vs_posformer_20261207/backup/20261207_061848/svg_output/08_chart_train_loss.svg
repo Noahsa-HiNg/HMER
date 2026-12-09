@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="vi">
+  <rect width="1280" height="720" fill="#F8FAFC"/>
+  <!-- Top accent bar -->
+  <rect x="0" y="0" width="1280" height="5" fill="#BF4520"/>
+  <!-- Header -->
+  <text x="56" y="42" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#BF4520" letter-spacing="1.5">07 · DIỄN BIẾN HUẤN LUYỆN (2/2)</text>
+  <text x="56" y="76" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1E293B">Biểu đồ Train Loss theo Epoch &amp; Tách nhánh PosFormer</text>
+  <text x="56" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#475569">Theo dõi tốc độ giảm loss tổng và sự hội tụ đồng thời của nhánh nhận dạng (loss_rec) và vị trí (loss_pos)</text>
+  <line x1="56" y1="118" x2="1224" y2="118" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <rect x="56" y="136" width="1168" height="464" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="120" y="162" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#475569">TRAIN LOSS THEO EPOCH — COMER vs POSFORMER (TỔNG &amp; TÁCH NHÁNH LOSS_REC / LOSS_POS)</text>
+
+  <line x1="120" y1="460.0" x2="1140" y2="460.0" stroke="#E2E8F0" stroke-width="1"/><text x="108" y="464.0" font-family="Consolas, Courier New, monospace" font-size="11" fill="#475569" text-anchor="end">1.0</text><line x1="120" y1="385.0" x2="1140" y2="385.0" stroke="#E2E8F0" stroke-width="1"/><text x="108" y="389.0" font-family="Consolas, Courier New, monospace" font-size="11" fill="#475569" text-anchor="end">2.0</text><line x1="120" y1="310.0" x2="1140" y2="310.0" stroke="#E2E8F0" stroke-width="1"/><text x="108" y="314.0" font-family="Consolas, Courier New, monospace" font-size="11" fill="#475569" text-anchor="end">3.0</text><line x1="120" y1="235.0" x2="1140" y2="235.0" stroke="#E2E8F0" stroke-width="1"/><text x="108" y="239.0" font-family="Consolas, Courier New, monospace" font-size="11" fill="#475569" text-anchor="end">4.0</text>
+  <line x1="120" y1="535" x2="1140" y2="535" stroke="#475569" stroke-width="1.5"/>
+  <line x1="120" y1="175" x2="120" y2="535" stroke="#475569" stroke-width="1.5"/>
+  <text x="108" y="539" font-family="Consolas, Courier New, monospace" font-size="11" fill="#475569" text-anchor="end">0.0</text>
+  <line x1="120.0" y1="535" x2="120.0" y2="541" stroke="#475569" stroke-width="1"/><text x="120.0" y="558" font-family="Consolas, Courier New, monospace" font-size="11" fill="#475569" text-anchor="middle">ep 0</text><line x1="243.6" y1="535" x2="243.6" y2="541" stroke="#475569" stroke-width="1"/><text x="243.6" y="558" font-family="Consolas, Courier New, monospace" font-size="11" fill="#475569" text-anchor="middle">ep 20</text><line x1="367.3" y1="535" x2="367.3" y2="541" stroke="#475569" stroke-width="1"/><text x="367.3" y="558" font-family="Consolas, Courier New, monospace" font-size="11" fill="#475569" text-anchor="middle">ep 40</text><line x1="490.9" y1="535" x2="490.9" y2="541" stroke="#475569" stroke-width="1"/><text x="490.9" y="558" font-family="Consolas, Courier New, monospace" font-size="11" fill="#475569" text-anchor="middle">ep 60</text><line x1="614.5" y1="535" x2="614.5" y2="541" stroke="#475569" stroke-width="1"/><text x="614.5" y="558" font-family="Consolas, Courier New, monospace" font-size="11" fill="#475569" text-anchor="middle">ep 80</text><line x1="738.2" y1="535" x2="738.2" y2="541" stroke="#475569" stroke-width="1"/><text x="738.2" y="558" font-family="Consolas, Courier New, monospace" font-size="11" fill="#475569" text-anchor="middle">ep 100</text><line x1="861.8" y1="535" x2="861.8" y2="541" stroke="#475569" stroke-width="1"/><text x="861.8" y="558" font-family="Consolas, Courier New, monospace" font-size="11" fill="#475569" text-anchor="middle">ep 120</text><line x1="985.5" y1="535" x2="985.5" y2="541" stroke="#475569" stroke-width="1"/><text x="985.5" y="558" font-family="Consolas, Courier New, monospace" font-size="11" fill="#475569" text-anchor="middle">ep 140</text><line x1="1109.1" y1="535" x2="1109.1" y2="541" stroke="#475569" stroke-width="1"/><text x="1109.1" y="558" font-family="Consolas, Courier New, monospace" font-size="11" fill="#475569" text-anchor="middle">ep 160</text>
+
+  <!-- Polylines (4 series, diagram-design) -->
+  <polyline points="126.2,175.0 132.4,198.7 144.7,278.4 157.1,327.8 169.5,366.9 181.8,395.7 194.2,418.8 206.5,434.5 218.9,447.5 231.3,456.6 243.6,464.5 256.0,470.3 268.4,476.4 280.7,480.1 293.1,484.6 305.5,487.1 317.8,489.5 330.2,491.4 342.5,494.3 354.9,495.2 367.3,496.2 379.6,498.7 392.0,499.7 404.4,501.1 416.7,501.9 429.1,503.5 441.5,504.6 453.8,504.4 466.2,505.1 478.5,506.6 490.9,506.9 503.3,507.4 515.6,507.7 528.0,508.3 540.4,508.5 552.7,508.6 565.1,509.7 577.5,509.1 583.6,518.5 589.8,521.1 602.2,522.2 614.5,523.1 626.9,523.4 639.3,523.8 651.6,524.3 664.0,524.6 676.4,524.7 688.7,524.9 701.1,525.3 713.5,525.3 725.8,525.4 738.2,525.8 750.5,525.6 762.9,525.8 775.3,526.0 787.6,526.2 800.0,526.3 812.4,526.3 824.7,526.5 837.1,526.7 849.5,528.6 861.8,526.7" fill="none" stroke="#2E5AA8" stroke-width="2.2" stroke-linejoin="round"/>
+  <polyline points="126.2,256.4 132.4,284.6 144.7,346.8 157.1,385.8 169.5,417.1 181.8,440.1 194.2,458.0 206.5,470.0 218.9,479.7 231.3,486.3 243.6,491.9 256.0,495.8 268.4,499.8 280.7,502.5 293.1,505.1 305.5,506.8 317.8,508.5 330.2,509.6 342.5,511.6 354.9,512.2 367.3,512.8 379.6,514.2 392.0,514.9 404.4,515.8 416.7,516.6 429.1,517.1 441.5,517.8 453.8,517.8 466.2,518.2 478.5,519.0 490.9,519.2 503.3,519.4 515.6,519.8 528.0,520.0 540.4,520.1 552.7,520.1 565.1,521.0 577.5,520.5 583.6,525.8 589.8,527.2 602.2,528.1 614.5,528.5 626.9,528.7 639.3,529.1 651.6,529.2 664.0,529.4 676.4,529.6 688.7,529.7 701.1,529.9 713.5,529.9 725.8,530.0 738.2,530.3 750.5,530.1 762.9,530.2 775.3,530.4 787.6,530.4 800.0,530.5 812.4,530.5 824.7,530.6 837.1,530.8 849.5,531.8 861.8,530.8" fill="none" stroke="#7C8F6F" stroke-width="1.8" stroke-dasharray="6,3" stroke-linejoin="round"/>
+  <polyline points="126.2,407.1 132.4,449.1 144.7,466.6 157.1,477.0 169.5,484.9 181.8,490.7 194.2,495.8 206.5,499.5 218.9,502.9 231.3,505.4 243.6,507.7 256.0,509.5 268.4,511.6 280.7,512.6 293.1,514.5 305.5,515.3 317.8,516.0 330.2,516.8 342.5,517.7 354.9,518.0 367.3,518.5 379.6,519.5 392.0,519.8 404.4,520.3 416.7,520.3 429.1,521.4 441.5,521.8 453.8,521.6 466.2,522.0 478.5,522.6 490.9,522.8 503.3,522.9 515.6,522.9 528.0,523.2 540.4,523.3 552.7,523.5 565.1,523.7 577.5,523.6 583.6,527.7 589.8,528.8 602.2,529.2 614.5,529.6 626.9,529.7 639.3,529.7 651.6,530.0 664.0,530.2 676.4,530.1 688.7,530.2 701.1,530.3 713.5,530.4 725.8,530.4 738.2,530.5 750.5,530.5 762.9,530.6 775.3,530.6 787.6,530.7 800.0,530.7 812.4,530.8 824.7,530.9 837.1,530.9 849.5,531.8 861.8,530.9" fill="none" stroke="#B8915A" stroke-width="1.8" stroke-dasharray="3,2" stroke-linejoin="round"/>
+  <polyline points="120.0,351.0 126.2,395.0 138.5,431.9 150.9,463.3 163.3,483.2 175.6,496.4 188.0,504.7 200.4,510.0 212.7,514.3 225.1,516.5 237.5,518.1 249.8,519.6 262.2,520.4 274.5,521.4 286.9,522.2 299.3,522.5 311.6,523.2 324.0,523.5 336.4,523.3 348.7,523.9 361.1,524.8 373.5,524.7 385.8,525.1 398.2,524.6 410.5,525.1 422.9,525.3 435.3,525.5 447.6,524.9 460.0,525.8 472.4,525.7 484.7,525.7 497.1,526.5 509.5,526.5 521.8,525.8 534.2,526.1 546.5,525.9 558.9,526.0 571.3,526.3 583.6,526.3 596.0,526.4 608.4,525.9 620.7,527.0 633.1,526.7 645.5,526.4 657.8,526.9 670.2,526.5 682.5,527.4 694.9,526.0 707.3,526.8 719.6,526.4 732.0,526.7 744.4,526.8 756.7,527.2 769.1,527.0 781.5,525.8 793.8,527.9 800.0,531.1 806.2,532.1 818.5,532.5 830.9,532.8 843.3,532.9 855.6,533.0 868.0,533.2 880.4,533.1 892.7,533.2 905.1,533.2 917.5,533.3 929.8,533.3 942.2,533.2 954.5,533.2 966.9,533.2 979.3,533.3 991.6,533.2 1004.0,533.2 1010.2,533.6 1016.4,533.7 1028.7,533.8 1041.1,533.8 1053.5,533.8 1065.8,533.8 1078.2,533.9 1090.5,533.9 1102.9,533.9 1115.3,533.9" fill="none" stroke="#BF4520" stroke-width="2.4" stroke-linejoin="round"/>
+
+  <!-- End Value Badges -->
+  <circle cx="1115.3" cy="533.9" r="4.5" fill="#BF4520" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="1123.3" y="529.9" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#BF4520">0.015</text>
+
+  <circle cx="861.8" cy="526.7" r="4.5" fill="#2E5AA8" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="869.8" y="520.7" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#2E5AA8">0.111</text>
+
+  <!-- Legend Strip -->
+  <line x1="120" y1="572" x2="1140" y2="572" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="120" y="580" width="18" height="9" rx="2" fill="#BF4520"/>
+  <text x="146" y="589" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E293B">CoMER train_loss (cuối: 0,015)</text>
+  <rect x="380" y="580" width="18" height="9" rx="2" fill="#2E5AA8"/>
+  <text x="406" y="589" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E293B">PosFormer loss tổng (0,111)</text>
+  <rect x="640" y="580" width="18" height="9" rx="2" fill="#7C8F6F"/>
+  <text x="666" y="589" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E293B">PF loss_rec (0,056)</text>
+  <rect x="860" y="580" width="18" height="9" rx="2" fill="#B8915A"/>
+  <text x="886" y="589" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E293B">PF loss_pos (0,055)</text>
+
+  <!-- Bottom 2 Callouts -->
+  <rect x="56" y="612" width="572" height="54" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="76" y="635" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">Hội tụ song song của Position Forest:</text>
+  <text x="76" y="654" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">loss_pos giảm đều từ 1,145 (ep 2) → 0,163 (ep 60) → 0,055 (ep 120), cân bằng với loss_rec (0,056).</text>
+
+  <rect x="652" y="612" width="572" height="54" rx="8" fill="#FEF2EE" stroke="#BF4520" stroke-width="1"/>
+  <text x="672" y="635" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#BF4520">Dấu hiệu chưa bão hòa ở PosFormer:</text>
+  <text x="672" y="654" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1E293B">CoMER giảm sâu xuống 0,015 sau 2 lần hạ LR; PosFormer vẫn đang giảm ở vùng 0,04–0,05.</text>
+
+  <!-- Footer -->
+  <line x1="56" y1="680" x2="1224" y2="680" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="56" y="702" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748B">HMER trên CROHME · So sánh thực nghiệm CoMER Fusion vs PosFormer</text>
+  <text x="1224" y="702" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#475569" text-anchor="end">8 / 11</text>
+</svg>

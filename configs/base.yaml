@@ -1,0 +1,65 @@
+# Cấu hình chung. Các file thí nghiệm kế thừa bằng `_base_: base.yaml`.
+# Giá trị mặc định lấy từ repo CoMER chính thức (config.yaml + comer/datamodule/*).
+seed: 7
+
+data:
+  root: data/crohme                    # chứa train/ 2014/ 2016/ 2019/
+  dict_path: configs/dictionary.txt     # copy nguyên từ CoMER/comer/datamodule/dictionary.txt (110 token)
+  train_split: train
+  val_split: "2014"                    # chọn model theo CROHME 2014
+  test_splits: ["2014", "2016", "2019"]
+
+  # Scale augmentation (paper: k ~ U[0.7, 1.4]), chỉ áp dụng khi train
+  scale_aug: true
+  scale_aug_lo: 0.7
+  scale_aug_hi: 1.4
+
+  # Sau augmentation, đưa ảnh về khoảng kích thước này (CoMER: H_LO/H_HI/W_LO/W_HI)
+  h_lo: 16
+  h_hi: 256
+  w_lo: 16
+  w_hi: 1024
+
+  # Gom batch theo kích thước (CoMER: MAX_SIZE = 32e4, tính trên kích thước ảnh GỐC)
+  max_batch_pixels: 320000   # (diện tích ảnh lớn nhất trong batch) × (số ảnh) ≤ ngưỡng
+  train_batch_size: 8        # CoMER: 8 mỗi GPU × 4 GPU
+  eval_batch_size: 4
+
+  # Lọc mẫu khi TRAIN (giống CoMER). Tập đánh giá giữ đủ mẫu.
+  train_max_pixels: 320000   # bỏ ảnh có H*W gốc > ngưỡng (2 ảnh train)
+  train_max_len: 200         # bỏ nhãn dài hơn (không có ở train)
+
+  num_workers: 4
+  pin_memory: true
+  mp_context: forkserver     # cách tạo worker (fork dễ deadlock khi tiến trình chính có CUDA + nhiều thread)
+  loader_timeout_s: 600      # worker không trả batch sau N giây → báo lỗi
+  subset: null               # số mẫu đầu tiên của mỗi split (chỉ dùng cho E0 overfit)
+
+train:
+  # Theo paper §4.1 + config.yaml/lit_comer.py chính thức
+  epochs: 300
+  optimizer: sgd             # sgd (paper) | adam (chỉ để chẩn đoán)
+  lr: 0.08
+  momentum: 0.9
+  weight_decay: 1.0e-4
+  # Bản gốc: 8 ảnh/GPU × 4 GPU (DDP, gradient lấy trung bình) → 1 GPU: accumulation 4
+  grad_accum: 4
+  # ReduceLROnPlateau theo val ExpRate: factor 0.25, patience 20 epoch (= 10 lần đánh giá)
+  lr_factor: 0.25
+  lr_patience: 20
+  val_every: 2               # check_val_every_n_epoch của bản gốc
+  clip_grad: null            # bản gốc không clip
+  amp: false                 # đo trên T4: fp16 CHẬM hơn (486 vs 223 ms/batch) — DenseNet nhiều phép nhỏ, chi phí ép kiểu lớn
+  save_every: 10             # ngoài last.pt/best.pt, lưu thêm epochXXX.pt mỗi N epoch (0 = tắt)
+  log_every: 200             # in loss mỗi N batch (0 = tắt)
+  tensorboard: true
+  cudnn_benchmark: false     # ảnh đổi kích thước mỗi batch → benchmark lại liên tục, rất chậm
+  watchdog_s: 600            # in stack trace nếu một batch chạy quá N giây (0 = tắt)
+
+eval:
+  # Giống code gốc (config.yaml + generation_utils.py): approximate joint search khi validation/test
+  decode: ajs                # ajs (paper) | greedy (nhanh, chỉ để chẩn đoán)
+  beam_size: 10
+  max_len: 200               # độ dài tối đa khi giải mã (tính cả token mở đầu)
+  alpha: 1.0                 # chuẩn hóa độ dài: điểm = Σlog p / len^alpha
+  temperature: 1.0

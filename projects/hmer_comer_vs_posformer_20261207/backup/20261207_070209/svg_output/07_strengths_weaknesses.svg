@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="vi">
+
+  <rect width="1280" height="720" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="1280" height="5" fill="#BF4520"/>
+  <text x="56" y="42" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#BF4520" letter-spacing="1.5">06 · ĐIỂM MẠNH &amp; ĐIỂM YẾU</text>
+  <text x="56" y="76" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1E293B">Phân tích Điểm mạnh &amp; Điểm yếu hai mô hình</text>
+  <text x="56" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#475569">Đối chiếu ưu thế thiết kế lý thuyết và các hạn chế phát sinh trong quá trình huấn luyện thực tế</text>
+  <line x1="56" y1="118" x2="1224" y2="118" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <rect x="56" y="138" width="572" height="524" rx="10" fill="#FFFFFF" stroke="#BF4520" stroke-width="1.5"/>
+  <rect x="56" y="138" width="572" height="44" rx="10" fill="#BF4520"/>
+  <rect x="56" y="168" width="572" height="14" fill="#BF4520"/>
+  <text x="80" y="166" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">CoMER (Fusion Coverage)</text>
+  <text x="604" y="166" font-family="Consolas, Courier New, monospace" font-size="12" fill="#FFE4D6" text-anchor="end">6,38M params · 60,74% TB</text>
+
+  <rect x="80" y="200" width="524" height="214" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1"/>
+  <text x="98" y="226" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#15803D">ĐIỂM MẠNH</text>
+  <text x="98" y="252" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• <tspan font-weight="700">Gọn nhẹ &amp; hội tụ ổn định:</tspan> Chỉ 6,38M tham số, không cần head phụ trợ.</text>
+  <text x="98" y="278" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• <tspan font-weight="700">KV-Cache tối ưu:</tspan> Giảm ~10× thời gian giải mã, cho phép validation bằng</text>
+  <text x="108" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">chính Approximate Joint Search (beam=10), khớp hoàn toàn lúc test.</text>
+  <text x="98" y="324" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• <tspan font-weight="700">Gom batch an toàn:</tspan> Giới hạn chặt (area × n ≤ 320k, W ≤ 1024), 0 lỗi OOM.</text>
+  <text x="98" y="350" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• <tspan font-weight="700">Lịch LR mượt:</tspan> ReduceLROnPlateau (factor=0.25) giảm 2 lần đúng nhịp,</text>
+  <text x="108" y="370" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">đạt 61,46% trên CROHME 2014 (vượt 59,33% của paper gốc).</text>
+
+  <rect x="80" y="428" width="524" height="214" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1"/>
+  <text x="98" y="454" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#B91C1C">ĐIỂM YẾU</text>
+  <text x="98" y="480" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• <tspan font-weight="700">Học cấu trúc ngầm định:</tspan> Không có giám sát vị trí cây 2D tường minh.</text>
+  <text x="98" y="506" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• <tspan font-weight="700">Nhiễu coverage:</tspan> Cộng dồn attention của cả structure symbols (^ _ &#123; &#125;).</text>
+  <text x="98" y="532" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• <tspan font-weight="700">Lỗi ngoặc &amp; chuỗi dài:</tspan> ~3% dự đoán mất cân bằng &#123;&#125;; chuỗi &gt;50 token</text>
+  <text x="108" y="552" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">chỉ đạt 8–10% ExpRate do tích lũy sai số.</text>
+  <text x="98" y="578" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• <tspan font-weight="700">Nhạy nhiễu pixel biên:</tspan> Lệch 1,4% pixel nhị phân hoặc resize nhẹ có thể</text>
+  <text x="108" y="598" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">làm đổi ký hiệu tương tự (ví dụ 9 → 3, 8 → h) trên ảnh ngoài phân phối.</text>
+
+  <rect x="652" y="138" width="572" height="524" rx="10" fill="#FFFFFF" stroke="#2E5AA8" stroke-width="1.5"/>
+  <rect x="652" y="138" width="572" height="44" rx="10" fill="#2E5AA8"/>
+  <rect x="652" y="168" width="572" height="14" fill="#2E5AA8"/>
+  <text x="676" y="166" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">PosFormer (Position Forest + IAC)</text>
+  <text x="1200" y="166" font-family="Consolas, Courier New, monospace" font-size="12" fill="#DBEAFE" text-anchor="end">6,42M infer · 57,52% TB</text>
+
+  <rect x="676" y="200" width="524" height="214" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1"/>
+  <text x="694" y="226" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#15803D">ĐIỂM MẠNH</text>
+  <text x="694" y="252" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• <tspan font-weight="700">Hiểu cấu trúc 2D tường minh:</tspan> Position Forest giám sát nested level &amp;</text>
+  <text x="704" y="272" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">relative position, giúp biểu diễn đặc trưng hình học tốt hơn.</text>
+  <text x="694" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• <tspan font-weight="700">0 chi phí suy luận tăng thêm:</tspan> Loại bỏ 13K tham số PF khi export infer.</text>
+  <text x="694" y="324" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• <tspan font-weight="700">IAC lọc nhiễu hiệu quả:</tspan> Ngăn structure symbols làm sai lệch coverage.</text>
+  <text x="694" y="350" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• <tspan font-weight="700">Tiệm cận tốt trên tập khó:</tspan> CROHME 2019 đạt 60,97% (gần CoMER 61,38%)</text>
+  <text x="704" y="370" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">và mức ≤1 lỗi đạt <tspan font-weight="700" fill="#15803D">78,57%</tspan> (cao hơn CoMER 78,40%).</text>
+
+  <rect x="676" y="428" width="524" height="214" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1"/>
+  <text x="694" y="454" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#B91C1C">ĐIỂM YẾU (TRONG CẤU HÌNH THỰC NGHIỆM)</text>
+  <text x="694" y="480" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• <tspan font-weight="700">Chưa hội tụ hết:</tspan> Dừng ở 120 epoch, mới giảm LR 1 lần (0,08 → 0,008),</text>
+  <text x="704" y="500" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">step nhảy gắt (factor=0.1) nên thiếu pha tinh chỉnh LR nhỏ.</text>
+  <text x="694" y="526" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• <tspan font-weight="700">Lệch tiêu chí chọn checkpoint:</tspan> Validation dùng <tspan font-weight="700">greedy</tspan> để chọn best.pt</text>
+  <text x="704" y="546" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">thay vì beam=10, nên điểm beam test chưa tối ưu nhất.</text>
+  <text x="694" y="572" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• <tspan font-weight="700">Không có KV-cache mặc định &amp; dễ OOM:</tspan> Batch cố định 8 ảnh không chặn</text>
+  <text x="704" y="592" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">W ≤ 1024 khiến một số batch ảnh rộng bị OOM và bỏ qua khi train.</text>
+
+  <line x1="56" y1="680" x2="1224" y2="680" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="56" y="702" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748B">HMER trên CROHME · So sánh thực nghiệm CoMER Fusion vs PosFormer</text>
+  <text x="1224" y="702" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#475569" text-anchor="end">7 / 14</text>
+</svg>

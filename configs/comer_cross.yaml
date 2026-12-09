@@ -1,0 +1,6 @@
+# E3 – CoMER (Cross coverage). Chỉ khác bttr.yaml ở hai cờ coverage.
+_base_: bttr.yaml
+
+model:
+  self_coverage: false
+  cross_coverage: true

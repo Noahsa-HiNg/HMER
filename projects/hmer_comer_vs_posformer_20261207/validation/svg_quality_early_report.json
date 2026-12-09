@@ -1,0 +1,507 @@
+{
+  "schema": "ppt-master.svg-quality-report.v1",
+  "stage": "early",
+  "target": "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207",
+  "source_fingerprint": {
+    "algorithm": "sha256",
+    "digest": "fe6e5b063a4883790e91d85cdea5973f5428a8b3e2657c39a9bca7a319410d56",
+    "file_count": 5,
+    "files": [
+      {
+        "file": "01_cover.svg",
+        "sha256": "b0706123cae9b23af6b0221d7782e91e8cd0ec39d85777bf37a004b985918285"
+      },
+      {
+        "file": "02_problem.svg",
+        "sha256": "199aff7042ae07ceb6989c5a18a8f31c70aa30b8f04d01f4cf3213d540c1e9b6"
+      },
+      {
+        "file": "03_arch_comer.svg",
+        "sha256": "d7c1cda05bfae01c2aba02d9ab8325c5f92f6c144f9660926df6e03287839916"
+      },
+      {
+        "file": "04_arch_posformer.svg",
+        "sha256": "139ea616c72bd47c259387f53517de6ee423b8ef326605142fd62d2edf642089"
+      },
+      {
+        "file": "05_strengths_weaknesses.svg",
+        "sha256": "73d5f2bf1ecd395990c28f78d01c4155a29f5ebd719cb9b9c439ca5b5b24bec1"
+      }
+    ]
+  },
+  "summary": {
+    "total": 5,
+    "passed": 0,
+    "warnings": 0,
+    "errors": 5
+  },
+  "issue_types": {
+    "Other": 16
+  },
+  "categories": {
+    "blocking": {
+      "count": 16,
+      "issues": [
+        {
+          "file": "01_cover.svg",
+          "message": "<circle> with data-pptx-role requires a stable id"
+        },
+        {
+          "file": "01_cover.svg",
+          "message": "<circle> with data-pptx-role requires a stable id"
+        },
+        {
+          "file": "01_cover.svg",
+          "message": "<rect> with data-pptx-role requires a stable id"
+        },
+        {
+          "file": "01_cover.svg",
+          "message": "<text> with data-pptx-role requires a stable id"
+        },
+        {
+          "file": "02_problem.svg",
+          "message": "<rect> with data-pptx-role requires a stable id"
+        },
+        {
+          "file": "02_problem.svg",
+          "message": "<text> with data-pptx-role requires a stable id"
+        },
+        {
+          "file": "02_problem.svg",
+          "message": "<text> with data-pptx-role requires a stable id"
+        },
+        {
+          "file": "03_arch_comer.svg",
+          "message": "<rect> with data-pptx-role requires a stable id"
+        },
+        {
+          "file": "03_arch_comer.svg",
+          "message": "<text> with data-pptx-role requires a stable id"
+        },
+        {
+          "file": "03_arch_comer.svg",
+          "message": "<text> with data-pptx-role requires a stable id"
+        },
+        {
+          "file": "04_arch_posformer.svg",
+          "message": "<rect> with data-pptx-role requires a stable id"
+        },
+        {
+          "file": "04_arch_posformer.svg",
+          "message": "<text> with data-pptx-role requires a stable id"
+        },
+        {
+          "file": "04_arch_posformer.svg",
+          "message": "<text> with data-pptx-role requires a stable id"
+        },
+        {
+          "file": "05_strengths_weaknesses.svg",
+          "message": "<rect> with data-pptx-role requires a stable id"
+        },
+        {
+          "file": "05_strengths_weaknesses.svg",
+          "message": "<text> with data-pptx-role requires a stable id"
+        },
+        {
+          "file": "05_strengths_weaknesses.svg",
+          "message": "<text> with data-pptx-role requires a stable id"
+        }
+      ]
+    },
+    "introduced": {
+      "count": 1,
+      "issues": [
+        {
+          "file": "01_cover.svg",
+          "message": "<text> (x=872, y=566; text='Mẫu Train / Test (20…') exceeds <g id=\"cover-cards\"> data-pptx-bounds on the horizontal axis: content (872.0, 555.0)-(1199.9, 570.5), container (88.0, 452.0)-(1192.0, 600.0), overflow horizontal 0.7%, vertical 0.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text; ≈7.3 px per mixed char at 13px incl. headroom; ≈151 chars fit in 1104 px"
+        }
+      ]
+    },
+    "inherited": {
+      "count": 0,
+      "issues": []
+    },
+    "source-import": {
+      "count": 0,
+      "summary": {
+        "warning_count": 0,
+        "by_code": {}
+      }
+    }
+  },
+  "drift": {
+    "colors": {},
+    "fonts": {},
+    "sizes": {}
+  },
+  "carrier_receipt": {
+    "scope": "informational-not-a-quota",
+    "pages": 5,
+    "totals": {
+      "text_elements": 149,
+      "image_placements": 0,
+      "icons": 0,
+      "svg_geometry_elements": 81,
+      "preset_shapes": 0,
+      "page_frame_elements": 12,
+      "marker_uses": 0,
+      "inline_emphasis_runs": 0,
+      "gradient_uses": 3,
+      "filter_uses": 0,
+      "text_effects": 0
+    },
+    "pages_with": {
+      "images": 0,
+      "icons": 0,
+      "presets": 0,
+      "charts": 0,
+      "tables": 0,
+      "formulas": 0,
+      "inline_emphasis_runs": 0,
+      "gradient_uses": 1,
+      "filter_uses": 0,
+      "text_effects": 0
+    },
+    "relationship_pages": null,
+    "geometry_elements": {
+      "circle": 5,
+      "ellipse": 0,
+      "line": 15,
+      "path": 0,
+      "polygon": 4,
+      "polyline": 0,
+      "rect": 57
+    },
+    "preset_names": {},
+    "native_objects": {
+      "chart": 0,
+      "formula_block": 0,
+      "formula_inline": 0,
+      "other": 0,
+      "table": 0
+    },
+    "image_page_max_frame_share_range": []
+  },
+  "project_issues": {
+    "template": [],
+    "animation": [],
+    "illustration": [],
+    "communication_trace": [],
+    "pptx_structure": []
+  },
+  "files": [
+    {
+      "file": "01_cover.svg",
+      "path": "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/svg_output/01_cover.svg",
+      "exists": true,
+      "errors": [
+        "<circle> with data-pptx-role requires a stable id",
+        "<circle> with data-pptx-role requires a stable id",
+        "<rect> with data-pptx-role requires a stable id",
+        "<text> with data-pptx-role requires a stable id"
+      ],
+      "warnings": [
+        "<text> (x=872, y=566; text='Mẫu Train / Test (20…') exceeds <g id=\"cover-cards\"> data-pptx-bounds on the horizontal axis: content (872.0, 555.0)-(1199.9, 570.5), container (88.0, 452.0)-(1192.0, 600.0), overflow horizontal 0.7%, vertical 0.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text; ≈7.3 px per mixed char at 13px incl. headroom; ≈151 chars fit in 1104 px"
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 14,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 3,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 10,
+              "circle": 2,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 4,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Segoe UI, Arial, sans-serif"
+        ],
+        "text_elements": 14,
+        "tspan_elements": 1
+      },
+      "passed": false,
+      "source_sha256": "b0706123cae9b23af6b0221d7782e91e8cd0ec39d85777bf37a004b985918285"
+    },
+    {
+      "file": "02_problem.svg",
+      "path": "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/svg_output/02_problem.svg",
+      "exists": true,
+      "errors": [
+        "<rect> with data-pptx-role requires a stable id",
+        "<text> with data-pptx-role requires a stable id",
+        "<text> with data-pptx-role requires a stable id"
+      ],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 34,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 12,
+              "circle": 3,
+              "ellipse": 0,
+              "line": 5,
+              "polyline": 0,
+              "polygon": 1,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 2,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Segoe UI, Arial, sans-serif"
+        ],
+        "text_elements": 34,
+        "tspan_elements": 2
+      },
+      "passed": false,
+      "source_sha256": "199aff7042ae07ceb6989c5a18a8f31c70aa30b8f04d01f4cf3213d540c1e9b6"
+    },
+    {
+      "file": "03_arch_comer.svg",
+      "path": "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/svg_output/03_arch_comer.svg",
+      "exists": true,
+      "errors": [
+        "<rect> with data-pptx-role requires a stable id",
+        "<text> with data-pptx-role requires a stable id",
+        "<text> with data-pptx-role requires a stable id"
+      ],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 36,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 11,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 6,
+              "polyline": 0,
+              "polygon": 3,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 2,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Segoe UI, Arial, sans-serif"
+        ],
+        "text_elements": 36,
+        "tspan_elements": 0
+      },
+      "passed": false,
+      "source_sha256": "d7c1cda05bfae01c2aba02d9ab8325c5f92f6c144f9660926df6e03287839916"
+    },
+    {
+      "file": "04_arch_posformer.svg",
+      "path": "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/svg_output/04_arch_posformer.svg",
+      "exists": true,
+      "errors": [
+        "<rect> with data-pptx-role requires a stable id",
+        "<text> with data-pptx-role requires a stable id",
+        "<text> with data-pptx-role requires a stable id"
+      ],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 31,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 12,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 3,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 2,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Segoe UI, Arial, sans-serif"
+        ],
+        "text_elements": 31,
+        "tspan_elements": 6
+      },
+      "passed": false,
+      "source_sha256": "139ea616c72bd47c259387f53517de6ee423b8ef326605142fd62d2edf642089"
+    },
+    {
+      "file": "05_strengths_weaknesses.svg",
+      "path": "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_comer_vs_posformer_20261207/svg_output/05_strengths_weaknesses.svg",
+      "exists": true,
+      "errors": [
+        "<rect> with data-pptx-role requires a stable id",
+        "<text> with data-pptx-role requires a stable id",
+        "<text> with data-pptx-role requires a stable id"
+      ],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 34,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 12,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 2,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Segoe UI, Arial, sans-serif"
+        ],
+        "text_elements": 34,
+        "tspan_elements": 0
+      },
+      "passed": false,
+      "source_sha256": "73d5f2bf1ecd395990c28f78d01c4155a29f5ebd719cb9b9c439ca5b5b24bec1"
+    }
+  ]
+}

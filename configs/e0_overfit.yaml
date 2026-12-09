@@ -1,0 +1,18 @@
+# E0 – kiểm tra pipeline: overfit 32 mẫu train. Kỳ vọng loss → ~0 và ExpRate (trên chính 32 mẫu) = 100%.
+# Mô hình giữ nguyên BTTR; chỉ đổi dữ liệu và lịch train.
+_base_: bttr.yaml
+
+data:
+  subset: 32
+  val_split: train           # đánh giá trên chính 32 mẫu đó
+  scale_aug: false           # tắt aug để bài toán thuần "nhớ"
+  num_workers: 0             # 32 mẫu: không cần worker (tránh chi phí khởi tạo worker mỗi epoch)
+
+train:
+  epochs: 400
+  grad_accum: 1
+  val_every: 50
+  lr_patience: 100000        # không giảm lr
+  save_every: 0
+  log_every: 0
+  tensorboard: false

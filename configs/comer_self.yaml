@@ -1,0 +1,6 @@
+# E2 – CoMER (Self coverage). Chỉ khác bttr.yaml ở hai cờ coverage.
+_base_: bttr.yaml
+
+model:
+  self_coverage: true
+  cross_coverage: false

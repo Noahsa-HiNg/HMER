@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="vi" data-pptx-page-role="ending" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="endBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="accentEnd" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="url(#endBg)"/>
+  <rect id="top-bar" x="0" y="0" width="1280" height="6" fill="url(#accentEnd)" data-pptx-role="decoration"/>
+
+  <g id="header" data-pptx-bounds="64 40 1152 80">
+    <text x="64" y="68" font-size="13" font-weight="bold" fill="#5EEAD4">08 / KẾT LUẬN &amp; ĐỀ XUẤT CẢI TIẾN</text>
+    <text x="64" y="106" font-size="32" font-weight="bold" fill="#FFFFFF">Tổng kết Thực nghiệm &amp; Lộ trình Tối ưu PosFormer</text>
+  </g>
+
+  <g id="conclusions" data-pptx-bounds="64 148 556 444">
+    <rect x="64" y="148" width="556" height="444" rx="12" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+    <rect x="64" y="148" width="556" height="6" rx="3" fill="#3B82F6"/>
+    <text x="88" y="188" font-size="19" font-weight="bold" fill="#93C5FD">Kết luận Chính</text>
+    <line x1="88" y1="204" x2="596" y2="204" stroke="#334155"/>
+
+    <text x="88" y="236" font-size="15" fill="#E2E8F0">1. Cả CoMER và PosFormer đều train hoàn toàn từ đầu thành công
+      <tspan x="106" dy="22">trên cùng bộ dữ liệu CROHME (8.834 ảnh, ~6,4M tham số).</tspan>
+      <tspan x="88" dy="34">2. PosFormer không cần nhãn phụ ngoài chuỗi LaTeX gốc nhờ</tspan>
+      <tspan x="106" dy="22">Position Forest Coding và giữ nguyên chi phí suy luận.</tspan>
+      <tspan x="88" dy="34">3. Trong lần chạy hiện tại: CoMER Fusion đạt 60,74% TB (161 ep),</tspan>
+      <tspan x="106" dy="22">PosFormer đạt 57,52% TB (120 ep) và tiệm cận ở CROHME 2019</tspan>
+      <tspan x="106" dy="22">(60,97% vs 61,38%) dù mới giảm LR 1 lần.</tspan>
+      <tspan x="88" dy="34">4. Hai đóng góp kỹ thuật đã kiểm chứng: đồng bộ dữ liệu qua</tspan>
+      <tspan x="106" dy="22">Modal volume và tối ưu batching validation chống OOM.</tspan>
+    </text>
+  </g>
+
+  <g id="next-steps" data-pptx-bounds="660 148 556 444">
+    <rect x="660" y="148" width="556" height="444" rx="12" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+    <rect x="660" y="148" width="556" height="6" rx="3" fill="#14B8A6"/>
+    <text x="684" y="188" font-size="19" font-weight="bold" fill="#5EEAD4">Đề xuất để PosFormer Vượt CoMER</text>
+    <line x1="684" y1="204" x2="1192" y2="204" stroke="#334155"/>
+
+    <text x="684" y="236" font-size="15" fill="#E2E8F0">1. Kéo dài huấn luyện lên 180–200 epoch và đổi sched_factor
+      <tspan x="702" dy="22">từ 0,1 → 0,25 để có đủ 2 nhịp giảm LR (0,08 → 0,02 → 0,005).</tspan>
+      <tspan x="684" dy="34">2. Tích hợp KV-cache và chọn best checkpoint theo beam search</tspan>
+      <tspan x="702" dy="22">(thay cho greedy) để khớp tiêu chí đánh giá cuối.</tspan>
+      <tspan x="684" dy="34">3. Chuẩn hóa batching theo max_batch_pixels (320K) và dùng</tspan>
+      <tspan x="702" dy="22">chung dictionary 113 token để loại bỏ OOM &amp; sai khác đầu vào.</tspan>
+      <tspan x="684" dy="34">4. Mở rộng dữ liệu (MathWriting) hoặc decoding ràng buộc</tspan>
+      <tspan x="702" dy="22">cân bằng ngoặc {} cho các công thức dài &gt; 50 token.</tspan>
+    </text>
+  </g>
+
+  <text id="footer-text" x="64" y="666" font-size="14" fill="#94A3B8" data-pptx-role="footer">Cảm ơn Thầy/Cô và các bạn đã theo dõi! — Báo cáo HMER (CoMER vs PosFormer)</text>
+  <text id="page-num" x="1216" y="666" text-anchor="end" font-size="13" fill="#64748B" data-pptx-role="page-number">9 / 9</text>
+</svg>

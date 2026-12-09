@@ -1,0 +1,5 @@
+No,Filename,Width,Height,AspectRatio,PixelAspectRatio,SourceDisplayRatio,RatioSource,Format,HasTransparentPixels,UsageCount,DisplayRatioVariants,AssetKind,SvgRenderable,PptxNativeSupported,SizeKB,Category
+1,ex_error_RIT_2014_101.png,186,99,1.88,1.88,,native,PNG,False,1,,bitmap,True,True,0.9,Wide landscape
+2,ex_nested_513_em_311.png,121,139,0.87,0.87,,native,PNG,False,1,,bitmap,True,True,0.7,Near square
+3,ex_nested_RIT_2014_228.png,145,106,1.37,1.37,,native,PNG,False,1,,bitmap,True,True,0.8,Standard landscape
+4,ex_simple_27_em_120.png,69,65,1.06,1.06,,native,PNG,False,1,,bitmap,True,True,0.3,Near square

@@ -1,0 +1,6 @@
+# E4 – CoMER (Fusion = self + cross coverage), mô hình chính. Chỉ khác bttr.yaml ở hai cờ coverage.
+_base_: bttr.yaml
+
+model:
+  self_coverage: true
+  cross_coverage: true

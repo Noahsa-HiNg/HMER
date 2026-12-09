@@ -1,0 +1,20 @@
+# E1 – BTTR baseline: CoMER với ARM tắt (self_coverage = cross_coverage = false).
+_base_: base.yaml
+
+model:
+  d_model: 256
+  # DenseNet encoder (paper §4.1; stem/thứ tự lớp theo code chính thức)
+  growth_rate: 24
+  num_layers: 16          # số lớp bottleneck mỗi dense block (D)
+  reduction: 0.5          # θ của transition layer
+  encoder_dropout: 0.2
+  # Transformer decoder
+  nhead: 8
+  num_decoder_layers: 3
+  dim_feedforward: 1024
+  dropout: 0.3
+  # ARM (Mốc 6)
+  self_coverage: false
+  cross_coverage: false
+  dc: 32
+  arm_kernel_size: 5

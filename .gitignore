@@ -1,0 +1,8 @@
+data/
+outputs/
+reference/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*:Zone.Identifier
