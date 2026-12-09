@@ -31,7 +31,7 @@ out_vol = modal.Volume.from_name("posformer-out", create_if_missing=True)
 
 image = (
     modal.Image.debian_slim(python_version="3.11")
-    .pip_install("torch==2.4.1", "numpy==1.26.4", "pillow", "kagglehub", "pyyaml", "tqdm")
+    .pip_install("torch==2.4.1", "numpy==1.26.4", "pillow", "kagglehub", "pyyaml", "tqdm", "opencv-python-headless")
     .add_local_python_source("posformer", "forest")
     .add_local_dir(str(_REPO_ROOT / "src"), remote_path="/root/src")
     .add_local_dir(str(_REPO_ROOT / "configs"), remote_path="/root/configs")
@@ -258,9 +258,9 @@ def comer_finetune(run_name: str = "comer_finetune", epochs: int = 15, lr: float
 
 @app.local_entrypoint()
 def main(
-    mode: str = "train",             # download | smoke | train | eval | finetune_posformer | finetune_comer | finetune_both
-    run_name: str = "posformer_v2",
-    epochs: int = 180,
+    mode: str = "train",             # download | smoke | train | spawn_train | eval | finetune_posformer | finetune_comer | finetune_both
+    run_name: str = "posformer_v3_8k",
+    epochs: int = 240,
     batch_size: int = 16,
     accum: int = 2,
     pos_forest: int = 1,             # 0 = tắt Position Forest
@@ -283,6 +283,9 @@ def main(
         out = train.remote(run_name + "_smoke", ov, True)
     elif mode == "train":
         out = train.remote(run_name, ov, bool(eval_after))
+    elif mode == "spawn_train":
+        fc = train.spawn(run_name, ov, bool(eval_after))
+        out = {"spawned_function_call_id": fc.object_id, "run_name": run_name}
     elif mode == "eval":
         out = evaluate.remote(run_name, ov)
     elif mode == "detailed_eval":

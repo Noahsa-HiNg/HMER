@@ -34,12 +34,14 @@ CFG = dict(
                                 # "symbol"    : head phụ đặt thẳng lên output decoder của nhánh symbol (rẻ hơn)
     lambda1=1.0, lambda2=1.0,
     # data
+    dict_path="/root/configs/dictionary.txt",
     scale_aug=(0.7, 1.4), max_train_pixels=320_000, max_train_h=256, max_train_w=1024, max_len=200,
-    # train
-    epochs=180, batch_size=16, accum=2,                     # batch hiệu dụng = 32
+    max_batch_pixels=640_000,
+    # train (đồng bộ CoMER / PosFormer paper; giữ clip=1.0 để tránh nổ gradient do L_rec + L_pos)
+    epochs=240, batch_size=16, accum=2,                      # max 16 ảnh/batch × accum 2 (=32, nhanh 2× trên A100)
     lr=0.08, momentum=0.9, weight_decay=1e-4, clip=1.0,
-    val_every=2, sched_patience=8, sched_factor=0.25,
-    num_workers=4, amp=True,
+    val_every=2, sched_patience=10, sched_factor=0.25,      # patience=10 lần val = 20 epoch
+    num_workers=4, amp=True,                                # bf16 trên A100 (nhanh & ổn định như fp32)
     # test
     beam=10, beam_test=True, test_limit=None, train_limit=None,
 )
@@ -175,11 +177,45 @@ class BucketBatchSampler(Sampler):
         return math.ceil(len(self.sizes) / self.bs)
 
 
+class AreaBatchSampler(Sampler):
+    """Gom batch giống CoMER: sort theo diện tích, mỗi batch <= max_bs ảnh và (max_area * n) <= max_pixels."""
+
+    def __init__(self, sizes, max_bs, max_pixels, shuffle):
+        self.shuffle = shuffle
+        order = sorted(range(len(sizes)), key=lambda i: sizes[i])
+        batches, cur, cur_max = [], [], 0
+        for i in order:
+            s = sizes[i]
+            nxt_max = max(cur_max, s)
+            if cur and (len(cur) >= max_bs or nxt_max * (len(cur) + 1) > max_pixels):
+                batches.append(cur)
+                cur, cur_max = [i], s
+            else:
+                cur.append(i)
+                cur_max = nxt_max
+        if cur:
+            batches.append(cur)
+        self.batches = batches
+
+    def __iter__(self):
+        batches = list(self.batches)
+        if self.shuffle:
+            random.shuffle(batches)
+        return iter(batches)
+
+    def __len__(self):
+        return len(self.batches)
+
+
 def make_loader(samples, stoi, cfg, train, batch_size, device):
     if not train and cfg["test_limit"]:
         samples = samples[:cfg["test_limit"]]
     ds = HMERDataset(samples, stoi, cfg, train=train)
-    sampler = BucketBatchSampler(ds.sizes, batch_size, shuffle=train)
+    max_px = cfg.get("max_batch_pixels")
+    if max_px:
+        sampler = AreaBatchSampler(ds.sizes, batch_size, max_px, shuffle=train)
+    else:
+        sampler = BucketBatchSampler(ds.sizes, batch_size, shuffle=train)
     return DataLoader(ds, batch_sampler=sampler, collate_fn=collate,
                       num_workers=cfg["num_workers"], pin_memory=device.type == "cuda",
                       persistent_workers=cfg["num_workers"] > 0)
@@ -624,43 +660,65 @@ def seq_logprob(model, feat, fmask, hw, seqs):
     return (lp * (t[:, 1:] != PAD)).sum(1).tolist()
 
 
-@torch.no_grad()
-def beam_search(model, x, mask, beam, max_len):
+def _beam_one_dir(model, feat, fmask, hw, start_tok, stop_tok, beam, max_len, alpha=1.0):
+    """Beam search 1 chiều cho 1 ảnh (L2R: SOS->EOS, R2L: EOS->SOS), trả về list chuỗi token (không gồm start/stop)."""
     V = model.vocab
-    feat, fmask, hw = model.encode(x, mask)
     state = model.init_state(feat, fmask, hw)
-    tok = torch.full((1,), SOS, dtype=torch.long, device=x.device)
+    tok = torch.full((1,), start_tok, dtype=torch.long, device=feat.device)
     hyps = tok[:, None]
-    scores = torch.zeros(1, device=x.device)
-    finished = []
-    for _ in range(max_len):
+    scores = torch.zeros(1, device=feat.device)
+    finished = []  # (norm_score, seq_without_start_stop)
+    worst_score = 1e9
+    for step in range(max_len):
         logits = model.decode_step(tok, state)
         logp = torch.log_softmax(logits.float(), -1)
-        logp[:, PAD] = float("-inf"); logp[:, SOS] = float("-inf")
+        logp[:, PAD] = float("-inf")
+        logp[:, start_tok] = float("-inf")
         cand = (scores[:, None] + logp).view(-1)
-        top, idx = cand.topk(min(beam, cand.numel()))
+        top, idx = cand.topk(min(2 * beam, cand.numel()))
         new_h, new_s, keep_b, keep_t = [], [], [], []
-        for s, b, t in zip(top.tolist(), (idx // V).tolist(), (idx % V).tolist()):
+        cur_len = hyps.shape[1]
+        for rank, (s, b, t) in enumerate(zip(top.tolist(), (idx // V).tolist(), (idx % V).tolist())):
             if s == float("-inf"):
                 continue
-            seq = torch.cat([hyps[b], torch.tensor([t], device=x.device)])
-            if t == EOS:
-                finished.append(seq[1:-1].tolist())
+            if t == stop_tok:
+                if rank < beam:
+                    norm_s = s / (cur_len ** alpha)
+                    if len(finished) < beam or norm_s > worst_score:
+                        finished.append((norm_s, hyps[b, 1:].tolist()))
+                        if len(finished) > beam:
+                            finished.sort(key=lambda x: x[0])
+                            finished.pop(0)
+                        worst_score = min(x[0] for x in finished)
             else:
-                new_h.append(seq); new_s.append(s); keep_b.append(b); keep_t.append(t)
-        if len(finished) >= beam or not new_h:
+                new_h.append(torch.cat([hyps[b], torch.tensor([t], device=feat.device)]))
+                new_s.append(s); keep_b.append(b); keep_t.append(t)
+                if len(new_h) == beam:
+                    break
+        if not new_h:
             break
-        b_idx = torch.tensor(keep_b, dtype=torch.long, device=x.device)
-        t_ten = torch.tensor(keep_t, dtype=torch.long, device=x.device)
+        if len(finished) >= beam and worst_score >= max(new_s) / (cur_len ** alpha):
+            break
+        b_idx = torch.tensor(keep_b, dtype=torch.long, device=feat.device)
+        t_ten = torch.tensor(keep_t, dtype=torch.long, device=feat.device)
         model.reorder_state(state, b_idx)
         model.update_cov(state, t_ten)
-        hyps = torch.stack(new_h); scores = torch.tensor(new_s, device=x.device); tok = t_ten
+        hyps = torch.stack(new_h); scores = torch.tensor(new_s, device=feat.device); tok = t_ten
     if not finished:
-        finished = [h[1:].tolist() for h in hyps]
-    finished = [list(t) for t in {tuple(f) for f in finished}]
+        return [h[1:].tolist() for h in hyps]
+    return [seq for _, seq in finished]
+
+
+@torch.no_grad()
+def beam_search(model, x, mask, beam, max_len, alpha=1.0):
+    """Approximate Joint Search (AJS) hai chiều (L2R + R2L) giống CoMER/PosFormer."""
+    feat, fmask, hw = model.encode(x, mask)
+    l2r_cands = _beam_one_dir(model, feat, fmask, hw, SOS, EOS, beam, max_len, alpha)
+    r2l_cands = [s[::-1] for s in _beam_one_dir(model, feat, fmask, hw, EOS, SOS, beam, max_len, alpha)]
+    finished = [list(t) for t in {tuple(f) for f in (l2r_cands + r2l_cands)}]
     l2r = seq_logprob(model, feat, fmask, hw, [[SOS] + f + [EOS] for f in finished])
     r2l = seq_logprob(model, feat, fmask, hw, [[EOS] + f[::-1] + [SOS] for f in finished])
-    best = max(range(len(finished)), key=lambda i: (l2r[i] + r2l[i]) / (len(finished[i]) + 1))
+    best = max(range(len(finished)), key=lambda i: (l2r[i] + r2l[i]) / ((len(finished[i]) + 1) ** alpha))
     return finished[best]
 
 
@@ -724,8 +782,12 @@ def run_training(data_root, out_dir, overrides=None, on_checkpoint=None):
 
     init_ckpt = cfg.get("init_ckpt")
     init_vocab = os.path.join(os.path.dirname(init_ckpt), "vocab.json") if init_ckpt else None
+    dict_path = cfg.get("dict_path")
     if init_vocab and os.path.exists(init_vocab):
         itos = json.load(open(init_vocab))
+    elif dict_path and os.path.exists(dict_path):
+        words = [w.strip() for w in Path(dict_path).read_text(encoding="utf-8").splitlines() if w.strip()]
+        itos = ["<pad>", "<sos>", "<eos>"] + words
     else:
         itos = _build_vocab(data["train"])
     stoi = {t: i for i, t in enumerate(itos)}
@@ -785,7 +847,8 @@ def run_training(data_root, out_dir, overrides=None, on_checkpoint=None):
                 torch.cuda.empty_cache(); continue
             if (i + 1) % cfg["accum"] == 0 or i + 1 == nb:
                 scaler.unscale_(optimizer)
-                torch.nn.utils.clip_grad_norm_(model.parameters(), cfg["clip"])
+                if cfg.get("clip") is not None:
+                    torch.nn.utils.clip_grad_norm_(model.parameters(), cfg["clip"])
                 scaler.step(optimizer); scaler.update(); optimizer.zero_grad(set_to_none=True)
             tot += loss.item(); tot_rec += l_rec.item(); tot_pos += l_pos.item(); cnt += 1
             if (i + 1) % 200 == 0:

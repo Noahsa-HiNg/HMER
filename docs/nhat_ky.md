@@ -244,3 +244,27 @@ ExpRate theo độ dài nhãn (số token):
 - Kiểm tra (28 ảnh CROHME 2016 model đoán đúng, giả lập thành ảnh giấy: đảo màu, giấy xám): giữ nguyên cỡ 24/28; phóng ×2,5 + nét dày 20/28; phóng ×4 nét mảnh 25/28; phóng ×3 + bóng đổ 26/28. 5 ảnh mẫu CROHME 2019 (mực đen/giấy trắng) đúng 5/5.
 - Nhận xét quan trọng: model **rất nhạy với nhiễu pixel nhỏ** ở các mẫu sát ranh giới — ví dụ nhị phân hóa lệch 18/1308 pixel (1,4 %) đã đổi `\frac{8}{9}` thành `\frac{8}{3}`; resize ảnh nhị phân ×1,08 đổi `8` thành `h`. Nguyên nhân hợp lý: dữ liệu train ít (8.834 ảnh) và cùng một kiểu render nét → độ bền kém với ảnh ngoài phân phối (ảnh chụp thật). Đây là động lực cho các thí nghiệm augmentation (xoay nhẹ, elastic, thay độ dày nét) và thêm dữ liệu MathWriting.
 - Test: `tests/test_inference.py` (6 test: bất biến cực tính, chịu bóng đổ, đầu ra giống CROHME, ảnh kiểu CROHME giữ nguyên, canvas trong suốt, ảnh trống) → tổng 83 test pass.
+
+
+## Finetune bổ sung dữ liệu Nhóm 2 & 3 trên Modal A100 (2026-12-09)
+- **Mục tiêu:** Giảm lỗi ở nhóm token dễ nhầm theo ngữ cảnh (Nhóm 2: `X/x`, `c/C`, `P/p`, `o/0`, `z/2`, `|/1`, `r/\gamma`, `]`, `n`, `.`, `,`) và nhóm token hiếm sai nhiều (Nhóm 3: `\{`, `\}`, `\prime`, `\sigma`, `\gamma`, `P`, `S`, `V`, `l`, `o`).
+- **Dữ liệu bổ sung (`scripts/prepare_extra_dataset.py` → `data/extra_train/`):**
+  - Nguồn: `deepcopy/MathWriting-human`, `andito/mathwriting-google`, `VLM-Perception/HME100k-400`.
+  - Lọc 1.154 mẫu khớp từ điển `configs/dictionary.txt` (`3 ≤ len ≤ 100`) và chứa `TARGET_TOKENS`; tiền xử lý về định dạng CROHME (`preprocess()`, nét trắng nền đen) → **1.145 ảnh hợp lệ** (`n=247, c=174, r=146, ,=144, p=123, .=114, l=89, o=89, ]=84, P=84, z=77, |=75, S=66, \prime=65, C=65, V=53, X=48, \sigma=34, \{=23, \}=23, Y=18, \gamma=17, \cdots=17`).
+  - Trộn vào tập train CROHME (8.834 mẫu) với `extra_repeat = 2` → tổng **11.124 mẫu/epoch**.
+- **Cấu hình Modal:** GPU **NVIDIA A100** (`POSFORMER_GPU=A100`), 15 epoch, `lr = 0.003`, `sched_factor = 0.5`, `sched_patience = 4`, `val_every = 1`, `beam = 10`.
+  - **PosFormer (`posformer_finetune`, app `ap-7VbdQ7j4Oy9Ze9hwlEQ4Yt`):** khởi tạo từ `posformer_best.pt` (ep 172), `bfloat16`, `batch=16, accum=2`, `~3,3 phút/epoch`, best val greedy `54,56%` tại epoch 1, loss cuối `0,2625`.
+  - **CoMER (`comer_finetune`, app `ap-dxluDFa2qrv25GvUAnOjbt`):** khởi tạo từ `e4_fusion_ep121_exprate61.46.pt`, `fp32`, `~325,7s/epoch` (`~5,4 phút/ep`), best val AJS `60,34%` tại epoch 13, train loss cuối `0,1028`, đỉnh VRAM `9,47 GB`.
+
+### Kết quả Beam=10 trước và sau Finetune
+| Mô hình | CROHME 2014 | CROHME 2016 | CROHME 2019 | Ghi chú |
+|---|---|---|---|---|
+| CoMER (trước FT) | **61,46 %** | **59,37 %** | 61,38 % | TER 19: 8,68 % |
+| **CoMER Finetune** | 60,34 % | 58,67 % | **62,80 %** (+1,42 %) | TER 19: **8,19 %** · `unbalanced_braces` giảm ở 16 & 19 |
+| PosFormer (trước FT) | **55,48 %** | **57,19 %** | **61,13 %** | Best ep 172 |
+| **PosFormer Finetune** | 54,46 % | 56,58 % | 59,88 % | CROHME 19: `≤1: 78,73 %`, `≤2: 85,74 %`, `≤3: 90,08 %` |
+
+- **Phân tích lỗi trên 23 `TARGET_TOKENS` (CoMER, 3.332 mẫu test 2014+2016+2019):**
+  - Tổng số lỗi trên nhóm token mục tiêu giảm từ **995 → 751 lỗi (`-244` lỗi, giảm `24,5%`)**:
+    - `\prime`: `73,0% → 18,9%` (`-20`), `|`: `34,0% → 13,3%` (`-39`), `\sigma`: `50,0% → 20,0%` (`-9`), `o`: `80,0% → 50,0%` (`-12`), `\{`: `72,4% → 44,8%` (`-8`), `\}`: `79,3% → 58,6%` (`-6`), `P`: `62,5% → 37,5%` (`-12`), `r`: `43,3% → 30,6%` (`-23`), `.`: `40,3% → 27,4%` (`-16`), `]`: `24,2% → 14,1%` (`-15`).
+  - Nhận xét: Dữ liệu bổ sung giúp CoMER giảm mạnh lỗi trên nhóm token hiếm/nhập nhằng và lập đỉnh mới **62,80%** trên CROHME 2019; tuy nhiên với PosFormer (`val greedy`), do tập bổ sung đến từ phân phối MathWriting/HME100K khác nhẹ nét vẽ CROHME 2014 nên checkpoint chọn theo greedy 2014 giảm nhẹ ExpRate (~1%) dù dung sai `≤1/≤2/≤3` trên 2019 tăng lên `90,08%`.
