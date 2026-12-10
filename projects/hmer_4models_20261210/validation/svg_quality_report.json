@@ -4,75 +4,79 @@
   "target": "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_4models_20261210",
   "source_fingerprint": {
     "algorithm": "sha256",
-    "digest": "664f03e18ec94d2fac5f61130a418e860511c3ca19304ea084765b8540b955ff",
-    "file_count": 15,
+    "digest": "b4db3337bc70fe1cdb4b3ebaadeceac08d7ca3b62608d4e4923a8238724fd1dc",
+    "file_count": 16,
     "files": [
       {
         "file": "01_cover.svg",
-        "sha256": "7a74a21aa29d2093a5abe4820349badabb8ec235bf1f9db7e01822787f454ce3"
+        "sha256": "5fe68c827b3f82d9b6a89def731c57c95ff79d4137980bf4ef56fe8a80847c4b"
       },
       {
         "file": "02_problem_and_dataset.svg",
-        "sha256": "5d1ba50abaf22359510a111d15547799e6db6749f2d6de47c0d36ac627cd8e8d"
+        "sha256": "7a81ada1ee3146ddaafa325332a6441fe18ccbe0612beff34373e4f9c4c7d7d0"
       },
       {
         "file": "03_crohme_examples.svg",
-        "sha256": "9c229f6a7639b5e045ec6424a78b346eabd97b54bc0a762b1dee6fb654f13949"
+        "sha256": "4f2caf8600a9a504ed2ff427b6db62c0268fd3a291b6208798eac2f3de742ef2"
       },
       {
         "file": "04_arch_comer_diagram.svg",
-        "sha256": "53dd50351c9c05ae4d2b98c7d3225d8abc636841b3a6f0b68406a3fdba4ccde9"
+        "sha256": "381d6effc3f9dc0cbbbd8667775aba2890cfcfd6947f1febdfea8da4c4ab765f"
       },
       {
         "file": "05_arch_posformer_diagram.svg",
-        "sha256": "53b07580410012543bc64f7a752c866de6b13f62b78e8d85577d36502681d232"
+        "sha256": "4174b29feff8d843e3dd6c9761a1851d95f7e9e1fc0a2446d0f230f1011b86ef"
       },
       {
         "file": "06_arch_math.svg",
-        "sha256": "cd20f5b7efee0aee20095781a1d034ba764e8fafbbbbb360e5844c72ed25f955"
+        "sha256": "9772538e8bfbb6b8f702fdaf9e776c101ed191270b2cab16ffc0956693bda80a"
       },
       {
         "file": "07_strengths_weaknesses.svg",
-        "sha256": "27d2cc0540a6609194f7045132a08025c61cc0e2dcdad19911b9a98b6abf00b1"
+        "sha256": "8ac3cdfb6d1df14ae0a6540e20a1380c851095828d92911a532faaa282aa1dd9"
       },
       {
         "file": "08_chart_val_exprate.svg",
-        "sha256": "66cc4e186b4acd2defeb545aee077a138ba820cba135ab1ba82bab65a0ff7ec6"
+        "sha256": "1ff8a810fd4c15cc159cc368ce8e6dfd345f8cc5110c8d68bf67f2260a84f385"
       },
       {
         "file": "09_chart_train_loss.svg",
-        "sha256": "c927a4b62e04b18177f72aa0e640d3f6755a55ac18dd4fb2b400eb99303d9b19"
+        "sha256": "06d85ccca3495eb05ec178da8d2535a09928a275ac1b9cd6e6653953519e6bbf"
       },
       {
         "file": "10_chart_results_bar.svg",
-        "sha256": "c1699f1c8812571cb2807aa77b85251fe72c53d4574cdc781d6bc4f690c2d762"
+        "sha256": "f41a0d9914fc2140f608efabe9c66bb034bbd10ea17af0befe6599ce01a4051a"
       },
       {
         "file": "11_results_comer_deep.svg",
-        "sha256": "c7b9c01ff75d906842869552d062aec910e642f7a03957347db08bb3f953875b"
+        "sha256": "9359ffd9e6ea9aedd403ea35a969f1a35738c8d11c4557c9322ef7dc7c4ae088"
       },
       {
         "file": "12_results_posformer_deep.svg",
-        "sha256": "af06007bf6839a628641a7ca06c0549b12f848563015b4f27d3c63afb599e2b8"
+        "sha256": "160697009980b2e94d38b69acd3ad703f2fcd7934b140eaaf7c0b8569511ae8d"
       },
       {
         "file": "13_error_token_stats.svg",
-        "sha256": "0ed8c65d40fcb3ef56c9338aa0519075c50d5458ee7897ad58cf055efa279eeb"
+        "sha256": "c8c4e1528abf8322f316c051a7817d30216bdecfb30e2cdf5e3a342466f53e33"
       },
       {
-        "file": "14_comprehensive_comparison.svg",
-        "sha256": "ccf79ce5e966e72c06d1d95b66120f536033cc797f623db2e964a34a1ec0d8de"
+        "file": "14_extra_data_10k.svg",
+        "sha256": "8cc43672196cdb45ab37ffbe82679499932dd0a89ffe8009fe71497d512516d2"
       },
       {
-        "file": "15_conclusion_recommendations.svg",
-        "sha256": "bf0b90e74d7c56e5b0d921d3b79f11a1214d6340a11d7fe2a574e49dd9c196e2"
+        "file": "15_comprehensive_comparison.svg",
+        "sha256": "5e1bbc44e642c008643fbf06aea83b6c008c96548aac45c25d605c4ddee9babd"
+      },
+      {
+        "file": "16_conclusion_recommendations.svg",
+        "sha256": "8fdf623d86702cfb1a7697eb158086d726950a3f7ae503b964b50a9e992cf5e8"
       }
     ]
   },
   "summary": {
-    "total": 15,
+    "total": 16,
     "passed": 0,
-    "warnings": 15,
+    "warnings": 16,
     "errors": 0
   },
   "issue_types": {},
@@ -82,7 +86,7 @@
       "issues": []
     },
     "introduced": {
-      "count": 60,
+      "count": 64,
       "issues": [
         {
           "file": "01_cover.svg",
@@ -293,35 +297,51 @@
           "message": "page SVG is missing root data-pptx-page-role"
         },
         {
-          "file": "14_comprehensive_comparison.svg",
+          "file": "14_extra_data_10k.svg",
           "message": "Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
         },
         {
-          "file": "14_comprehensive_comparison.svg",
-          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (83 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[4]:font-family 'Arial' -> None; text[5]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          "file": "14_extra_data_10k.svg",
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (55 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[4]:font-family 'Arial' -> None; text[5]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
         },
         {
-          "file": "14_comprehensive_comparison.svg",
-          "message": "102 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          "file": "14_extra_data_10k.svg",
+          "message": "57 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
         },
         {
-          "file": "14_comprehensive_comparison.svg",
+          "file": "14_extra_data_10k.svg",
           "message": "page SVG is missing root data-pptx-page-role"
         },
         {
-          "file": "15_conclusion_recommendations.svg",
+          "file": "15_comprehensive_comparison.svg",
           "message": "Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
         },
         {
-          "file": "15_conclusion_recommendations.svg",
+          "file": "15_comprehensive_comparison.svg",
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (83 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[4]:font-family 'Arial' -> None; text[5]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+        },
+        {
+          "file": "15_comprehensive_comparison.svg",
+          "message": "102 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+        },
+        {
+          "file": "15_comprehensive_comparison.svg",
+          "message": "page SVG is missing root data-pptx-page-role"
+        },
+        {
+          "file": "16_conclusion_recommendations.svg",
+          "message": "Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+        },
+        {
+          "file": "16_conclusion_recommendations.svg",
           "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (37 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[4]:font-family 'Arial' -> None; text[5]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
         },
         {
-          "file": "15_conclusion_recommendations.svg",
+          "file": "16_conclusion_recommendations.svg",
           "message": "42 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
         },
         {
-          "file": "15_conclusion_recommendations.svg",
+          "file": "16_conclusion_recommendations.svg",
           "message": "page SVG is missing root data-pptx-page-role"
         }
       ]
@@ -345,16 +365,16 @@
   },
   "carrier_receipt": {
     "scope": "informational-not-a-quota",
-    "pages": 15,
+    "pages": 16,
     "totals": {
-      "text_elements": 798,
+      "text_elements": 838,
       "image_placements": 10,
       "icons": 0,
-      "svg_geometry_elements": 439,
+      "svg_geometry_elements": 457,
       "preset_shapes": 0,
       "page_frame_elements": 0,
       "marker_uses": 32,
-      "inline_emphasis_runs": 58,
+      "inline_emphasis_runs": 79,
       "gradient_uses": 0,
       "filter_uses": 0,
       "text_effects": 0
@@ -366,7 +386,7 @@
       "charts": 0,
       "tables": 0,
       "formulas": 2,
-      "inline_emphasis_runs": 9,
+      "inline_emphasis_runs": 10,
       "gradient_uses": 0,
       "filter_uses": 0,
       "text_effects": 0
@@ -375,11 +395,11 @@
     "geometry_elements": {
       "circle": 8,
       "ellipse": 0,
-      "line": 131,
+      "line": 133,
       "path": 7,
       "polygon": 0,
       "polyline": 14,
-      "rect": 279
+      "rect": 295
     },
     "preset_names": {},
     "native_objects": {
@@ -463,7 +483,7 @@
         "tspan_elements": 2
       },
       "passed": true,
-      "source_sha256": "7a74a21aa29d2093a5abe4820349badabb8ec235bf1f9db7e01822787f454ce3"
+      "source_sha256": "5fe68c827b3f82d9b6a89def731c57c95ff79d4137980bf4ef56fe8a80847c4b"
     },
     {
       "file": "02_problem_and_dataset.svg",
@@ -526,7 +546,7 @@
         "tspan_elements": 1
       },
       "passed": true,
-      "source_sha256": "5d1ba50abaf22359510a111d15547799e6db6749f2d6de47c0d36ac627cd8e8d"
+      "source_sha256": "7a81ada1ee3146ddaafa325332a6441fe18ccbe0612beff34373e4f9c4c7d7d0"
     },
     {
       "file": "03_crohme_examples.svg",
@@ -594,7 +614,7 @@
         "tspan_elements": 8
       },
       "passed": true,
-      "source_sha256": "9c229f6a7639b5e045ec6424a78b346eabd97b54bc0a762b1dee6fb654f13949"
+      "source_sha256": "4f2caf8600a9a504ed2ff427b6db62c0268fd3a291b6208798eac2f3de742ef2"
     },
     {
       "file": "04_arch_comer_diagram.svg",
@@ -657,7 +677,7 @@
         "tspan_elements": 4
       },
       "passed": true,
-      "source_sha256": "53dd50351c9c05ae4d2b98c7d3225d8abc636841b3a6f0b68406a3fdba4ccde9"
+      "source_sha256": "381d6effc3f9dc0cbbbd8667775aba2890cfcfd6947f1febdfea8da4c4ab765f"
     },
     {
       "file": "05_arch_posformer_diagram.svg",
@@ -720,7 +740,7 @@
         "tspan_elements": 2
       },
       "passed": true,
-      "source_sha256": "53b07580410012543bc64f7a752c866de6b13f62b78e8d85577d36502681d232"
+      "source_sha256": "4174b29feff8d843e3dd6c9761a1851d95f7e9e1fc0a2446d0f230f1011b86ef"
     },
     {
       "file": "06_arch_math.svg",
@@ -790,7 +810,7 @@
         "tspan_elements": 0
       },
       "passed": true,
-      "source_sha256": "cd20f5b7efee0aee20095781a1d034ba764e8fafbbbbb360e5844c72ed25f955"
+      "source_sha256": "9772538e8bfbb6b8f702fdaf9e776c101ed191270b2cab16ffc0956693bda80a"
     },
     {
       "file": "07_strengths_weaknesses.svg",
@@ -853,7 +873,7 @@
         "tspan_elements": 17
       },
       "passed": true,
-      "source_sha256": "27d2cc0540a6609194f7045132a08025c61cc0e2dcdad19911b9a98b6abf00b1"
+      "source_sha256": "8ac3cdfb6d1df14ae0a6540e20a1380c851095828d92911a532faaa282aa1dd9"
     },
     {
       "file": "08_chart_val_exprate.svg",
@@ -916,7 +936,7 @@
         "tspan_elements": 0
       },
       "passed": true,
-      "source_sha256": "66cc4e186b4acd2defeb545aee077a138ba820cba135ab1ba82bab65a0ff7ec6"
+      "source_sha256": "1ff8a810fd4c15cc159cc368ce8e6dfd345f8cc5110c8d68bf67f2260a84f385"
     },
     {
       "file": "09_chart_train_loss.svg",
@@ -979,7 +999,7 @@
         "tspan_elements": 0
       },
       "passed": true,
-      "source_sha256": "c927a4b62e04b18177f72aa0e640d3f6755a55ac18dd4fb2b400eb99303d9b19"
+      "source_sha256": "06d85ccca3495eb05ec178da8d2535a09928a275ac1b9cd6e6653953519e6bbf"
     },
     {
       "file": "10_chart_results_bar.svg",
@@ -1042,7 +1062,7 @@
         "tspan_elements": 0
       },
       "passed": true,
-      "source_sha256": "c1699f1c8812571cb2807aa77b85251fe72c53d4574cdc781d6bc4f690c2d762"
+      "source_sha256": "f41a0d9914fc2140f608efabe9c66bb034bbd10ea17af0befe6599ce01a4051a"
     },
     {
       "file": "11_results_comer_deep.svg",
@@ -1105,7 +1125,7 @@
         "tspan_elements": 4
       },
       "passed": true,
-      "source_sha256": "c7b9c01ff75d906842869552d062aec910e642f7a03957347db08bb3f953875b"
+      "source_sha256": "9359ffd9e6ea9aedd403ea35a969f1a35738c8d11c4557c9322ef7dc7c4ae088"
     },
     {
       "file": "12_results_posformer_deep.svg",
@@ -1168,7 +1188,7 @@
         "tspan_elements": 2
       },
       "passed": true,
-      "source_sha256": "af06007bf6839a628641a7ca06c0549b12f848563015b4f27d3c63afb599e2b8"
+      "source_sha256": "160697009980b2e94d38b69acd3ad703f2fcd7934b140eaaf7c0b8569511ae8d"
     },
     {
       "file": "13_error_token_stats.svg",
@@ -1231,11 +1251,74 @@
         "tspan_elements": 13
       },
       "passed": true,
-      "source_sha256": "0ed8c65d40fcb3ef56c9338aa0519075c50d5458ee7897ad58cf055efa279eeb"
+      "source_sha256": "c8c4e1528abf8322f316c051a7817d30216bdecfb30e2cdf5e3a342466f53e33"
     },
     {
-      "file": "14_comprehensive_comparison.svg",
-      "path": "projects/hmer_4models_20261210/svg_output/14_comprehensive_comparison.svg",
+      "file": "14_extra_data_10k.svg",
+      "path": "projects/hmer_4models_20261210/svg_output/14_extra_data_10k.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)",
+        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (55 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[4]:font-family 'Arial' -> None; text[5]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)",
+        "57 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\"",
+        "page SVG is missing root data-pptx-page-role"
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 40,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 21,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 16,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 2,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 0,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Arial"
+        ],
+        "text_elements": 40,
+        "tspan_elements": 30
+      },
+      "passed": true,
+      "source_sha256": "8cc43672196cdb45ab37ffbe82679499932dd0a89ffe8009fe71497d512516d2"
+    },
+    {
+      "file": "15_comprehensive_comparison.svg",
+      "path": "projects/hmer_4models_20261210/svg_output/15_comprehensive_comparison.svg",
       "exists": true,
       "errors": [],
       "warnings": [
@@ -1294,11 +1377,11 @@
         "tspan_elements": 0
       },
       "passed": true,
-      "source_sha256": "ccf79ce5e966e72c06d1d95b66120f536033cc797f623db2e964a34a1ec0d8de"
+      "source_sha256": "5e1bbc44e642c008643fbf06aea83b6c008c96548aac45c25d605c4ddee9babd"
     },
     {
-      "file": "15_conclusion_recommendations.svg",
-      "path": "projects/hmer_4models_20261210/svg_output/15_conclusion_recommendations.svg",
+      "file": "16_conclusion_recommendations.svg",
+      "path": "projects/hmer_4models_20261210/svg_output/16_conclusion_recommendations.svg",
       "exists": true,
       "errors": [],
       "warnings": [
@@ -1357,7 +1440,7 @@
         "tspan_elements": 8
       },
       "passed": true,
-      "source_sha256": "bf0b90e74d7c56e5b0d921d3b79f11a1214d6340a11d7fe2a574e49dd9c196e2"
+      "source_sha256": "8fdf623d86702cfb1a7697eb158086d726950a3f7ae503b964b50a9e992cf5e8"
     }
   ]
 }

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="vi">
+
+  <rect width="1280" height="720" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="1280" height="5" fill="#BF4520"/>
+  <text x="56" y="42" font-family="Arial" font-size="11" font-weight="700" fill="#BF4520" letter-spacing="1.5">13 · TĂNG CƯỜNG DỮ LIỆU 8K → 10K</text>
+  <text x="56" y="76" font-family="Arial" font-size="28" font-weight="700" fill="#1E293B">Lý do Tăng cường 10k Mẫu &amp; Cấu trúc Dữ liệu Bổ sung</text>
+  <text x="56" y="102" font-family="Arial" font-size="14" fill="#475569">Quy trình tuyển chọn 1.145 mẫu theo 24 TARGET_TOKENS từ thống kê lỗi pha 8k</text>
+  <line x1="56" y1="118" x2="1224" y2="118" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Top Banner: Why 8k -> 10k -->
+  <rect x="56" y="134" width="1168" height="104" rx="10" fill="#1E293B"/>
+  <text x="80" y="162" font-family="Arial" font-size="11" font-weight="700" fill="#FDBA74" letter-spacing="1.2">LÝ DO TĂNG CƯỜNG DỮ LIỆU TỪ 8K LÊN ~10K MẪU (TỪ THỐNG KÊ LỖI TOKEN PHA 8K)</text>
+  <text x="80" y="190" font-family="Arial" font-size="14" font-weight="700" fill="#FFFFFF">• Trên bản 8k, CoMER mắc 4.050 lỗi token và PosFormer mắc 3.426 lỗi token (chủ yếu ở các ký hiệu hiếm &amp; dễ nhầm lẫn).</text>
+  <text x="80" y="216" font-family="Arial" font-size="13" fill="#E2E8F0">• Tỉ lệ sai tập trung rất cao ở nhóm 24 token mục tiêu: <tspan font-weight="700" fill="#FED7AA">o (72,5–82,5%)</tspan>, <tspan font-weight="700" fill="#FED7AA">P (62,5–75,0%)</tspan>, <tspan font-weight="700" fill="#FED7AA">&#92;&#123; &#92;&#125; (58,6–79,3%)</tspan>, <tspan font-weight="700" fill="#FED7AA">C (50,5–61,9%)</tspan>, <tspan font-weight="700" fill="#FED7AA">_ (187–220 lỗi)</tspan>.</text>
+
+  <!-- Left Card: Pipeline & Structure of extra_train -->
+  <rect x="56" y="252" width="584" height="314" rx="10" fill="#FFFFFF" stroke="#2E5AA8" stroke-width="1.5"/>
+  <text x="78" y="280" font-family="Arial" font-size="11" font-weight="700" fill="#2E5AA8" letter-spacing="1.1">CẤU TRÚC TẬP BỔ SUNG (data/extra_train · 1.145 MẪU ĐỘC LẬP)</text>
+
+  <rect x="78" y="294" width="540" height="58" rx="6" fill="#F1F5F9"/>
+  <text x="94" y="316" font-family="Arial" font-size="12.5" font-weight="700" fill="#1E293B">1. Nguồn dữ liệu gốc (HuggingFace Datasets)</text>
+  <text x="94" y="336" font-family="Arial" font-size="11.5" fill="#475569">Lọc từ <tspan font-family="Arial" font-weight="700">MathWriting-human</tspan>, <tspan font-family="Arial" font-weight="700">mathwriting-google</tspan> &amp; <tspan font-family="Arial" font-weight="700">HME100k-400</tspan>.</text>
+
+  <rect x="78" y="360" width="540" height="68" rx="6" fill="#F1F5F9"/>
+  <text x="94" y="382" font-family="Arial" font-size="12.5" font-weight="700" fill="#1E293B">2. Định dạng &amp; Tiền xử lý chuẩn CROHME</text>
+  <text x="94" y="402" font-family="Arial" font-size="11.5" fill="#475569">1.145 ảnh xám <tspan font-family="Arial">.png</tspan> (nét trắng nền đen qua <tspan font-family="Arial">src.inference.preprocess</tspan>) + <tspan font-family="Arial">caption.txt</tspan>.</text>
+  <text x="94" y="420" font-family="Arial" font-size="11.5" fill="#1E293B">Kích thước: H trung vị <tspan font-weight="700">142 px</tspan> (41–589) · W trung vị <tspan font-weight="700">360 px</tspan> (65–2.072) · Len tv <tspan font-weight="700">17</tspan> (3–97).</text>
+
+  <rect x="78" y="436" width="540" height="58" rx="6" fill="#F1F5F9"/>
+  <text x="94" y="458" font-family="Arial" font-size="12.5" font-weight="700" fill="#1E293B">3. Chuẩn hóa Từ điển &amp; Lọc 24 TARGET_TOKENS</text>
+  <text x="94" y="478" font-family="Arial" font-size="11.5" fill="#475569">Khớp hoàn toàn 113 token <tspan font-family="Arial">dictionary.txt</tspan> (phủ 106/113 token), 0 OOV.</text>
+
+  <rect x="78" y="502" width="540" height="50" rx="6" fill="#EFF6FF" stroke="#2E5AA8" stroke-width="1"/>
+  <text x="94" y="523" font-family="Arial" font-size="12" font-weight="700" fill="#2E5AA8">4. Cách ghép "10k" khi Fine-tune:</text>
+  <text x="94" y="542" font-family="Arial" font-size="11.5" fill="#1E293B">• PosFormer (<tspan font-family="Arial">repeat=1</tspan>): <tspan font-weight="700">9.979</tspan> mẫu/ep · CoMER (<tspan font-family="Arial">repeat=2</tspan>): <tspan font-weight="700">11.124</tspan> mẫu/ep.</text>
+
+  <!-- Right Card: Token distribution in extra_train -->
+  <rect x="656" y="252" width="568" height="314" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="678" y="280" font-family="Arial" font-size="11" font-weight="700" fill="#BF4520" letter-spacing="1.1">PHÂN BỐ 24 TARGET_TOKENS TRONG 1.145 MẪU BỔ SUNG</text>
+
+  <rect x="678" y="294" width="524" height="30" rx="4" fill="#1E293B"/>
+  <text x="692" y="314" font-family="Arial" font-size="11" font-weight="700" fill="#FFFFFF">Nhóm token mục tiêu</text>
+  <text x="970" y="314" font-family="Arial" font-size="11" font-weight="700" fill="#FED7AA" text-anchor="end">Số lần xuất hiện</text>
+  <text x="1186" y="314" font-family="Arial" font-size="11" font-weight="700" fill="#BBF7D0" text-anchor="end">Mức giảm lỗi (8k → 10k)</text>
+
+  <rect x="678" y="328" width="524" height="36" fill="#F1F5F9"/>
+  <text x="692" y="351" font-family="Arial" font-size="11.5" font-weight="700" fill="#1E293B">n, c, r, p, z</text>
+  <text x="970" y="351" font-family="Arial" font-size="11.5" fill="#BF4520" text-anchor="end">358 / 222 / 199 / 163 / 116</text>
+  <text x="1186" y="351" font-family="Arial" font-size="11" fill="#15803D" text-anchor="end">CoMER: c 25,6→19,4%; n 12,8→10,4%</text>
+
+  <rect x="678" y="366" width="524" height="36" fill="#FFFFFF"/>
+  <text x="692" y="389" font-family="Arial" font-size="11.5" font-weight="700" fill="#1E293B">o, l, P, &#92;prime, X, C</text>
+  <text x="970" y="389" font-family="Arial" font-size="11.5" fill="#BF4520" text-anchor="end">108 / 108 / 104 / 99 / 72 / 75</text>
+  <text x="1186" y="389" font-family="Arial" font-size="11" fill="#15803D" text-anchor="end">o: −32,5đ (C) · P: −20,8đ (PF)</text>
+
+  <rect x="678" y="404" width="524" height="36" fill="#F1F5F9"/>
+  <text x="692" y="427" font-family="Arial" font-size="11.5" font-weight="700" fill="#1E293B">&#92;&#123;, &#92;&#125;, &#92;sigma, &#92;gamma, S, V</text>
+  <text x="970" y="427" font-family="Arial" font-size="11.5" fill="#BF4520" text-anchor="end">23 / 23 / 54 / 21 / 81 / 68</text>
+  <text x="1186" y="427" font-family="Arial" font-size="11" fill="#15803D" text-anchor="end">&#92;&#123;: 75,9→44,8% (C) · 58,6→44,8% (PF)</text>
+
+  <rect x="678" y="442" width="524" height="36" fill="#FFFFFF"/>
+  <text x="692" y="465" font-family="Arial" font-size="11.5" font-weight="700" fill="#1E293B">., |, ,, ], Y</text>
+  <text x="970" y="465" font-family="Arial" font-size="11.5" fill="#BF4520" text-anchor="end">196 / 183 / 231 / 95 / 23</text>
+  <text x="1186" y="465" font-family="Arial" font-size="11" fill="#15803D" text-anchor="end">Tổng lỗi: −15,0% (C) / −5,3% (PF)</text>
+
+  <rect x="678" y="482" width="524" height="68" rx="6" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1"/>
+  <text x="692" y="504" font-family="Arial" font-size="11.5" font-weight="700" fill="#B91C1C">Điểm khuyết tự nhiên của tập bổ sung:</text>
+  <text x="692" y="523" font-family="Arial" font-size="11.5" fill="#1E293B">• <tspan font-family="Arial" font-weight="700">&#92;ldots</tspan> xuất hiện <tspan font-weight="700">0 lần</tspan> (trong khi <tspan font-family="Arial">&#92;cdots</tspan> có 19 lần) vì MathWriting quy ước dùng</text>
+  <text x="702" y="540" font-family="Arial" font-size="11.5" fill="#1E293B"><tspan font-family="Arial">&#92;cdots</tspan> → giải thích vì sao lỗi <tspan font-family="Arial">&#92;ldots → &#92;cdots</tspan> vẫn giữ mức 70,6–77,5% sau 10k.</text>
+
+  <!-- Bottom Strip -->
+  <rect x="56" y="578" width="1168" height="86" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1"/>
+  <text x="78" y="602" font-family="Arial" font-size="13" font-weight="700" fill="#15803D">Kết luận về chiến lược tăng cường dữ liệu có mục tiêu (Targeted Augmentation 8k → 10k):</text>
+  <text x="78" y="625" font-family="Arial" font-size="12" fill="#1E293B">• Chỉ cần bổ sung <tspan font-weight="700">1.145 mẫu (+13%)</tspan> đúng vào các token có tỉ lệ lỗi cao, tổng số lỗi token đã giảm mạnh (<tspan font-weight="700">CoMER −606 lỗi</tspan>, <tspan font-weight="700">PosFormer −181 lỗi</tspan>).</text>
+  <text x="78" y="646" font-family="Arial" font-size="12" fill="#1E293B">• Kết hợp <tspan font-family="Arial" font-weight="700">extra_repeat=1</tspan> giúp PosFormer 10k đạt đỉnh <tspan font-weight="700">61,55% TB</tspan> (CROHME 2019: <tspan font-weight="700">64,47%</tspan>) mà chỉ tốn thêm ~1,17 giờ (~$2,92) trên A100.</text>
+
+  <line x1="56" y1="680" x2="1224" y2="680" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="56" y="702" font-family="Arial" font-size="11" fill="#64748B">HMER trên CROHME · So sánh thực nghiệm CoMER Fusion vs PosFormer</text>
+  <text x="1224" y="702" font-family="Arial" font-size="11" font-weight="700" fill="#475569" text-anchor="end">14 / 16</text>
+</svg>
