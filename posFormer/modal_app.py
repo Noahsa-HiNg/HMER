@@ -129,10 +129,12 @@ def detailed_evaluate(run_name: str, overrides: dict):
     examples = {}
     results = {}
     for y in ("2014", "2016", "2019"):
+        import csv as _csv
         loader = pf.make_loader(data[y], stoi, cfg, False, 1, device)
         t0 = time.time()
         n = ok = le1 = le2 = le3 = unbal = tot_ed = tot_len = 0
         bins = {"<=10": [0, 0], "11-20": [0, 0], "21-50": [0, 0], ">50": [0, 0]}
+        pred_rows = []
         with torch.no_grad():
             for x, mask, toks, _, names in loader:
                 x, mask = x.to(device), mask.to(device)
@@ -141,6 +143,7 @@ def detailed_evaluate(run_name: str, overrides: dict):
                 tgt_ids = toks[0]
                 pred_str = [itos[i] for i in pred_ids]
                 tgt_str = [itos[i] for i in tgt_ids]
+                pred_rows.append([names[0], " ".join(tgt_str), " ".join(pred_str)])
                 d = pf.edit_distance(pred_ids, tgt_ids)
                 L = len(tgt_ids)
                 n += 1; ok += int(d == 0); le1 += int(d <= 1); le2 += int(d <= 2); le3 += int(d <= 3)
@@ -157,6 +160,10 @@ def detailed_evaluate(run_name: str, overrides: dict):
                         "edit_distance": d,
                     }
         dt = time.time() - t0
+        with open(f"{out_dir}/{y}_predictions.csv", "w", newline="", encoding="utf-8") as _pf:
+            _w = _csv.writer(_pf)
+            _w.writerow(["name", "label", "pred"])
+            _w.writerows(pred_rows)
         results[y] = {
             "n": n,
             "ok": ok,

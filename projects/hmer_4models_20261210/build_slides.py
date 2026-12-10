@@ -103,7 +103,7 @@ ARROW_DEFS = f"""  <defs>
     </marker>
   </defs>"""
 
-TOTAL = 14
+TOTAL = 15
 
 # ==============================================================================
 # SLIDE 01: COVER
@@ -1200,7 +1200,105 @@ s12_body = f"""
 write_slide("12_results_posformer_deep.svg", slide_shell(12, TOTAL, "11 · KẾT QUẢ SÂU POSFORMER", "Số liệu Chi tiết PosFormer, Ablation & Tập MNE", "Phân tích theo độ dài, TER, lỗi ngoặc, thời gian eval (detailed_results.json) và đối chiếu lý thuyết", s12_body))
 
 # ==============================================================================
-# SLIDE 13: COMPREHENSIVE COMPARISON (4 MODELS)
+# SLIDE 13: TOKEN ERROR STATISTICS (4 MODELS: 8K vs 10K)
+# ==============================================================================
+err_count_rows = [
+    ("}", "447 (5,4%)", "363 (4,4%)", "399 (4,8%)", "380 (4,6%)"),
+    ("{", "328 (4,0%)", "251 (3,0%)", "286 (3,4%)", "262 (3,2%)"),
+    ("_", "220 (9,5%)", "147 (6,3%)", "187 (8,1%)", "164 (7,1%)"),
+    ("1", "159 (6,3%)", "200 (7,9%)", "157 (6,2%)", "185 (7,3%)"),
+    ("x", "119 (5,9%)", "104 (5,1%)", "128 (6,3%)", "135 (6,7%)"),
+    ("n", "115 (12,8%)", "94 (10,4%)", "87 (9,7%)", "86 (9,5%)"),
+    ("2", "108 (4,2%)", "84 (3,3%)", "83 (3,3%)", "96 (3,8%)"),
+    ("^", "98 (4,1%)", "83 (3,5%)", "79 (3,3%)", "71 (3,0%)"),
+]
+ec_svg = []
+for idx, (tok, c8, c10, p8, p10) in enumerate(err_count_rows):
+    ry = 286 + idx * 32
+    bg = CARD_ALT if idx % 2 == 0 else CARD
+    ec_svg.append(f'<rect x="74" y="{ry}" width="544" height="32" fill="{bg}"/>')
+    ec_svg.append(f'<text x="90" y="{ry+21}" font-family="{MONO}" font-size="12" font-weight="700" fill="{INK}">{esc(tok)}</text>')
+    ec_svg.append(f'<text x="240" y="{ry+21}" font-family="{MONO}" font-size="11" fill="{ACCENT}" text-anchor="end">{c8}</text>')
+    ec_svg.append(f'<text x="360" y="{ry+21}" font-family="{MONO}" font-size="11" fill="#9A3412" text-anchor="end">{c10}</text>')
+    ec_svg.append(f'<text x="485" y="{ry+21}" font-family="{MONO}" font-size="11" fill="{BLUE}" text-anchor="end">{p8}</text>')
+    ec_svg.append(f'<text x="606" y="{ry+21}" font-family="{MONO}" font-size="11" font-weight="700" fill="{GREEN}" text-anchor="end">{p10}</text>')
+
+err_rate_rows = [
+    ("\\\\ldots (n=102)", "23,5%", "77,5%", "66,7%", "70,6%"),
+    ("o (n=40)", "82,5%", "50,0%", "72,5%", "57,5%"),
+    ("\\\\} (n=29)", "79,3%", "58,6%", "65,5%", "51,7%"),
+    ("\\\\{ (n=29)", "75,9%", "44,8%", "58,6%", "44,8%"),
+    ("P (n=48)", "62,5%", "45,8%", "75,0%", "54,2%"),
+    ("l (n=56)", "57,1%", "48,2%", "57,1%", "57,1%"),
+    ("C (n=105)", "50,5%", "44,8%", "61,9%", "51,4%"),
+    ("X (n=105)", "53,3%", "49,5%", "48,6%", "42,9%"),
+]
+er_svg = []
+for idx, (tok, c8, c10, p8, p10) in enumerate(err_rate_rows):
+    ry = 286 + idx * 32
+    bg = CARD_ALT if idx % 2 == 0 else CARD
+    er_svg.append(f'<rect x="670" y="{ry}" width="536" height="32" fill="{bg}"/>')
+    er_svg.append(f'<text x="684" y="{ry+21}" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{INK}">{esc(tok)}</text>')
+    er_svg.append(f'<text x="860" y="{ry+21}" font-family="{MONO}" font-size="11" fill="{ACCENT}" text-anchor="end">{c8}</text>')
+    er_svg.append(f'<text x="965" y="{ry+21}" font-family="{MONO}" font-size="11" fill="#9A3412" text-anchor="end">{c10}</text>')
+    er_svg.append(f'<text x="1075" y="{ry+21}" font-family="{MONO}" font-size="11" fill="{BLUE}" text-anchor="end">{p8}</text>')
+    er_svg.append(f'<text x="1192" y="{ry+21}" font-family="{MONO}" font-size="11" font-weight="700" fill="{GREEN}" text-anchor="end">{p10}</text>')
+
+s13_err_body = f"""
+  <!-- Top KPI Strip -->
+  <rect x="56" y="134" width="276" height="64" rx="8" fill="{ACCENT_BG}" stroke="{ACCENT}" stroke-width="1"/>
+  <text x="74" y="156" font-family="{MONO}" font-size="10.5" font-weight="700" fill="{ACCENT}">COMER 8K (TỔNG LỖI TOKEN)</text>
+  <text x="74" y="184" font-family="{FONT}" font-size="22" font-weight="700" fill="{INK}">4.050 <tspan font-size="12" fill="{MUTED}">lỗi / 3.332 ảnh</tspan></text>
+
+  <rect x="352" y="134" width="276" height="64" rx="8" fill="{ACCENT_BG}" stroke="#9A3412" stroke-width="1"/>
+  <text x="370" y="156" font-family="{MONO}" font-size="10.5" font-weight="700" fill="#9A3412">COMER 10K (GIẢM −15,0%)</text>
+  <text x="370" y="184" font-family="{FONT}" font-size="22" font-weight="700" fill="{INK}">3.444 <tspan font-size="12" fill="{GREEN}">(−606 lỗi vs 8k)</tspan></text>
+
+  <rect x="648" y="134" width="276" height="64" rx="8" fill="{BLUE_BG}" stroke="{BLUE}" stroke-width="1"/>
+  <text x="666" y="156" font-family="{MONO}" font-size="10.5" font-weight="700" fill="{BLUE}">POSFORMER 8K (TỔNG LỖI)</text>
+  <text x="666" y="184" font-family="{FONT}" font-size="22" font-weight="700" fill="{INK}">3.426 <tspan font-size="12" fill="{MUTED}">lỗi / 3.332 ảnh</tspan></text>
+
+  <rect x="944" y="134" width="280" height="64" rx="8" fill="{GREEN_BG}" stroke="{GREEN}" stroke-width="1.5"/>
+  <text x="962" y="156" font-family="{MONO}" font-size="10.5" font-weight="700" fill="{GREEN}">POSFORMER 10K (THẤP NHẤT)</text>
+  <text x="962" y="184" font-family="{FONT}" font-size="22" font-weight="700" fill="{GREEN}">3.245 <tspan font-size="12" fill="{INK}">(−19,9% vs C8k)</tspan></text>
+
+  <!-- Left Card: Top by Count -->
+  <rect x="56" y="212" width="580" height="350" rx="10" fill="{CARD}" stroke="{RULE_LIGHT}" stroke-width="1.5"/>
+  <text x="74" y="238" font-family="{MONO}" font-size="11" font-weight="700" fill="{INK}">TOP KÝ TỰ LỖI NHIỀU NHẤT THEO SỐ LƯỢNG (2014+2016+2019)</text>
+  <rect x="74" y="252" width="544" height="32" rx="4" fill="{INK}"/>
+  <text x="90" y="273" font-family="{FONT}" font-size="11" font-weight="700" fill="#FFFFFF">Token</text>
+  <text x="240" y="273" font-family="{FONT}" font-size="11" font-weight="700" fill="#FED7AA" text-anchor="end">CoMER 8k</text>
+  <text x="360" y="273" font-family="{FONT}" font-size="11" font-weight="700" fill="#FDBA74" text-anchor="end">CoMER 10k</text>
+  <text x="485" y="273" font-family="{FONT}" font-size="11" font-weight="700" fill="#BFDBFE" text-anchor="end">PF 8k</text>
+  <text x="606" y="273" font-family="{FONT}" font-size="11" font-weight="700" fill="#BBF7D0" text-anchor="end">PF 10k</text>
+  {"".join(ec_svg)}
+
+  <!-- Right Card: Top by Error Rate -->
+  <rect x="652" y="212" width="572" height="350" rx="10" fill="{CARD}" stroke="{RULE_LIGHT}" stroke-width="1.5"/>
+  <text x="670" y="238" font-family="{MONO}" font-size="11" font-weight="700" fill="{ACCENT}">TOP KÝ TỰ TỈ LỆ SAI CAO NHẤT (n ≥ 25 LẦN XUẤT HIỆN)</text>
+  <rect x="670" y="252" width="536" height="32" rx="4" fill="{INK}"/>
+  <text x="684" y="273" font-family="{FONT}" font-size="11" font-weight="700" fill="#FFFFFF">Token (n)</text>
+  <text x="860" y="273" font-family="{FONT}" font-size="11" font-weight="700" fill="#FED7AA" text-anchor="end">CoMER 8k</text>
+  <text x="965" y="273" font-family="{FONT}" font-size="11" font-weight="700" fill="#FDBA74" text-anchor="end">CoMER 10k</text>
+  <text x="1075" y="273" font-family="{FONT}" font-size="11" font-weight="700" fill="#BFDBFE" text-anchor="end">PF 8k</text>
+  <text x="1192" y="273" font-family="{FONT}" font-size="11" font-weight="700" fill="#BBF7D0" text-anchor="end">PF 10k</text>
+  {"".join(er_svg)}
+
+  <!-- Bottom Insights -->
+  <rect x="56" y="574" width="580" height="90" rx="8" fill="{GREEN_BG}" stroke="{GREEN}" stroke-width="1"/>
+  <text x="74" y="598" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{GREEN}">Hiệu quả rõ rệt khi bổ sung 10k mẫu:</text>
+  <text x="74" y="620" font-family="{FONT}" font-size="12" fill="{INK}">• Lỗi ký hiệu hiếm giảm mạnh: <tspan font-weight="700">o</tspan> (82,5%→50,0% ở CoMER; 72,5%→57,5% ở PF),</text>
+  <text x="84" y="638" font-family="{FONT}" font-size="12" fill="{INK}"><tspan font-weight="700">P</tspan> (75,0%→54,2% ở PF), <tspan font-weight="700">&#92;&#123;</tspan> (75,9%→44,8%) và <tspan font-weight="700">_</tspan> (220→147 lỗi ở CoMER).</text>
+
+  <rect x="652" y="574" width="572" height="90" rx="8" fill="{ACCENT_BG}" stroke="{ACCENT}" stroke-width="1"/>
+  <text x="670" y="598" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{ACCENT}">Các cặp nhầm lẫn cố hữu trên cả 4 mô hình:</text>
+  <text x="670" y="620" font-family="{FONT}" font-size="12" fill="{INK}">• <tspan font-family="{MONO}" font-weight="700">&#92;ldots → &#92;cdots</tspan> (50–55 lần), <tspan font-family="{MONO}" font-weight="700">X ↔ x</tspan> (46–51 lần), <tspan font-family="{MONO}" font-weight="700">C ↔ c</tspan> (32–46 lần),</text>
+  <text x="680" y="638" font-family="{FONT}" font-size="12" fill="{INK}"><tspan font-family="{MONO}" font-weight="700">n → m</tspan> (26–29 lần) và <tspan font-family="{MONO}" font-weight="700">&#123; &#125;</tspan> mất cân bằng khi biểu thức dài.</text>
+"""
+write_slide("13_error_token_stats.svg", slide_shell(13, TOTAL, "12 · THỐNG KÊ LỖI KÝ TỰ (8K vs 10K)", "Thống kê Ký tự Gặp Lỗi Nhiều Nhất (4 Mô hình)", "Phân tích lỗi ở mức token (Levenshtein alignment) trên toàn bộ 3.332 mẫu CROHME 2014 + 2016 + 2019", s13_err_body))
+
+# ==============================================================================
+# SLIDE 14: COMPREHENSIVE COMPARISON (4 MODELS)
 # ==============================================================================
 rows_13 = [
     ("Dữ liệu train / ep", "8.834 (CROHME)", "11.124 (8k + 1.145×2)", "8.834 (CROHME)", "9.979 (8k + 1.145×1)"),
@@ -1255,10 +1353,10 @@ s13_body = f"""
   <text x="866" y="620" font-family="{FONT}" font-size="12" fill="{INK}">59,84%, 2016 đạt 60,33% và 2019 vọt lên</text>
   <text x="866" y="638" font-family="{FONT}" font-size="12" fill="{INK}">64,47% (tiệm cận 64,97% paper gốc).</text>
 """
-write_slide("13_comprehensive_comparison.svg", slide_shell(13, TOTAL, "12 · SO SÁNH TOÀN DIỆN 4 MÔ HÌNH", "Đối chiếu Cấu hình, Thời lượng, Credit & Kết quả", "Tổng hợp 4 phiên bản: CoMER (8k/10k) và PosFormer v3 (8k/10k) trên CROHME 2014 / 2016 / 2019", s13_body))
+write_slide("14_comprehensive_comparison.svg", slide_shell(14, TOTAL, "13 · SO SÁNH TOÀN DIỆN 4 MÔ HÌNH", "Đối chiếu Cấu hình, Thời lượng, Credit & Kết quả", "Tổng hợp 4 phiên bản: CoMER (8k/10k) và PosFormer v3 (8k/10k) trên CROHME 2014 / 2016 / 2019", s13_body))
 
 # ==============================================================================
-# SLIDE 14: CONCLUSION & RECOMMENDATIONS
+# SLIDE 15: CONCLUSION & RECOMMENDATIONS
 # ==============================================================================
 s14_body = f"""
   <rect x="56" y="138" width="1168" height="122" rx="10" fill="{INK}"/>
@@ -1301,6 +1399,6 @@ s14_body = f"""
   <text x="676" y="594" font-family="{FONT}" font-size="13" fill="{INK}">• Thử nghiệm train PosFormer từ đầu trên 10k (240 ep) và mở rộng</text>
   <text x="686" y="614" font-family="{FONT}" font-size="13" fill="{INK}">thêm dữ liệu MathWriting chuẩn hóa ký hiệu độ / chỉ số.</text>
 """
-write_slide("14_conclusion_recommendations.svg", slide_shell(14, TOTAL, "13 · KẾT LUẬN & ĐỀ XUẤT", "Tổng kết Thực nghiệm 4 Mô hình & Hướng Cải tiến", "PosFormer 10k dẫn đầu (61,55% TB) — lộ trình tối ưu hóa tiếp theo cho HMER", s14_body))
+write_slide("15_conclusion_recommendations.svg", slide_shell(15, TOTAL, "14 · KẾT LUẬN & ĐỀ XUẤT", "Tổng kết Thực nghiệm 4 Mô hình & Hướng Cải tiến", "PosFormer 10k dẫn đầu (61,55% TB) — lộ trình tối ưu hóa tiếp theo cho HMER", s14_body))
 
-print("Generated 14 SVG slides successfully!")
+print("Generated 15 SVG slides successfully!")
