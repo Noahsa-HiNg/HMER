@@ -1,0 +1,10 @@
+# Phiên bản đã chạy toàn bộ test (local, Python 3.11) và dùng trong image Modal
+torch==2.15.0
+numpy==2.4.6
+opencv-python-headless==5.1.0.95
+pillow==13.0.0
+pyyaml==6.0.4
+pytest==9.2.0
+# chỉ cần ở máy điều khiển GPU cloud
+# modal==1.7.0
+# kaggle==2.2.5 (+ six)

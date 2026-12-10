@@ -1,0 +1,16 @@
+# Chạy thử nhanh trên CPU (kiểm tra pipeline), kế thừa cấu hình chính.
+_base_: posformer_v2.yaml
+device: cpu
+out: outputs/debug_cpu
+data:
+  num_workers: 0
+train:
+  epochs: 2
+  log_every: 5
+  limit_train_samples: 64
+  limit_val_samples: 16
+  snapshot_every: 1
+eval:
+  every_n_epochs: 1
+  beam_size: 3
+  max_len: 40

@@ -1,0 +1,80 @@
+# PosFormer_v2 – cấu hình chính (run M1).
+# Siêu tham số mô hình / tối ưu lấy theo config.yaml của mã gốc PosFormer, trừ các mục đánh dấu [v2].
+seed: 7
+device: auto
+out: outputs/m1
+resume: auto              # auto: có last.pt trong --out thì chạy tiếp
+
+data:
+  root: data/crohme       # chứa train/ 2014/ 2016/ 2019/ (caption.txt + img/*.bmp)
+  dictionary: configs/dictionary.txt
+  train_sets: [train]
+  extra_train_sets: []    # [v2] ví dụ [data/mathwriting_4k]
+  val_set: "2014"
+  train_batch_size: 8     # mã gốc: 8 ảnh/batch, 1 GPU
+  eval_batch_size: 4
+  max_batch_area: 320000  # mã gốc MAX_SIZE = 32e4
+  max_image_area: 320000
+  max_label_len: 200
+  num_workers: 4
+
+aug:
+  scale: {enabled: true, lo: 0.7, hi: 1.4}          # mã gốc
+  rotate_blur:                                       # [v2] theo yêu cầu: 30 % ảnh mỗi epoch
+    enabled: true
+    p: 0.3
+    max_angle: 10.0
+    blur_sigma: [0.3, 1.0]
+  limit: {w_lo: 16, w_hi: 1024, h_lo: 16, h_hi: 256} # mã gốc
+
+model:
+  d_model: 256
+  growth_rate: 24
+  num_layers: 16
+  nhead: 8
+  num_decoder_layers: 3
+  dim_feedforward: 1024
+  dropout: 0.3
+  dc: 32
+  cross_coverage: true
+  self_coverage: true
+  iac: true               # che `{ ^ _` (token đầu vào) khỏi coverage – mã gốc
+  pos_decoder: true
+
+loss:                     # (L_rec + 0.25 L_layer + 0.25 L_pos) / 1.5 – mã gốc
+  layer_weight: 0.25
+  pos_weight: 0.25
+  normalize: 1.5
+
+optim:                    # mã gốc
+  lr: 0.08
+  momentum: 0.9
+  weight_decay: 1.0e-4
+
+sched:
+  name: multistep         # [v2] mốc cố định (mã gốc: plateau, patience 20 epoch, 300 epoch)
+  milestones: [55, 75]
+  gamma: 0.25
+  warmup_epochs: 0
+  plateau_patience: 20    # chỉ dùng khi name: plateau
+
+train:
+  epochs: 90              # [v2] ~ số bước của 130 epoch CROHME khi có thêm 4K mẫu
+  precision: fp32         # fp32 | tf32 | bf16 | fp16 (mã gốc fp32)
+  grad_clip: 0            # mã gốc không clip
+  deterministic: false
+  log_every: 200
+  snapshot_every: 20
+  time_limit_hours: 0     # >0: tự dừng sạch trước giới hạn phiên (Kaggle 12 h)
+
+eval:
+  every_n_epochs: 2       # mã gốc
+  start_epoch: 1
+  decode: ajs             # chọn best.pt theo AJS beam 10
+  ajs_start_epoch: 0      # >0: trước epoch này dùng greedy cho rẻ (chỉ theo dõi)
+  beam_size: 10
+  max_len: 200
+  alpha: 1.0
+  early_stopping: false
+  temperature: 1.0
+  use_cache: true
