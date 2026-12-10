@@ -35,25 +35,25 @@
   <rect x="652" y="138" width="572" height="44" rx="10" fill="#2E5AA8"/>
   <rect x="652" y="168" width="572" height="14" fill="#2E5AA8"/>
   <text x="676" y="166" font-family="Arial" font-size="16" font-weight="700" fill="#FFFFFF">PosFormer (Position Forest + IAC)</text>
-  <text x="1200" y="166" font-family="Arial" font-size="12" fill="#DBEAFE" text-anchor="end">6,42M infer · 57,93% TB</text>
+  <text x="1200" y="166" font-family="Arial" font-size="12" fill="#DBEAFE" text-anchor="end">6,42M infer · 61,55% TB (10k)</text>
 
   <rect x="676" y="200" width="524" height="214" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1"/>
   <text x="694" y="226" font-family="Arial" font-size="11" font-weight="700" fill="#15803D">ĐIỂM MẠNH</text>
   <text x="694" y="252" font-family="Arial" font-size="13" fill="#1E293B">• <tspan font-weight="700">Hiểu cấu trúc 2D tường minh:</tspan> Position Forest giám sát nested level &amp;</text>
-  <text x="704" y="272" font-family="Arial" font-size="13" fill="#1E293B">relative position, giúp biểu diễn đặc trưng hình học tốt hơn.</text>
+  <text x="704" y="272" font-family="Arial" font-size="13" fill="#1E293B">relative position, giảm tổng lỗi token thấp nhất toàn dự án (3.245 lỗi).</text>
   <text x="694" y="298" font-family="Arial" font-size="13" fill="#1E293B">• <tspan font-weight="700">0 chi phí suy luận tăng thêm:</tspan> Loại bỏ 13K tham số PF khi export infer.</text>
-  <text x="694" y="324" font-family="Arial" font-size="13" fill="#1E293B">• <tspan font-weight="700">Tối ưu tốc độ &amp; bộ nhớ:</tspan> KV-cache + bfloat16 + A100 đạt ~1,8 phút/ep.</text>
-  <text x="694" y="350" font-family="Arial" font-size="13" fill="#1E293B">• <tspan font-weight="700">Tiệm cận &amp; vượt dung sai 2019:</tspan> CROHME 2019 đạt 61,13% (gần CoMER 61,38%)</text>
-  <text x="704" y="370" font-family="Arial" font-size="13" fill="#1E293B">và mức ≤1 / ≤2 / ≤3 lỗi đạt <tspan font-weight="700" fill="#15803D">78,48% / 85,24% / 89,24%</tspan> (đều vượt CoMER).</text>
+  <text x="694" y="324" font-family="Arial" font-size="13" fill="#1E293B">• <tspan font-weight="700">Tối ưu trên A100:</tspan> KV-cache + bf16 + AreaBatch (640k px) ~2,5 phút/ep.</text>
+  <text x="694" y="350" font-family="Arial" font-size="13" fill="#1E293B">• <tspan font-weight="700">Dẫn đầu thực nghiệm:</tspan> PF 8k (61,05%) vượt CoMER 8k (60,74%); PF 10k</text>
+  <text x="704" y="370" font-family="Arial" font-size="13" fill="#1E293B">đạt đỉnh <tspan font-weight="700" fill="#15803D">61,55% TB</tspan> (CROHME 2019: <tspan font-weight="700" fill="#15803D">64,47%</tspan>, ≤3 lỗi: <tspan font-weight="700" fill="#15803D">90,24%</tspan>).</text>
 
   <rect x="676" y="428" width="524" height="214" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1"/>
   <text x="694" y="454" font-family="Arial" font-size="11" font-weight="700" fill="#B91C1C">ĐIỂM YẾU (TRONG CẤU HÌNH THỰC NGHIỆM)</text>
-  <text x="694" y="480" font-family="Arial" font-size="13" fill="#1E293B">• <tspan font-weight="700">Lệch tiêu chí chọn checkpoint:</tspan> Validation vẫn dùng <tspan font-weight="700">greedy</tspan> (55,58%)</text>
-  <text x="704" y="500" font-family="Arial" font-size="13" fill="#1E293B">để chọn best.pt thay vì beam=10, nên điểm beam test chưa tối ưu nhất.</text>
-  <text x="694" y="526" font-family="Arial" font-size="13" fill="#1E293B">• <tspan font-weight="700">Khoảng cách trên CROHME 2014:</tspan> Đạt 55,48% so với 61,46% của CoMER</text>
-  <text x="704" y="546" font-family="Arial" font-size="13" fill="#1E293B">(−5,98 điểm %), kéo trung bình 3 tập còn 57,93% vs 60,74%.</text>
-  <text x="694" y="572" font-family="Arial" font-size="13" fill="#1E293B">• <tspan font-weight="700">Chưa chạy detailed_evaluate:</tspan> Chưa đo riêng TER, lỗi ngoặc &#123;&#125;</text>
-  <text x="704" y="592" font-family="Arial" font-size="13" fill="#1E293B">và thời gian test thực tế của KV-cache trên bộ test 2014/16/19.</text>
+  <text x="694" y="480" font-family="Arial" font-size="13" fill="#1E293B">• <tspan font-weight="700">Lệch tiêu chí chọn checkpoint:</tspan> Validation vẫn dùng <tspan font-weight="700">greedy</tspan> (59,43%)</text>
+  <text x="704" y="500" font-family="Arial" font-size="13" fill="#1E293B">để chọn best.pt thay vì AJS beam=10, nên điểm 2014 chưa chạm đỉnh paper.</text>
+  <text x="694" y="526" font-family="Arial" font-size="13" fill="#1E293B">• <tspan font-weight="700">Khoảng cách nhẹ trên CROHME 2014:</tspan> Đạt 59,84–59,94% (thấp hơn</text>
+  <text x="704" y="546" font-family="Arial" font-size="13" fill="#1E293B">CoMER 8k 61,46% khoảng ~1,5%), dù vượt trội trên CROHME 2016 &amp; 2019.</text>
+  <text x="694" y="572" font-family="Arial" font-size="13" fill="#1E293B">• <tspan font-weight="700">Nhạy với gradient clip &amp; chuỗi &gt;50 token:</tspan> Bắt buộc giữ clip=1,0 để</text>
+  <text x="704" y="592" font-family="Arial" font-size="13" fill="#1E293B">tránh phân kỳ đa nhiệm; lỗi mất cân bằng &#123;&#125; vẫn còn ~2,7–3,7%.</text>
 
   <line x1="56" y1="680" x2="1224" y2="680" stroke="#E2E8F0" stroke-width="1"/>
   <text x="56" y="702" font-family="Arial" font-size="11" fill="#64748B">HMER trên CROHME · So sánh thực nghiệm CoMER Fusion vs PosFormer</text>

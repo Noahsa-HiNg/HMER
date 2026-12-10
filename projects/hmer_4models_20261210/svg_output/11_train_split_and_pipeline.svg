@@ -41,8 +41,8 @@
   <text x="278" y="387" font-family="Arial" font-size="12" font-weight="700" fill="#15803D" text-anchor="end">+1.145</text>
   <text x="602" y="387" font-family="Arial" font-size="11.5" fill="#1E293B" text-anchor="end">Bổ sung pha 10k (PF: 9.979 · C: 11.124)</text>
 
-  <text x="78" y="424" font-family="Arial" font-size="11.5" fill="#475569">• <tspan font-weight="700" fill="#1E293B">Từ điển dùng chung:</tspan> Cố định <tspan font-weight="700">113 token</tspan> (<tspan font-family="Arial">dictionary.txt</tspan>: 110 LaTeX + pad/sos/eos).</text>
-  <text x="78" y="442" font-family="Arial" font-size="11.5" fill="#475569">• <tspan font-weight="700" fill="#1E293B">Tiền xử lý &amp; Batch:</tspan> Scale Aug [0.7, 1.4], <tspan font-family="Arial">AreaBatchSampler</tspan> (batch hiệu dụng = 32).</text>
+  <text x="78" y="422" font-family="Arial" font-size="11" fill="#475569">• <tspan font-weight="700" fill="#1E293B">Từ điển &amp; Reproducibility:</tspan> Cố định <tspan font-weight="700">113 token</tspan>, <tspan font-family="Arial">seed=42</tspan>, lưu <tspan font-family="Arial">last.pt</tspan> (RNG) để resume.</text>
+  <text x="78" y="440" font-family="Arial" font-size="11" fill="#475569">• <tspan font-weight="700" fill="#1E293B">Batching (eff=32):</tspan> Scale [0.7, 1.4] · CoMER ≤320k px (bs≤8×4) · PF ≤640k px (bs≤16×2).</text>
 
   <!-- Top Right: 2-Phase Training Pipeline -->
   <rect x="656" y="136" width="568" height="316" rx="10" fill="#FFFFFF" stroke="#BF4520" stroke-width="1.5"/>
@@ -69,28 +69,28 @@
   <text x="78" y="496" font-family="Arial" font-size="11" font-weight="700" fill="#1E293B">CẤU TRÚC PHẦN TRÌNH BÀY TIẾP THEO TRONG PHẦN 2 (HUẤN LUYỆN &amp; PHÂN TÍCH DỮ LIỆU)</text>
 
   <rect x="78" y="512" width="266" height="132" rx="8" fill="#FEF2EE" stroke="#BF4520" stroke-width="1"/>
-  <text x="94" y="538" font-family="Arial" font-size="11" font-weight="700" fill="#BF4520">SLIDE 09 (2/5)</text>
+  <text x="94" y="538" font-family="Arial" font-size="11" font-weight="700" fill="#BF4520">SLIDE 12 (2/5)</text>
   <text x="94" y="562" font-family="Arial" font-size="14" font-weight="700" fill="#1E293B">Val ExpRate theo Epoch</text>
   <text x="94" y="586" font-family="Arial" font-size="11.5" fill="#475569">Đường cong hội tụ liên tục</text>
   <text x="94" y="604" font-family="Arial" font-size="11.5" fill="#475569">8k → 10k và các mốc giảm LR</text>
   <text x="94" y="622" font-family="Arial" font-size="11.5" fill="#475569">trên tập Val CROHME 2014.</text>
 
   <rect x="364" y="512" width="266" height="132" rx="8" fill="#EFF6FF" stroke="#2E5AA8" stroke-width="1"/>
-  <text x="380" y="538" font-family="Arial" font-size="11" font-weight="700" fill="#2E5AA8">SLIDE 10 (3/5)</text>
+  <text x="380" y="538" font-family="Arial" font-size="11" font-weight="700" fill="#2E5AA8">SLIDE 13 (3/5)</text>
   <text x="380" y="562" font-family="Arial" font-size="14" font-weight="700" fill="#1E293B">Loss, Loss_rec &amp; Loss_pos</text>
   <text x="380" y="586" font-family="Arial" font-size="11.5" fill="#475569">Tách riêng 3 thành phần loss</text>
   <text x="380" y="604" font-family="Arial" font-size="11.5" fill="#475569">liền mạch từ 8k sang 10k</text>
   <text x="380" y="622" font-family="Arial" font-size="11.5" fill="#475569">cùng tác động của clip=1,0.</text>
 
   <rect x="650" y="512" width="266" height="132" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="666" y="538" font-family="Arial" font-size="11" font-weight="700" fill="#1E293B">SLIDE 11 (4/5)</text>
+  <text x="666" y="538" font-family="Arial" font-size="11" font-weight="700" fill="#1E293B">SLIDE 14 (4/5)</text>
   <text x="666" y="562" font-family="Arial" font-size="14" font-weight="700" fill="#1E293B">Thống kê Lỗi Token</text>
   <text x="666" y="586" font-family="Arial" font-size="11.5" fill="#475569">Top ký tự sai theo số lượng</text>
   <text x="666" y="604" font-family="Arial" font-size="11.5" fill="#475569">&amp; tỉ lệ sai trên 3.332 ảnh</text>
   <text x="666" y="622" font-family="Arial" font-size="11.5" fill="#475569">của 4 mô hình (8k vs 10k).</text>
 
   <rect x="936" y="512" width="266" height="132" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1"/>
-  <text x="952" y="538" font-family="Arial" font-size="11" font-weight="700" fill="#15803D">SLIDE 12 (5/5)</text>
+  <text x="952" y="538" font-family="Arial" font-size="11" font-weight="700" fill="#15803D">SLIDE 15 (5/5)</text>
   <text x="952" y="562" font-family="Arial" font-size="14" font-weight="700" fill="#1E293B">Dữ liệu Thêm ~2k (10k)</text>
   <text x="952" y="586" font-family="Arial" font-size="11.5" fill="#475569">Lý do tăng cường, nguồn gốc,</text>
   <text x="952" y="604" font-family="Arial" font-size="11.5" fill="#475569">định dạng 1.145 mẫu bổ sung</text>

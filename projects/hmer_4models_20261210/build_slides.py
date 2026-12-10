@@ -799,25 +799,25 @@ s07_body = f"""
   <rect x="652" y="138" width="572" height="44" rx="10" fill="{BLUE}"/>
   <rect x="652" y="168" width="572" height="14" fill="{BLUE}"/>
   <text x="676" y="166" font-family="{FONT}" font-size="16" font-weight="700" fill="#FFFFFF">PosFormer (Position Forest + IAC)</text>
-  <text x="1200" y="166" font-family="{MONO}" font-size="12" fill="#DBEAFE" text-anchor="end">6,42M infer · 57,93% TB</text>
+  <text x="1200" y="166" font-family="{MONO}" font-size="12" fill="#DBEAFE" text-anchor="end">6,42M infer · 61,55% TB (10k)</text>
 
   <rect x="676" y="200" width="524" height="214" rx="8" fill="{GREEN_BG}" stroke="{GREEN}" stroke-width="1"/>
   <text x="694" y="226" font-family="{MONO}" font-size="11" font-weight="700" fill="{GREEN}">ĐIỂM MẠNH</text>
   <text x="694" y="252" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Hiểu cấu trúc 2D tường minh:</tspan> Position Forest giám sát nested level &amp;</text>
-  <text x="704" y="272" font-family="{FONT}" font-size="13" fill="{INK}">relative position, giúp biểu diễn đặc trưng hình học tốt hơn.</text>
+  <text x="704" y="272" font-family="{FONT}" font-size="13" fill="{INK}">relative position, giảm tổng lỗi token thấp nhất toàn dự án (3.245 lỗi).</text>
   <text x="694" y="298" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">0 chi phí suy luận tăng thêm:</tspan> Loại bỏ 13K tham số PF khi export infer.</text>
-  <text x="694" y="324" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Tối ưu tốc độ &amp; bộ nhớ:</tspan> KV-cache + bfloat16 + A100 đạt ~1,8 phút/ep.</text>
-  <text x="694" y="350" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Tiệm cận &amp; vượt dung sai 2019:</tspan> CROHME 2019 đạt 61,13% (gần CoMER 61,38%)</text>
-  <text x="704" y="370" font-family="{FONT}" font-size="13" fill="{INK}">và mức ≤1 / ≤2 / ≤3 lỗi đạt <tspan font-weight="700" fill="{GREEN}">78,48% / 85,24% / 89,24%</tspan> (đều vượt CoMER).</text>
+  <text x="694" y="324" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Tối ưu trên A100:</tspan> KV-cache + bf16 + AreaBatch (640k px) ~2,5 phút/ep.</text>
+  <text x="694" y="350" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Dẫn đầu thực nghiệm:</tspan> PF 8k (61,05%) vượt CoMER 8k (60,74%); PF 10k</text>
+  <text x="704" y="370" font-family="{FONT}" font-size="13" fill="{INK}">đạt đỉnh <tspan font-weight="700" fill="{GREEN}">61,55% TB</tspan> (CROHME 2019: <tspan font-weight="700" fill="{GREEN}">64,47%</tspan>, ≤3 lỗi: <tspan font-weight="700" fill="{GREEN}">90,24%</tspan>).</text>
 
   <rect x="676" y="428" width="524" height="214" rx="8" fill="{RED_BG}" stroke="{RED}" stroke-width="1"/>
   <text x="694" y="454" font-family="{MONO}" font-size="11" font-weight="700" fill="{RED}">ĐIỂM YẾU (TRONG CẤU HÌNH THỰC NGHIỆM)</text>
-  <text x="694" y="480" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Lệch tiêu chí chọn checkpoint:</tspan> Validation vẫn dùng <tspan font-weight="700">greedy</tspan> (55,58%)</text>
-  <text x="704" y="500" font-family="{FONT}" font-size="13" fill="{INK}">để chọn best.pt thay vì beam=10, nên điểm beam test chưa tối ưu nhất.</text>
-  <text x="694" y="526" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Khoảng cách trên CROHME 2014:</tspan> Đạt 55,48% so với 61,46% của CoMER</text>
-  <text x="704" y="546" font-family="{FONT}" font-size="13" fill="{INK}">(−5,98 điểm %), kéo trung bình 3 tập còn 57,93% vs 60,74%.</text>
-  <text x="694" y="572" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Chưa chạy detailed_evaluate:</tspan> Chưa đo riêng TER, lỗi ngoặc &#123;&#125;</text>
-  <text x="704" y="592" font-family="{FONT}" font-size="13" fill="{INK}">và thời gian test thực tế của KV-cache trên bộ test 2014/16/19.</text>
+  <text x="694" y="480" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Lệch tiêu chí chọn checkpoint:</tspan> Validation vẫn dùng <tspan font-weight="700">greedy</tspan> (59,43%)</text>
+  <text x="704" y="500" font-family="{FONT}" font-size="13" fill="{INK}">để chọn best.pt thay vì AJS beam=10, nên điểm 2014 chưa chạm đỉnh paper.</text>
+  <text x="694" y="526" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Khoảng cách nhẹ trên CROHME 2014:</tspan> Đạt 59,84–59,94% (thấp hơn</text>
+  <text x="704" y="546" font-family="{FONT}" font-size="13" fill="{INK}">CoMER 8k 61,46% khoảng ~1,5%), dù vượt trội trên CROHME 2016 &amp; 2019.</text>
+  <text x="694" y="572" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Nhạy với gradient clip &amp; chuỗi &gt;50 token:</tspan> Bắt buộc giữ clip=1,0 để</text>
+  <text x="704" y="592" font-family="{FONT}" font-size="13" fill="{INK}">tránh phân kỳ đa nhiệm; lỗi mất cân bằng &#123;&#125; vẫn còn ~2,7–3,7%.</text>
 """
 write_slide("09_strengths_weaknesses.svg", slide_shell(9, TOTAL, "PHẦN 1 · ĐIỂM MẠNH & ĐIỂM YẾU", "Phân tích Điểm mạnh & Điểm yếu hai mô hình", "Đối chiếu ưu thế thiết kế lý thuyết và các hạn chế phát sinh trong quá trình huấn luyện thực tế", s07_body))
 
@@ -875,8 +875,8 @@ s08_split_body = f"""
   <text x="278" y="387" font-family="{MONO}" font-size="12" font-weight="700" fill="{GREEN}" text-anchor="end">+1.145</text>
   <text x="602" y="387" font-family="{FONT}" font-size="11.5" fill="{INK}" text-anchor="end">Bổ sung pha 10k (PF: 9.979 · C: 11.124)</text>
 
-  <text x="78" y="424" font-family="{FONT}" font-size="11.5" fill="{MUTED}">• <tspan font-weight="700" fill="{INK}">Từ điển dùng chung:</tspan> Cố định <tspan font-weight="700">113 token</tspan> (<tspan font-family="{MONO}">dictionary.txt</tspan>: 110 LaTeX + pad/sos/eos).</text>
-  <text x="78" y="442" font-family="{FONT}" font-size="11.5" fill="{MUTED}">• <tspan font-weight="700" fill="{INK}">Tiền xử lý &amp; Batch:</tspan> Scale Aug [0.7, 1.4], <tspan font-family="{MONO}">AreaBatchSampler</tspan> (batch hiệu dụng = 32).</text>
+  <text x="78" y="422" font-family="{FONT}" font-size="11" fill="{MUTED}">• <tspan font-weight="700" fill="{INK}">Từ điển &amp; Reproducibility:</tspan> Cố định <tspan font-weight="700">113 token</tspan>, <tspan font-family="{MONO}">seed=42</tspan>, lưu <tspan font-family="{MONO}">last.pt</tspan> (RNG) để resume.</text>
+  <text x="78" y="440" font-family="{FONT}" font-size="11" fill="{MUTED}">• <tspan font-weight="700" fill="{INK}">Batching (eff=32):</tspan> Scale [0.7, 1.4] · CoMER ≤320k px (bs≤8×4) · PF ≤640k px (bs≤16×2).</text>
 
   <!-- Top Right: 2-Phase Training Pipeline -->
   <rect x="656" y="136" width="568" height="316" rx="10" fill="{CARD}" stroke="{ACCENT}" stroke-width="1.5"/>
@@ -903,28 +903,28 @@ s08_split_body = f"""
   <text x="78" y="496" font-family="{MONO}" font-size="11" font-weight="700" fill="{INK}">CẤU TRÚC PHẦN TRÌNH BÀY TIẾP THEO TRONG PHẦN 2 (HUẤN LUYỆN &amp; PHÂN TÍCH DỮ LIỆU)</text>
 
   <rect x="78" y="512" width="266" height="132" rx="8" fill="{ACCENT_BG}" stroke="{ACCENT}" stroke-width="1"/>
-  <text x="94" y="538" font-family="{MONO}" font-size="11" font-weight="700" fill="{ACCENT}">SLIDE 09 (2/5)</text>
+  <text x="94" y="538" font-family="{MONO}" font-size="11" font-weight="700" fill="{ACCENT}">SLIDE 12 (2/5)</text>
   <text x="94" y="562" font-family="{FONT}" font-size="14" font-weight="700" fill="{INK}">Val ExpRate theo Epoch</text>
   <text x="94" y="586" font-family="{FONT}" font-size="11.5" fill="{MUTED}">Đường cong hội tụ liên tục</text>
   <text x="94" y="604" font-family="{FONT}" font-size="11.5" fill="{MUTED}">8k → 10k và các mốc giảm LR</text>
   <text x="94" y="622" font-family="{FONT}" font-size="11.5" fill="{MUTED}">trên tập Val CROHME 2014.</text>
 
   <rect x="364" y="512" width="266" height="132" rx="8" fill="{BLUE_BG}" stroke="{BLUE}" stroke-width="1"/>
-  <text x="380" y="538" font-family="{MONO}" font-size="11" font-weight="700" fill="{BLUE}">SLIDE 10 (3/5)</text>
+  <text x="380" y="538" font-family="{MONO}" font-size="11" font-weight="700" fill="{BLUE}">SLIDE 13 (3/5)</text>
   <text x="380" y="562" font-family="{FONT}" font-size="14" font-weight="700" fill="{INK}">Loss, Loss_rec &amp; Loss_pos</text>
   <text x="380" y="586" font-family="{FONT}" font-size="11.5" fill="{MUTED}">Tách riêng 3 thành phần loss</text>
   <text x="380" y="604" font-family="{FONT}" font-size="11.5" fill="{MUTED}">liền mạch từ 8k sang 10k</text>
   <text x="380" y="622" font-family="{FONT}" font-size="11.5" fill="{MUTED}">cùng tác động của clip=1,0.</text>
 
   <rect x="650" y="512" width="266" height="132" rx="8" fill="{CARD_ALT}" stroke="{RULE}" stroke-width="1"/>
-  <text x="666" y="538" font-family="{MONO}" font-size="11" font-weight="700" fill="{INK}">SLIDE 11 (4/5)</text>
+  <text x="666" y="538" font-family="{MONO}" font-size="11" font-weight="700" fill="{INK}">SLIDE 14 (4/5)</text>
   <text x="666" y="562" font-family="{FONT}" font-size="14" font-weight="700" fill="{INK}">Thống kê Lỗi Token</text>
   <text x="666" y="586" font-family="{FONT}" font-size="11.5" fill="{MUTED}">Top ký tự sai theo số lượng</text>
   <text x="666" y="604" font-family="{FONT}" font-size="11.5" fill="{MUTED}">&amp; tỉ lệ sai trên 3.332 ảnh</text>
   <text x="666" y="622" font-family="{FONT}" font-size="11.5" fill="{MUTED}">của 4 mô hình (8k vs 10k).</text>
 
   <rect x="936" y="512" width="266" height="132" rx="8" fill="{GREEN_BG}" stroke="{GREEN}" stroke-width="1"/>
-  <text x="952" y="538" font-family="{MONO}" font-size="11" font-weight="700" fill="{GREEN}">SLIDE 12 (5/5)</text>
+  <text x="952" y="538" font-family="{MONO}" font-size="11" font-weight="700" fill="{GREEN}">SLIDE 15 (5/5)</text>
   <text x="952" y="562" font-family="{FONT}" font-size="14" font-weight="700" fill="{INK}">Dữ liệu Thêm ~2k (10k)</text>
   <text x="952" y="586" font-family="{FONT}" font-size="11.5" fill="{MUTED}">Lý do tăng cường, nguồn gốc,</text>
   <text x="952" y="604" font-family="{FONT}" font-size="11.5" fill="{MUTED}">định dạng 1.145 mẫu bổ sung</text>
@@ -1320,9 +1320,9 @@ write_slide("18_results_comer_deep.svg", slide_shell(18, TOTAL, "PHẦN 3 · K�
 # SLIDE 12: PosFormer DEEP RESULTS + ABLATION + MNE (detailed_results.json)
 # ==============================================================================
 s12_body = f"""
-  <!-- Top Left: Detailed Metrics (results.json) -->
+  <!-- Top Left: Detailed Metrics (PosFormer 10k detailed_eval) -->
   <rect x="56" y="138" width="600" height="256" rx="10" fill="{CARD}" stroke="{BLUE}" stroke-width="1.5"/>
-  <text x="80" y="168" font-family="{MONO}" font-size="11" font-weight="700" fill="{BLUE}" letter-spacing="1.2">CHỈ SỐ POSFORMER BEAM=10 (results.json)</text>
+  <text x="80" y="168" font-family="{MONO}" font-size="11" font-weight="700" fill="{BLUE}" letter-spacing="1.2">CHỈ SỐ POSFORMER 10K · AJS BEAM=10 (TB 61,55%)</text>
 
   <rect x="80" y="184" width="552" height="32" rx="4" fill="{BLUE}"/>
   <text x="92" y="205" font-family="{FONT}" font-size="11.5" font-weight="700" fill="#FFFFFF">Tập (n)</text>
@@ -1334,34 +1334,34 @@ s12_body = f"""
 
   <rect x="80" y="220" width="552" height="36" fill="{CARD_ALT}"/>
   <text x="92" y="243" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}">2014 (986)</text>
-  <text x="242" y="243" font-family="{MONO}" font-size="11.5" fill="{INK}" text-anchor="end">547</text>
-  <text x="330" y="243" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{BLUE}" text-anchor="end">55,48%</text>
-  <text x="425" y="243" font-family="{MONO}" font-size="11.5" fill="{MUTED}" text-anchor="end">73,63%</text>
-  <text x="520" y="243" font-family="{MONO}" font-size="11.5" fill="{MUTED}" text-anchor="end">80,63%</text>
-  <text x="615" y="243" font-family="{MONO}" font-size="11.5" fill="{MUTED}" text-anchor="end">85,70%</text>
+  <text x="242" y="243" font-family="{MONO}" font-size="11.5" fill="{INK}" text-anchor="end">590</text>
+  <text x="330" y="243" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{BLUE}" text-anchor="end">59,84%</text>
+  <text x="425" y="243" font-family="{MONO}" font-size="11.5" fill="{MUTED}" text-anchor="end">75,86%</text>
+  <text x="520" y="243" font-family="{MONO}" font-size="11.5" fill="{MUTED}" text-anchor="end">83,16%</text>
+  <text x="615" y="243" font-family="{MONO}" font-size="11.5" fill="{MUTED}" text-anchor="end">88,84%</text>
 
   <rect x="80" y="258" width="552" height="36" fill="{CARD}"/>
   <text x="92" y="281" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}">2016 (1.147)</text>
-  <text x="242" y="281" font-family="{MONO}" font-size="11.5" fill="{INK}" text-anchor="end">656</text>
-  <text x="330" y="281" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{BLUE}" text-anchor="end">57,19%</text>
-  <text x="425" y="281" font-family="{MONO}" font-size="11.5" fill="{MUTED}" text-anchor="end">74,72%</text>
-  <text x="520" y="281" font-family="{MONO}" font-size="11.5" fill="{MUTED}" text-anchor="end">82,30%</text>
-  <text x="615" y="281" font-family="{MONO}" font-size="11.5" fill="{MUTED}" text-anchor="end">86,84%</text>
+  <text x="242" y="281" font-family="{MONO}" font-size="11.5" fill="{INK}" text-anchor="end">692</text>
+  <text x="330" y="281" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{GREEN}" text-anchor="end">60,33%</text>
+  <text x="425" y="281" font-family="{MONO}" font-size="11.5" fill="{MUTED}" text-anchor="end">77,07%</text>
+  <text x="520" y="281" font-family="{MONO}" font-size="11.5" fill="{MUTED}" text-anchor="end">84,66%</text>
+  <text x="615" y="281" font-family="{MONO}" font-size="11.5" fill="{MUTED}" text-anchor="end">89,89%</text>
 
-  <rect x="80" y="296" width="552" height="36" fill="{BLUE_BG}"/>
-  <text x="92" y="319" font-family="{FONT}" font-size="12" font-weight="700" fill="{BLUE}">2019 (1.199)</text>
-  <text x="242" y="319" font-family="{MONO}" font-size="11.5" fill="{INK}" text-anchor="end">733</text>
-  <text x="330" y="319" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{BLUE}" text-anchor="end">61,13%</text>
-  <text x="425" y="319" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{GREEN}" text-anchor="end">78,48%</text>
-  <text x="520" y="319" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{GREEN}" text-anchor="end">85,24%</text>
-  <text x="615" y="319" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{GREEN}" text-anchor="end">89,24%</text>
+  <rect x="80" y="296" width="552" height="36" fill="{GREEN_BG}"/>
+  <text x="92" y="319" font-family="{FONT}" font-size="12" font-weight="700" fill="{GREEN}">2019 (1.199)</text>
+  <text x="242" y="319" font-family="{MONO}" font-size="11.5" fill="{INK}" text-anchor="end">773</text>
+  <text x="330" y="319" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{GREEN}" text-anchor="end">64,47%</text>
+  <text x="425" y="319" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{GREEN}" text-anchor="end">80,48%</text>
+  <text x="520" y="319" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{GREEN}" text-anchor="end">86,99%</text>
+  <text x="615" y="319" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{GREEN}" text-anchor="end">90,24%</text>
 
-  <text x="80" y="356" font-family="{FONT}" font-size="12" fill="{INK}">• <tspan font-weight="700" fill="{GREEN}">CROHME 2019:</tspan> ≤1 (78,48%), ≤2 (85,24%) &amp; ≤3 (89,24%) đều vượt CoMER.</text>
-  <text x="80" y="376" font-family="{FONT}" font-size="12" fill="{MUTED}">• Train 180 epoch trên Modal A100 (bfloat16, KV-cache): ~1,6–2,0 phút/epoch.</text>
+  <text x="80" y="356" font-family="{FONT}" font-size="11.5" fill="{INK}">• <tspan font-weight="700" fill="{GREEN}">TER giảm sâu:</tspan> 8,24% (2014) · 6,92% (2016) · 6,41% (2019); lỗi ngoặc: 2,67–3,75%.</text>
+  <text x="80" y="376" font-family="{FONT}" font-size="11.5" fill="{MUTED}">• Train 240 ep 8k + 25 ep 10k trên Modal A100 (bf16, clip=1,0, 2 chiều AJS).</text>
 
-  <!-- Top Right: ExpRate by Length -->
+  <!-- Top Right: ExpRate by Length (PosFormer 10k) -->
   <rect x="672" y="138" width="552" height="256" rx="10" fill="{CARD}" stroke="{RULE_LIGHT}" stroke-width="1.5"/>
-  <text x="696" y="168" font-family="{MONO}" font-size="11" font-weight="700" fill="{ACCENT}" letter-spacing="1.2">EXPRATE (%) THEO ĐỘ DÀI CHUỖI (detailed_results.json)</text>
+  <text x="696" y="168" font-family="{MONO}" font-size="11" font-weight="700" fill="{ACCENT}" letter-spacing="1.2">EXPRATE (%) POSFORMER 10K THEO ĐỘ DÀI CHUỖI</text>
 
   <rect x="696" y="184" width="504" height="32" rx="4" fill="{INK}"/>
   <text x="710" y="205" font-family="{FONT}" font-size="11.5" font-weight="700" fill="#FFFFFF">Nhóm độ dài</text>
@@ -1371,29 +1371,29 @@ s12_body = f"""
 
   <rect x="696" y="220" width="504" height="34" fill="{CARD_ALT}"/>
   <text x="710" y="242" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}">≤ 10 token</text>
-  <text x="898" y="242" font-family="{MONO}" font-size="11.5" fill="{INK}" text-anchor="end">71,50% (286/400)</text>
-  <text x="1042" y="242" font-family="{MONO}" font-size="11.5" fill="{INK}" text-anchor="end">74,35% (313/421)</text>
-  <text x="1186" y="242" font-family="{MONO}" font-size="11.5" fill="{INK}" text-anchor="end">76,10% (328/431)</text>
+  <text x="898" y="242" font-family="{MONO}" font-size="11.5" fill="{INK}" text-anchor="end">74,25% (297/400)</text>
+  <text x="1042" y="242" font-family="{MONO}" font-size="11.5" fill="{INK}" text-anchor="end">75,53% (318/421)</text>
+  <text x="1186" y="242" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{GREEN}" text-anchor="end">78,89% (340/431)</text>
 
   <rect x="696" y="256" width="504" height="34" fill="{CARD}"/>
   <text x="710" y="278" font-family="{FONT}" font-size="12" font-weight="700" fill="{BLUE}">11–20 token</text>
-  <text x="898" y="278" font-family="{MONO}" font-size="11.5" fill="{INK}" text-anchor="end">55,75% (160/287)</text>
-  <text x="1042" y="278" font-family="{MONO}" font-size="11.5" fill="{INK}" text-anchor="end">54,93% (184/335)</text>
-  <text x="1186" y="278" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{GREEN}" text-anchor="end">65,59% (265/404)</text>
+  <text x="898" y="278" font-family="{MONO}" font-size="11.5" fill="{INK}" text-anchor="end">60,28% (173/287)</text>
+  <text x="1042" y="278" font-family="{MONO}" font-size="11.5" fill="{INK}" text-anchor="end">60,30% (202/335)</text>
+  <text x="1186" y="278" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{GREEN}" text-anchor="end">67,82% (274/404)</text>
 
   <rect x="696" y="292" width="504" height="34" fill="{CARD_ALT}"/>
   <text x="710" y="314" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}">21–50 token</text>
-  <text x="898" y="314" font-family="{MONO}" font-size="11.5" fill="{MUTED}" text-anchor="end">39,78% (109/274)</text>
-  <text x="1042" y="314" font-family="{MONO}" font-size="11.5" fill="{MUTED}" text-anchor="end">38,07% (134/352)</text>
-  <text x="1186" y="314" font-family="{MONO}" font-size="11.5" fill="{MUTED}" text-anchor="end">39,77% (136/342)</text>
+  <text x="898" y="314" font-family="{MONO}" font-size="11.5" fill="{MUTED}" text-anchor="end">43,80% (120/274)</text>
+  <text x="1042" y="314" font-family="{MONO}" font-size="11.5" fill="{MUTED}" text-anchor="end">47,16% (166/352)</text>
+  <text x="1186" y="314" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{BLUE}" text-anchor="end">46,20% (158/342)</text>
 
   <rect x="696" y="328" width="504" height="34" fill="{RED_BG}"/>
   <text x="710" y="350" font-family="{FONT}" font-size="12" font-weight="700" fill="{RED}">&gt; 50 token</text>
-  <text x="898" y="350" font-family="{MONO}" font-size="11.5" fill="{RED}" text-anchor="end">4,00% (1/25)</text>
-  <text x="1042" y="350" font-family="{MONO}" font-size="11.5" fill="{RED}" text-anchor="end">5,13% (2/39)</text>
-  <text x="1186" y="350" font-family="{MONO}" font-size="11.5" fill="{RED}" text-anchor="end">9,09% (2/22)</text>
+  <text x="898" y="350" font-family="{MONO}" font-size="11.5" fill="{RED}" text-anchor="end">0,00% (0/25)</text>
+  <text x="1042" y="350" font-family="{MONO}" font-size="11.5" fill="{RED}" text-anchor="end">15,38% (6/39)</text>
+  <text x="1186" y="350" font-family="{MONO}" font-size="11.5" fill="{RED}" text-anchor="end">4,55% (1/22)</text>
 
-  <text x="696" y="382" font-family="{FONT}" font-size="11.5" fill="{INK}">• Nhóm 11–20 trên CROHME 2019 đạt <tspan font-weight="700" fill="{GREEN}">65,59%</tspan>, vượt CoMER (64,85%).</text>
+  <text x="696" y="382" font-family="{FONT}" font-size="11.5" fill="{INK}">• Trên CROHME 2019, PF 10k vượt CoMER ở cả 3 nhóm ≤10 (78,9%), 11–20 (67,8%) &amp; 21–50 (46,2%).</text>
 
   <!-- Bottom Card: Ablation + MNE (PosFormer.pdf) -->
   <rect x="56" y="410" width="1168" height="252" rx="10" fill="{CARD}" stroke="{RULE_LIGHT}" stroke-width="1.5"/>
@@ -1442,8 +1442,8 @@ s12_body = f"""
   <text x="1040" y="576" font-family="{FONT}" font-size="11.5" fill="{INK}">Vượt trội baseline!</text>
 
   <text x="80" y="622" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{INK}">Tổng kết đối chiếu:</text>
-  <text x="218" y="622" font-family="{FONT}" font-size="12.5" fill="{MUTED}">PosFormer có trần hiệu năng rất cao trên cấu trúc lồng sâu (N3 +10,04%), thực nghiệm 120 ep đã bắt kịp ở TER 2019 (8,18%) và ≤1 lỗi (78,57%).</text>
-  <text x="80" y="644" font-family="{FONT}" font-size="12" fill="{SOFT}">Khoảng cách ở chuỗi 21–50 token (38–40% vs 41–49% của CoMER) phản ánh rõ việc PosFormer mới giảm LR 1 lần và chưa có pha tinh chỉnh ở LR nhỏ.</text>
+  <text x="218" y="622" font-family="{FONT}" font-size="12.5" fill="{MUTED}">PosFormer 10k đạt đỉnh 61,55% TB (CROHME 2019: 64,47%, TER chỉ 6,41%, sát mức 64,97% của paper gốc).</text>
+  <text x="80" y="644" font-family="{FONT}" font-size="12" fill="{SOFT}">Khác biệt rõ nhất ở nhóm 21–50 token trên 2019 (46,20% vs 40,64% của CoMER 8k), khẳng định lợi thế của Position Forest + IAC.</text>
 """
 write_slide("19_results_posformer_deep.svg", slide_shell(19, TOTAL, "PHẦN 3 · KẾT QUẢ (3/4)", "Số liệu Chi tiết PosFormer, Ablation & Tập MNE", "Phân tích theo độ dài, TER, lỗi ngoặc, thời gian eval (detailed_results.json) và đối chiếu lý thuyết", s12_body))
 

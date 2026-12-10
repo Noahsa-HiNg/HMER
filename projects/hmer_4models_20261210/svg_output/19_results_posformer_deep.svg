@@ -7,9 +7,9 @@
   <text x="56" y="102" font-family="Arial" font-size="14" fill="#475569">Phân tích theo độ dài, TER, lỗi ngoặc, thời gian eval (detailed_results.json) và đối chiếu lý thuyết</text>
   <line x1="56" y1="118" x2="1224" y2="118" stroke="#E2E8F0" stroke-width="1.5"/>
 
-  <!-- Top Left: Detailed Metrics (results.json) -->
+  <!-- Top Left: Detailed Metrics (PosFormer 10k detailed_eval) -->
   <rect x="56" y="138" width="600" height="256" rx="10" fill="#FFFFFF" stroke="#2E5AA8" stroke-width="1.5"/>
-  <text x="80" y="168" font-family="Arial" font-size="11" font-weight="700" fill="#2E5AA8" letter-spacing="1.2">CHỈ SỐ POSFORMER BEAM=10 (results.json)</text>
+  <text x="80" y="168" font-family="Arial" font-size="11" font-weight="700" fill="#2E5AA8" letter-spacing="1.2">CHỈ SỐ POSFORMER 10K · AJS BEAM=10 (TB 61,55%)</text>
 
   <rect x="80" y="184" width="552" height="32" rx="4" fill="#2E5AA8"/>
   <text x="92" y="205" font-family="Arial" font-size="11.5" font-weight="700" fill="#FFFFFF">Tập (n)</text>
@@ -21,34 +21,34 @@
 
   <rect x="80" y="220" width="552" height="36" fill="#F1F5F9"/>
   <text x="92" y="243" font-family="Arial" font-size="12" font-weight="700" fill="#1E293B">2014 (986)</text>
-  <text x="242" y="243" font-family="Arial" font-size="11.5" fill="#1E293B" text-anchor="end">547</text>
-  <text x="330" y="243" font-family="Arial" font-size="11.5" font-weight="700" fill="#2E5AA8" text-anchor="end">55,48%</text>
-  <text x="425" y="243" font-family="Arial" font-size="11.5" fill="#475569" text-anchor="end">73,63%</text>
-  <text x="520" y="243" font-family="Arial" font-size="11.5" fill="#475569" text-anchor="end">80,63%</text>
-  <text x="615" y="243" font-family="Arial" font-size="11.5" fill="#475569" text-anchor="end">85,70%</text>
+  <text x="242" y="243" font-family="Arial" font-size="11.5" fill="#1E293B" text-anchor="end">590</text>
+  <text x="330" y="243" font-family="Arial" font-size="11.5" font-weight="700" fill="#2E5AA8" text-anchor="end">59,84%</text>
+  <text x="425" y="243" font-family="Arial" font-size="11.5" fill="#475569" text-anchor="end">75,86%</text>
+  <text x="520" y="243" font-family="Arial" font-size="11.5" fill="#475569" text-anchor="end">83,16%</text>
+  <text x="615" y="243" font-family="Arial" font-size="11.5" fill="#475569" text-anchor="end">88,84%</text>
 
   <rect x="80" y="258" width="552" height="36" fill="#FFFFFF"/>
   <text x="92" y="281" font-family="Arial" font-size="12" font-weight="700" fill="#1E293B">2016 (1.147)</text>
-  <text x="242" y="281" font-family="Arial" font-size="11.5" fill="#1E293B" text-anchor="end">656</text>
-  <text x="330" y="281" font-family="Arial" font-size="11.5" font-weight="700" fill="#2E5AA8" text-anchor="end">57,19%</text>
-  <text x="425" y="281" font-family="Arial" font-size="11.5" fill="#475569" text-anchor="end">74,72%</text>
-  <text x="520" y="281" font-family="Arial" font-size="11.5" fill="#475569" text-anchor="end">82,30%</text>
-  <text x="615" y="281" font-family="Arial" font-size="11.5" fill="#475569" text-anchor="end">86,84%</text>
+  <text x="242" y="281" font-family="Arial" font-size="11.5" fill="#1E293B" text-anchor="end">692</text>
+  <text x="330" y="281" font-family="Arial" font-size="11.5" font-weight="700" fill="#15803D" text-anchor="end">60,33%</text>
+  <text x="425" y="281" font-family="Arial" font-size="11.5" fill="#475569" text-anchor="end">77,07%</text>
+  <text x="520" y="281" font-family="Arial" font-size="11.5" fill="#475569" text-anchor="end">84,66%</text>
+  <text x="615" y="281" font-family="Arial" font-size="11.5" fill="#475569" text-anchor="end">89,89%</text>
 
-  <rect x="80" y="296" width="552" height="36" fill="#EFF6FF"/>
-  <text x="92" y="319" font-family="Arial" font-size="12" font-weight="700" fill="#2E5AA8">2019 (1.199)</text>
-  <text x="242" y="319" font-family="Arial" font-size="11.5" fill="#1E293B" text-anchor="end">733</text>
-  <text x="330" y="319" font-family="Arial" font-size="11.5" font-weight="700" fill="#2E5AA8" text-anchor="end">61,13%</text>
-  <text x="425" y="319" font-family="Arial" font-size="11.5" font-weight="700" fill="#15803D" text-anchor="end">78,48%</text>
-  <text x="520" y="319" font-family="Arial" font-size="11.5" font-weight="700" fill="#15803D" text-anchor="end">85,24%</text>
-  <text x="615" y="319" font-family="Arial" font-size="11.5" font-weight="700" fill="#15803D" text-anchor="end">89,24%</text>
+  <rect x="80" y="296" width="552" height="36" fill="#F0FDF4"/>
+  <text x="92" y="319" font-family="Arial" font-size="12" font-weight="700" fill="#15803D">2019 (1.199)</text>
+  <text x="242" y="319" font-family="Arial" font-size="11.5" fill="#1E293B" text-anchor="end">773</text>
+  <text x="330" y="319" font-family="Arial" font-size="11.5" font-weight="700" fill="#15803D" text-anchor="end">64,47%</text>
+  <text x="425" y="319" font-family="Arial" font-size="11.5" font-weight="700" fill="#15803D" text-anchor="end">80,48%</text>
+  <text x="520" y="319" font-family="Arial" font-size="11.5" font-weight="700" fill="#15803D" text-anchor="end">86,99%</text>
+  <text x="615" y="319" font-family="Arial" font-size="11.5" font-weight="700" fill="#15803D" text-anchor="end">90,24%</text>
 
-  <text x="80" y="356" font-family="Arial" font-size="12" fill="#1E293B">• <tspan font-weight="700" fill="#15803D">CROHME 2019:</tspan> ≤1 (78,48%), ≤2 (85,24%) &amp; ≤3 (89,24%) đều vượt CoMER.</text>
-  <text x="80" y="376" font-family="Arial" font-size="12" fill="#475569">• Train 180 epoch trên Modal A100 (bfloat16, KV-cache): ~1,6–2,0 phút/epoch.</text>
+  <text x="80" y="356" font-family="Arial" font-size="11.5" fill="#1E293B">• <tspan font-weight="700" fill="#15803D">TER giảm sâu:</tspan> 8,24% (2014) · 6,92% (2016) · 6,41% (2019); lỗi ngoặc: 2,67–3,75%.</text>
+  <text x="80" y="376" font-family="Arial" font-size="11.5" fill="#475569">• Train 240 ep 8k + 25 ep 10k trên Modal A100 (bf16, clip=1,0, 2 chiều AJS).</text>
 
-  <!-- Top Right: ExpRate by Length -->
+  <!-- Top Right: ExpRate by Length (PosFormer 10k) -->
   <rect x="672" y="138" width="552" height="256" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
-  <text x="696" y="168" font-family="Arial" font-size="11" font-weight="700" fill="#BF4520" letter-spacing="1.2">EXPRATE (%) THEO ĐỘ DÀI CHUỖI (detailed_results.json)</text>
+  <text x="696" y="168" font-family="Arial" font-size="11" font-weight="700" fill="#BF4520" letter-spacing="1.2">EXPRATE (%) POSFORMER 10K THEO ĐỘ DÀI CHUỖI</text>
 
   <rect x="696" y="184" width="504" height="32" rx="4" fill="#1E293B"/>
   <text x="710" y="205" font-family="Arial" font-size="11.5" font-weight="700" fill="#FFFFFF">Nhóm độ dài</text>
@@ -58,29 +58,29 @@
 
   <rect x="696" y="220" width="504" height="34" fill="#F1F5F9"/>
   <text x="710" y="242" font-family="Arial" font-size="12" font-weight="700" fill="#1E293B">≤ 10 token</text>
-  <text x="898" y="242" font-family="Arial" font-size="11.5" fill="#1E293B" text-anchor="end">71,50% (286/400)</text>
-  <text x="1042" y="242" font-family="Arial" font-size="11.5" fill="#1E293B" text-anchor="end">74,35% (313/421)</text>
-  <text x="1186" y="242" font-family="Arial" font-size="11.5" fill="#1E293B" text-anchor="end">76,10% (328/431)</text>
+  <text x="898" y="242" font-family="Arial" font-size="11.5" fill="#1E293B" text-anchor="end">74,25% (297/400)</text>
+  <text x="1042" y="242" font-family="Arial" font-size="11.5" fill="#1E293B" text-anchor="end">75,53% (318/421)</text>
+  <text x="1186" y="242" font-family="Arial" font-size="11.5" font-weight="700" fill="#15803D" text-anchor="end">78,89% (340/431)</text>
 
   <rect x="696" y="256" width="504" height="34" fill="#FFFFFF"/>
   <text x="710" y="278" font-family="Arial" font-size="12" font-weight="700" fill="#2E5AA8">11–20 token</text>
-  <text x="898" y="278" font-family="Arial" font-size="11.5" fill="#1E293B" text-anchor="end">55,75% (160/287)</text>
-  <text x="1042" y="278" font-family="Arial" font-size="11.5" fill="#1E293B" text-anchor="end">54,93% (184/335)</text>
-  <text x="1186" y="278" font-family="Arial" font-size="11.5" font-weight="700" fill="#15803D" text-anchor="end">65,59% (265/404)</text>
+  <text x="898" y="278" font-family="Arial" font-size="11.5" fill="#1E293B" text-anchor="end">60,28% (173/287)</text>
+  <text x="1042" y="278" font-family="Arial" font-size="11.5" fill="#1E293B" text-anchor="end">60,30% (202/335)</text>
+  <text x="1186" y="278" font-family="Arial" font-size="11.5" font-weight="700" fill="#15803D" text-anchor="end">67,82% (274/404)</text>
 
   <rect x="696" y="292" width="504" height="34" fill="#F1F5F9"/>
   <text x="710" y="314" font-family="Arial" font-size="12" font-weight="700" fill="#1E293B">21–50 token</text>
-  <text x="898" y="314" font-family="Arial" font-size="11.5" fill="#475569" text-anchor="end">39,78% (109/274)</text>
-  <text x="1042" y="314" font-family="Arial" font-size="11.5" fill="#475569" text-anchor="end">38,07% (134/352)</text>
-  <text x="1186" y="314" font-family="Arial" font-size="11.5" fill="#475569" text-anchor="end">39,77% (136/342)</text>
+  <text x="898" y="314" font-family="Arial" font-size="11.5" fill="#475569" text-anchor="end">43,80% (120/274)</text>
+  <text x="1042" y="314" font-family="Arial" font-size="11.5" fill="#475569" text-anchor="end">47,16% (166/352)</text>
+  <text x="1186" y="314" font-family="Arial" font-size="11.5" font-weight="700" fill="#2E5AA8" text-anchor="end">46,20% (158/342)</text>
 
   <rect x="696" y="328" width="504" height="34" fill="#FEF2F2"/>
   <text x="710" y="350" font-family="Arial" font-size="12" font-weight="700" fill="#B91C1C">&gt; 50 token</text>
-  <text x="898" y="350" font-family="Arial" font-size="11.5" fill="#B91C1C" text-anchor="end">4,00% (1/25)</text>
-  <text x="1042" y="350" font-family="Arial" font-size="11.5" fill="#B91C1C" text-anchor="end">5,13% (2/39)</text>
-  <text x="1186" y="350" font-family="Arial" font-size="11.5" fill="#B91C1C" text-anchor="end">9,09% (2/22)</text>
+  <text x="898" y="350" font-family="Arial" font-size="11.5" fill="#B91C1C" text-anchor="end">0,00% (0/25)</text>
+  <text x="1042" y="350" font-family="Arial" font-size="11.5" fill="#B91C1C" text-anchor="end">15,38% (6/39)</text>
+  <text x="1186" y="350" font-family="Arial" font-size="11.5" fill="#B91C1C" text-anchor="end">4,55% (1/22)</text>
 
-  <text x="696" y="382" font-family="Arial" font-size="11.5" fill="#1E293B">• Nhóm 11–20 trên CROHME 2019 đạt <tspan font-weight="700" fill="#15803D">65,59%</tspan>, vượt CoMER (64,85%).</text>
+  <text x="696" y="382" font-family="Arial" font-size="11.5" fill="#1E293B">• Trên CROHME 2019, PF 10k vượt CoMER ở cả 3 nhóm ≤10 (78,9%), 11–20 (67,8%) &amp; 21–50 (46,2%).</text>
 
   <!-- Bottom Card: Ablation + MNE (PosFormer.pdf) -->
   <rect x="56" y="410" width="1168" height="252" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
@@ -129,8 +129,8 @@
   <text x="1040" y="576" font-family="Arial" font-size="11.5" fill="#1E293B">Vượt trội baseline!</text>
 
   <text x="80" y="622" font-family="Arial" font-size="12.5" font-weight="700" fill="#1E293B">Tổng kết đối chiếu:</text>
-  <text x="218" y="622" font-family="Arial" font-size="12.5" fill="#475569">PosFormer có trần hiệu năng rất cao trên cấu trúc lồng sâu (N3 +10,04%), thực nghiệm 120 ep đã bắt kịp ở TER 2019 (8,18%) và ≤1 lỗi (78,57%).</text>
-  <text x="80" y="644" font-family="Arial" font-size="12" fill="#64748B">Khoảng cách ở chuỗi 21–50 token (38–40% vs 41–49% của CoMER) phản ánh rõ việc PosFormer mới giảm LR 1 lần và chưa có pha tinh chỉnh ở LR nhỏ.</text>
+  <text x="218" y="622" font-family="Arial" font-size="12.5" fill="#475569">PosFormer 10k đạt đỉnh 61,55% TB (CROHME 2019: 64,47%, TER chỉ 6,41%, sát mức 64,97% của paper gốc).</text>
+  <text x="80" y="644" font-family="Arial" font-size="12" fill="#64748B">Khác biệt rõ nhất ở nhóm 21–50 token trên 2019 (46,20% vs 40,64% của CoMER 8k), khẳng định lợi thế của Position Forest + IAC.</text>
 
   <line x1="56" y1="680" x2="1224" y2="680" stroke="#E2E8F0" stroke-width="1"/>
   <text x="56" y="702" font-family="Arial" font-size="11" fill="#64748B">HMER trên CROHME · So sánh thực nghiệm CoMER Fusion vs PosFormer</text>

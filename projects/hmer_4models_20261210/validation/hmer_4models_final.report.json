@@ -3,14 +3,14 @@
   "status": "passed-with-warnings",
   "output": {
     "path": "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_4models_20261210/exports/hmer_4models_final.pptx",
-    "bytes": 199613
+    "bytes": 199616
   },
   "source": {
     "svg_slide_count": 22,
     "layout_definition_count": 0,
     "fingerprint": {
       "algorithm": "sha256",
-      "digest": "3b04e1f8c2b15b9dcba433af2ddd90068782d117ad159559c481b65f324689a8",
+      "digest": "55f973602b9bfd9418d5991704b8a25f3638f250deff5d12c2321356a2af1ecf",
       "file_count": 22,
       "files": [
         {
@@ -47,7 +47,7 @@
         },
         {
           "file": "09_strengths_weaknesses.svg",
-          "sha256": "1917b5effeb6a745b67da5c761cde64076e6f9880e3591d4c4740f5906dfba5a"
+          "sha256": "bd34e6ba792592c574aebfd282c42d02026b63273a8405b12b828b9ec28c8836"
         },
         {
           "file": "10_sec2_intro.svg",
@@ -55,7 +55,7 @@
         },
         {
           "file": "11_train_split_and_pipeline.svg",
-          "sha256": "76afb408caa428035c396b71dd4b51f4c13c9282ca9e45fd2d49ba895fbcf3ed"
+          "sha256": "ff68039913db3e8d3cafc27b6709fb7b36b7f966fa275c125a279b3cca5f6ad8"
         },
         {
           "file": "12_chart_val_exprate.svg",
@@ -87,7 +87,7 @@
         },
         {
           "file": "19_results_posformer_deep.svg",
-          "sha256": "374210d8088813a898b20d3ef7ee48f00b6e5479809bf2cf360939660c46b1fe"
+          "sha256": "052e4d88df2b8225b9892bba12137d314f1386992cbbb77582aafba230365a93"
         },
         {
           "file": "20_comprehensive_comparison.svg",
@@ -137,7 +137,7 @@
     "source_match": "passed",
     "source_fingerprint": {
       "algorithm": "sha256",
-      "digest": "3b04e1f8c2b15b9dcba433af2ddd90068782d117ad159559c481b65f324689a8",
+      "digest": "55f973602b9bfd9418d5991704b8a25f3638f250deff5d12c2321356a2af1ecf",
       "file_count": 22,
       "files": [
         {
@@ -174,7 +174,7 @@
         },
         {
           "file": "09_strengths_weaknesses.svg",
-          "sha256": "1917b5effeb6a745b67da5c761cde64076e6f9880e3591d4c4740f5906dfba5a"
+          "sha256": "bd34e6ba792592c574aebfd282c42d02026b63273a8405b12b828b9ec28c8836"
         },
         {
           "file": "10_sec2_intro.svg",
@@ -182,7 +182,7 @@
         },
         {
           "file": "11_train_split_and_pipeline.svg",
-          "sha256": "76afb408caa428035c396b71dd4b51f4c13c9282ca9e45fd2d49ba895fbcf3ed"
+          "sha256": "ff68039913db3e8d3cafc27b6709fb7b36b7f966fa275c125a279b3cca5f6ad8"
         },
         {
           "file": "12_chart_val_exprate.svg",
@@ -214,7 +214,7 @@
         },
         {
           "file": "19_results_posformer_deep.svg",
-          "sha256": "374210d8088813a898b20d3ef7ee48f00b6e5479809bf2cf360939660c46b1fe"
+          "sha256": "052e4d88df2b8225b9892bba12137d314f1386992cbbb77582aafba230365a93"
         },
         {
           "file": "20_comprehensive_comparison.svg",
