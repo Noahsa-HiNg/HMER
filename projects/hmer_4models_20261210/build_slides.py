@@ -700,16 +700,24 @@ s07_body = f"""
 write_slide("07_strengths_weaknesses.svg", slide_shell(7, TOTAL, "06 · ĐIỂM MẠNH & ĐIỂM YẾU", "Phân tích Điểm mạnh & Điểm yếu hai mô hình", "Đối chiếu ưu thế thiết kế lý thuyết và các hạn chế phát sinh trong quá trình huấn luyện thực tế", s07_body))
 
 # ==============================================================================
-# SLIDE 08: LINE CHART 1 - VAL EXPRATE BY EPOCH
+# SLIDE 08: LINE CHART 1 - VAL EXPRATE BY EPOCH (EXTENDED 8K -> 10K)
 # ==============================================================================
-def sx_ep(ep, max_ep=245):
+def sx_ep(ep, max_ep=270):
     return round(120 + (ep / max_ep) * 1020, 1)
 
 def sy_pct(val, max_v=70.0):
     return round(535 - (val / max_v) * 360, 1)
 
 c_val_pts = " ".join(f"{sx_ep(e)},{sy_pct(v)}" for e, v in data["comer_val"])
+c10_val_pts = " ".join(
+    f"{sx_ep(e)},{sy_pct(v)}"
+    for e, v in ([data["comer_val"][-1]] + data["comer10_val"])
+)
 p_val_pts = " ".join(f"{sx_ep(e)},{sy_pct(v)}" for e, v in data["pf8_val"])
+p10_val_pts = " ".join(
+    f"{sx_ep(e)},{sy_pct(v)}"
+    for e, v in ([data["pf8_val"][-1]] + data["pf10_val"])
+)
 
 y_grids_8 = "".join(
     f'<line x1="120" y1="{sy_pct(v)}" x2="1140" y2="{sy_pct(v)}" stroke="{RULE_LIGHT}" stroke-width="1"/>'
@@ -719,12 +727,15 @@ y_grids_8 = "".join(
 x_ticks_8 = "".join(
     f'<line x1="{sx_ep(e)}" y1="535" x2="{sx_ep(e)}" y2="541" stroke="{MUTED}" stroke-width="1"/>'
     f'<text x="{sx_ep(e)}" y="558" font-family="{MONO}" font-size="11" fill="{MUTED}" text-anchor="middle">ep {e}</text>'
-    for e in [0, 40, 80, 120, 160, 200, 240]
+    for e in [0, 40, 80, 120, 160, 200, 240, 265]
 )
 
 s08_body = f"""
   <rect x="56" y="136" width="1168" height="464" rx="10" fill="{CARD}" stroke="{RULE_LIGHT}" stroke-width="1.5"/>
-  <text x="120" y="162" font-family="{MONO}" font-size="11" font-weight="700" fill="{MUTED}">VAL EXPRATE (%) TRÊN CROHME 2014 THEO EPOCH (COMER 8K vs POSFORMER 8K)</text>
+  <text x="120" y="162" font-family="{MONO}" font-size="11" font-weight="700" fill="{MUTED}">VAL EXPRATE (%) TRÊN CROHME 2014 THEO EPOCH — CHUỖI KÉO DÀI 8K → 10K FINE-TUNE</text>
+
+  <rect x="{sx_ep(161.5)}" y="175" width="{round(sx_ep(176)-sx_ep(161.5), 1)}" height="360" fill="{ACCENT_BG}" opacity="0.7"/>
+  <rect x="{sx_ep(240.5)}" y="175" width="{round(sx_ep(265)-sx_ep(240.5), 1)}" height="360" fill="{BLUE_BG}" opacity="0.85"/>
 
   {y_grids_8}
   <line x1="120" y1="535" x2="1140" y2="535" stroke="{MUTED}" stroke-width="1.5"/>
@@ -732,107 +743,178 @@ s08_body = f"""
   <text x="108" y="539" font-family="{MONO}" font-size="11" fill="{MUTED}" text-anchor="end">0%</text>
   {x_ticks_8}
 
-  <line x1="{sx_ep(179)}" y1="175" x2="{sx_ep(179)}" y2="535" stroke="{BLUE}" stroke-width="1.2" stroke-dasharray="5,4"/>
-  <rect x="{sx_ep(179)-168}" y="182" width="162" height="22" rx="4" fill="{BLUE_BG}"/>
-  <text x="{sx_ep(179)-8}" y="197" font-family="{MONO}" font-size="10.5" font-weight="700" fill="{BLUE}" text-anchor="end">PF LR → 0.02 (ep 179)</text>
+  <line x1="{sx_ep(161.5)}" y1="175" x2="{sx_ep(161.5)}" y2="535" stroke="{ACCENT}" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <rect x="{sx_ep(161.5)+4}" y="276" width="112" height="20" rx="4" fill="{ACCENT_BG}"/>
+  <text x="{sx_ep(161.5)+10}" y="290" font-family="{MONO}" font-size="10" font-weight="700" fill="{ACCENT}">CoMER 10k FT</text>
 
-  <line x1="{sx_ep(209)}" y1="175" x2="{sx_ep(209)}" y2="535" stroke="{BLUE}" stroke-width="1.2" stroke-dasharray="3,4" opacity="0.8"/>
-  <rect x="{sx_ep(209)+6}" y="238" width="144" height="22" rx="4" fill="{BLUE_BG}"/>
-  <text x="{sx_ep(209)+12}" y="253" font-family="{MONO}" font-size="10.5" font-weight="700" fill="{BLUE}">PF → 0.005 (ep 209)</text>
+  <line x1="{sx_ep(240.5)}" y1="175" x2="{sx_ep(240.5)}" y2="535" stroke="{BLUE}" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <rect x="{sx_ep(240.5)+4}" y="276" width="90" height="20" rx="4" fill="{BLUE_BG}"/>
+  <text x="{sx_ep(240.5)+10}" y="290" font-family="{MONO}" font-size="10" font-weight="700" fill="{BLUE}">PF 10k FT</text>
 
-  <line x1="{sx_ep(110)}" y1="175" x2="{sx_ep(110)}" y2="535" stroke="{ACCENT}" stroke-width="1.2" stroke-dasharray="5,4"/>
-  <rect x="{sx_ep(110)-202}" y="182" width="196" height="22" rx="4" fill="{ACCENT_BG}"/>
-  <text x="{sx_ep(110)-10}" y="197" font-family="{MONO}" font-size="10.5" font-weight="700" fill="{ACCENT}" text-anchor="end">CoMER LR → 0.02 (ep 110)</text>
+  <line x1="{sx_ep(179)}" y1="175" x2="{sx_ep(179)}" y2="535" stroke="{BLUE}" stroke-width="1.1" stroke-dasharray="5,4"/>
+  <rect x="{sx_ep(179)-158}" y="182" width="152" height="20" rx="4" fill="{BLUE_BG}"/>
+  <text x="{sx_ep(179)-8}" y="196" font-family="{MONO}" font-size="10" font-weight="700" fill="{BLUE}" text-anchor="end">PF LR → 0.02 (ep 179)</text>
 
-  <line x1="{sx_ep(144)}" y1="175" x2="{sx_ep(144)}" y2="535" stroke="{ACCENT}" stroke-width="1.2" stroke-dasharray="3,4" opacity="0.75"/>
-  <rect x="{sx_ep(144)+6}" y="210" width="144" height="22" rx="4" fill="{ACCENT_BG}"/>
-  <text x="{sx_ep(144)+12}" y="225" font-family="{MONO}" font-size="10.5" font-weight="700" fill="{ACCENT}">LR → 0.005 (ep 144)</text>
+  <line x1="{sx_ep(209)}" y1="175" x2="{sx_ep(209)}" y2="535" stroke="{BLUE}" stroke-width="1.1" stroke-dasharray="3,4" opacity="0.8"/>
+  <rect x="{sx_ep(209)-158}" y="210" width="152" height="20" rx="4" fill="{BLUE_BG}"/>
+  <text x="{sx_ep(209)-8}" y="224" font-family="{MONO}" font-size="10" font-weight="700" fill="{BLUE}" text-anchor="end">PF → 0.005 (ep 209)</text>
+
+  <line x1="{sx_ep(110)}" y1="175" x2="{sx_ep(110)}" y2="535" stroke="{ACCENT}" stroke-width="1.1" stroke-dasharray="5,4"/>
+  <rect x="{sx_ep(110)-186}" y="182" width="180" height="20" rx="4" fill="{ACCENT_BG}"/>
+  <text x="{sx_ep(110)-8}" y="196" font-family="{MONO}" font-size="10" font-weight="700" fill="{ACCENT}" text-anchor="end">CoMER LR → 0.02 (ep 110)</text>
 
   <polyline points="{p_val_pts}" fill="none" stroke="{BLUE}" stroke-width="2.0" stroke-linejoin="round"/>
-  <polyline points="{c_val_pts}" fill="none" stroke="{ACCENT}" stroke-width="2.6" stroke-linejoin="round"/>
+  <polyline points="{p10_val_pts}" fill="none" stroke="#1D4ED8" stroke-width="2.6" stroke-dasharray="5,3" stroke-linejoin="round"/>
+  <polyline points="{c_val_pts}" fill="none" stroke="{ACCENT}" stroke-width="2.4" stroke-linejoin="round"/>
+  <polyline points="{c10_val_pts}" fill="none" stroke="#9A3412" stroke-width="2.6" stroke-dasharray="5,3" stroke-linejoin="round"/>
 
-  <circle cx="{sx_ep(121)}" cy="{sy_pct(61.46)}" r="5.5" fill="{ACCENT}" stroke="#FFFFFF" stroke-width="2"/>
-  <rect x="{sx_ep(121)-72}" y="{sy_pct(61.46)-32}" width="144" height="22" rx="4" fill="{ACCENT}"/>
-  <text x="{sx_ep(121)}" y="{sy_pct(61.46)-17}" font-family="{MONO}" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">61,46% (ep 121)</text>
+  <circle cx="{sx_ep(121)}" cy="{sy_pct(61.46)}" r="5" fill="{ACCENT}" stroke="#FFFFFF" stroke-width="2"/>
+  <rect x="{sx_ep(121)-68}" y="{sy_pct(61.46)-30}" width="136" height="20" rx="4" fill="{ACCENT}"/>
+  <text x="{sx_ep(121)}" y="{sy_pct(61.46)-16}" font-family="{MONO}" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">61,46% (ep 121)</text>
 
-  <circle cx="{sx_ep(228)}" cy="{sy_pct(59.43)}" r="5.5" fill="{BLUE}" stroke="#FFFFFF" stroke-width="2"/>
-  <rect x="{sx_ep(228)-72}" y="{sy_pct(59.43)-32}" width="144" height="22" rx="4" fill="{BLUE}"/>
-  <text x="{sx_ep(228)}" y="{sy_pct(59.43)-17}" font-family="{MONO}" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">59,43% (ep 228)</text>
+  <circle cx="{sx_ep(228)}" cy="{sy_pct(59.43)}" r="5" fill="{BLUE}" stroke="#FFFFFF" stroke-width="2"/>
+  <rect x="{sx_ep(228)-68}" y="{sy_pct(59.43)-30}" width="136" height="20" rx="4" fill="{BLUE}"/>
+  <text x="{sx_ep(228)}" y="{sy_pct(59.43)-16}" font-family="{MONO}" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">59,43% (ep 228)</text>
+
+  <circle cx="{sx_ep(265)}" cy="{sy_pct(58.62)}" r="4.5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="{sx_ep(265)+6}" y="{sy_pct(58.62)+4}" font-family="{MONO}" font-size="10" font-weight="700" fill="#1D4ED8">58,62%</text>
 
   <line x1="120" y1="572" x2="1140" y2="572" stroke="{RULE_LIGHT}" stroke-width="1"/>
-  <rect x="120" y="580" width="18" height="9" rx="2" fill="{ACCENT}"/>
-  <text x="146" y="589" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}">CoMER 8k (AJS beam=10, 161 epoch)</text>
-  <rect x="460" y="580" width="18" height="9" rx="2" fill="{BLUE}"/>
-  <text x="486" y="589" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}">PosFormer 8k (Greedy val, 240 epoch → Test AJS 59,94% / 63,39%)</text>
+  <rect x="120" y="580" width="16" height="8" rx="2" fill="{ACCENT}"/>
+  <text x="142" y="588" font-family="{FONT}" font-size="11.5" font-weight="700" fill="{INK}">CoMER 8k (0–161)</text>
+  <rect x="300" y="580" width="16" height="8" rx="2" fill="#9A3412"/>
+  <text x="322" y="588" font-family="{FONT}" font-size="11.5" font-weight="700" fill="{INK}">CoMER 10k FT (162–176)</text>
+  <rect x="515" y="580" width="16" height="8" rx="2" fill="{BLUE}"/>
+  <text x="537" y="588" font-family="{FONT}" font-size="11.5" font-weight="700" fill="{INK}">PosFormer 8k (1–240)</text>
+  <rect x="720" y="580" width="16" height="8" rx="2" fill="#1D4ED8"/>
+  <text x="742" y="588" font-family="{FONT}" font-size="11.5" font-weight="700" fill="{INK}">PosFormer 10k FT (241–265 → Test 2019: 64,47%)</text>
 
   <rect x="56" y="612" width="572" height="54" rx="8" fill="{ACCENT_BG}" stroke="{ACCENT}" stroke-width="1"/>
-  <text x="76" y="635" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{ACCENT}">Bước ngoặt giảm LR ở CoMER (ep 110):</text>
-  <text x="76" y="654" font-family="{FONT}" font-size="12" fill="{INK}">ExpRate nhảy +8,2% (51,83% → 60,04% ở ep 111) và dao động thu hẹp từ ±5% còn ±1%.</text>
+  <text x="76" y="635" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{ACCENT}">CoMER 8k → 10k (ep 0–161 → 162–176):</text>
+  <text x="76" y="654" font-family="{FONT}" font-size="12" fill="{INK}">8k đạt đỉnh 61,46% ở ep 121; FT 10k thêm 15 ep giúp CROHME 2019 tăng +1,42% (62,80%).</text>
 
   <rect x="652" y="612" width="572" height="54" rx="8" fill="{BLUE_BG}" stroke="{BLUE}" stroke-width="1"/>
-  <text x="672" y="635" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{BLUE}">PosFormer 8k bứt phá sau 2 nhịp LR (ep 179 &amp; 209):</text>
-  <text x="672" y="654" font-family="{FONT}" font-size="12" fill="{INK}">Val greedy vọt từ 47,97% → 52,13% → 59,43% tại ep 228 (tăng +3,85% so với v2).</text>
+  <text x="672" y="635" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{BLUE}">PosFormer 8k → 10k (ep 1–240 → 241–265):</text>
+  <text x="672" y="654" font-family="{FONT}" font-size="12" fill="{INK}">Val greedy đạt 59,43% (8k) và 58,62% (10k FT); Test AJS đạt kỷ lục 64,47% (2019).</text>
 """
-write_slide("08_chart_val_exprate.svg", slide_shell(8, TOTAL, "07 · DIỄN BIẾN HUẤN LUYỆN (1/2)", "Biểu đồ Validation ExpRate (%) theo Epoch", "So sánh đường cong hội tụ trên CROHME 2014 và tác động của các mốc giảm Learning Rate", s08_body))
+write_slide("08_chart_val_exprate.svg", slide_shell(8, TOTAL, "07 · DIỄN BIẾN HUẤN LUYỆN (1/2)", "Biểu đồ Validation ExpRate (%) theo Epoch (8k → 10k)", "Chuỗi kéo dài liên tục từ giai đoạn huấn luyện 8k sang fine-tune 10k mẫu trên CROHME 2014", s08_body))
 
 # ==============================================================================
-# SLIDE 09: LINE CHART 2 - TRAIN LOSS BY EPOCH
+# SLIDE 09: LINE CHART 2 - TRAIN LOSS, LOSS_REC, LOSS_POS (EXTENDED 8K -> 10K)
 # ==============================================================================
-def sy_loss(val, max_l=4.8):
-    v = min(val, max_l)
-    return round(535 - (v / max_l) * 360, 1)
+def mini_panel(px, py, pw, ph, title, max_v, y_ticks, series_list, ft_bands, footer_note):
+    # Inner plot box
+    ix, iy = px + 46, py + 40
+    iw, ih = pw - 64, ph - 82
+    def mx(ep):
+        return round(ix + (ep / 270.0) * iw, 1)
+    def my(val):
+        v = max(0.0, min(val, max_v))
+        return round(iy + ih - (v / max_v) * ih, 1)
 
-y_grids_9 = "".join(
-    f'<line x1="120" y1="{sy_loss(v)}" x2="1140" y2="{sy_loss(v)}" stroke="{RULE_LIGHT}" stroke-width="1"/>'
-    f'<text x="108" y="{sy_loss(v)+4}" font-family="{MONO}" font-size="11" fill="{MUTED}" text-anchor="end">{v:.1f}</text>'
-    for v in [1.0, 2.0, 3.0, 4.0]
+    bands_svg = "".join(
+        f'<rect x="{mx(a)}" y="{iy}" width="{round(mx(b)-mx(a), 1)}" height="{ih}" fill="{bg}" opacity="0.85"/>'
+        f'<line x1="{mx(a)}" y1="{iy}" x2="{mx(a)}" y2="{iy+ih}" stroke="{col}" stroke-width="1" stroke-dasharray="3,3"/>'
+        for a, b, bg, col in ft_bands
+    )
+    y_svg = "".join(
+        f'<line x1="{ix}" y1="{my(v)}" x2="{ix+iw}" y2="{my(v)}" stroke="{RULE_LIGHT}" stroke-width="1"/>'
+        f'<text x="{ix-6}" y="{my(v)+4}" font-family="{MONO}" font-size="10" fill="{MUTED}" text-anchor="end">{v:.1f}</text>'
+        for v in y_ticks
+    )
+    x_svg = "".join(
+        f'<line x1="{mx(e)}" y1="{iy+ih}" x2="{mx(e)}" y2="{iy+ih+4}" stroke="{MUTED}" stroke-width="1"/>'
+        f'<text x="{mx(e)}" y="{iy+ih+16}" font-family="{MONO}" font-size="9.5" fill="{MUTED}" text-anchor="middle">{e}</text>'
+        for e in [0, 80, 160, 240, 265]
+    )
+    lines_svg = ""
+    for pts, col, w, dash, end_lbl in series_list:
+        pt_str = " ".join(f"{mx(e)},{my(v)}" for e, v in pts)
+        dash_attr = f' stroke-dasharray="{dash}"' if dash else ""
+        lines_svg += f'<polyline points="{pt_str}" fill="none" stroke="{col}" stroke-width="{w}"{dash_attr} stroke-linejoin="round"/>'
+        if end_lbl:
+            le, lv = pts[-1]
+            lines_svg += f'<circle cx="{mx(le)}" cy="{my(lv)}" r="3.5" fill="{col}" stroke="#FFFFFF" stroke-width="1.2"/>'
+
+    return f"""
+  <rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="10" fill="{CARD}" stroke="{RULE_LIGHT}" stroke-width="1.5"/>
+  <text x="{px+16}" y="{py+24}" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{INK}">{esc(title)}</text>
+  {bands_svg}
+  {y_svg}
+  <line x1="{ix}" y1="{iy+ih}" x2="{ix+iw}" y2="{iy+ih}" stroke="{MUTED}" stroke-width="1.2"/>
+  <line x1="{ix}" y1="{iy}" x2="{ix}" y2="{iy+ih}" stroke="{MUTED}" stroke-width="1.2"/>
+  <text x="{ix-6}" y="{iy+ih+4}" font-family="{MONO}" font-size="10" fill="{MUTED}" text-anchor="end">0.0</text>
+  {x_svg}
+  {lines_svg}
+  <text x="{px+16}" y="{py+ph-12}" font-family="{FONT}" font-size="10.5" fill="{MUTED}">{esc(footer_note)}</text>
+"""
+
+p_total = mini_panel(
+    56, 136, 376, 424,
+    "1. TỔNG LOSS (loss)",
+    5.2, [1.0, 2.0, 3.0, 4.0, 5.0],
+    [
+        (data["pf8_loss"], BLUE, 2.0, "", False),
+        ([data["pf8_loss"][-1]] + data["pf10_loss"], "#1D4ED8", 2.2, "4,2", True),
+        (data["comer_loss"], ACCENT, 2.0, "", False),
+        ([data["comer_loss"][-1]] + data["comer10_loss"], "#9A3412", 2.2, "4,2", True),
+    ],
+    [(161.5, 176, ACCENT_BG, ACCENT), (240.5, 265, BLUE_BG, BLUE)],
+    "CoMER: 0,015 → 0,103 (10k) | PF: 0,054 → 0,215 (10k)"
 )
 
-c_loss_pts = " ".join(f"{sx_ep(e)},{sy_loss(v)}" for e, v in data["comer_loss"])
-p_loss_pts = " ".join(f"{sx_ep(e)},{sy_loss(v)}" for e, v in data["pf8_loss"])
-p_rec_pts = " ".join(f"{sx_ep(e)},{sy_loss(v)}" for e, v in data["pf8_rec"])
-p_pos_pts = " ".join(f"{sx_ep(e)},{sy_loss(v)}" for e, v in data["pf8_pos"])
+p_rec = mini_panel(
+    452, 136, 376, 424,
+    "2. NHÁNH NHẬN DẠNG (loss_rec)",
+    3.8, [1.0, 2.0, 3.0],
+    [
+        (data["pf8_rec"], SAGE, 2.0, "", False),
+        ([data["pf8_rec"][-1]] + data["pf10_rec"], "#3F6212", 2.2, "4,2", True),
+        (data["comer_loss"], ACCENT, 1.8, "", False),
+        ([data["comer_loss"][-1]] + data["comer10_loss"], "#9A3412", 2.0, "4,2", True),
+    ],
+    [(161.5, 176, ACCENT_BG, ACCENT), (240.5, 265, BLUE_BG, BLUE)],
+    "PF loss_rec: 3,63 → 0,023 (ep 240) → 0,137 (ep 265)"
+)
+
+p_pos = mini_panel(
+    848, 136, 376, 424,
+    "3. NHÁNH VỊ TRÍ (loss_pos)",
+    1.8, [0.5, 1.0, 1.5],
+    [
+        (data["pf8_pos"], MUSTARD, 2.2, "", False),
+        ([data["pf8_pos"][-1]] + data["pf10_pos"], "#92400E", 2.4, "4,2", True),
+    ],
+    [(240.5, 265, BLUE_BG, BLUE)],
+    "PF loss_pos: 1,61 → 0,031 (ep 240) → 0,077 (ep 265)"
+)
 
 s09_body = f"""
-  <rect x="56" y="136" width="1168" height="464" rx="10" fill="{CARD}" stroke="{RULE_LIGHT}" stroke-width="1.5"/>
-  <text x="120" y="162" font-family="{MONO}" font-size="11" font-weight="700" fill="{MUTED}">TRAIN LOSS THEO EPOCH — COMER 8K vs POSFORMER 8K (TỔNG &amp; TÁCH NHÁNH LOSS_REC / LOSS_POS)</text>
+  {p_total}
+  {p_rec}
+  {p_pos}
 
-  {y_grids_9}
-  <line x1="120" y1="535" x2="1140" y2="535" stroke="{MUTED}" stroke-width="1.5"/>
-  <line x1="120" y1="175" x2="120" y2="535" stroke="{MUTED}" stroke-width="1.5"/>
-  <text x="108" y="539" font-family="{MONO}" font-size="11" fill="{MUTED}" text-anchor="end">0.0</text>
-  {x_ticks_8}
-
-  <polyline points="{p_loss_pts}" fill="none" stroke="{BLUE}" stroke-width="2.2" stroke-linejoin="round"/>
-  <polyline points="{p_rec_pts}" fill="none" stroke="{SAGE}" stroke-width="1.8" stroke-dasharray="6,3" stroke-linejoin="round"/>
-  <polyline points="{p_pos_pts}" fill="none" stroke="{MUSTARD}" stroke-width="1.8" stroke-dasharray="3,2" stroke-linejoin="round"/>
-  <polyline points="{c_loss_pts}" fill="none" stroke="{ACCENT}" stroke-width="2.4" stroke-linejoin="round"/>
-
-  <circle cx="{sx_ep(161)}" cy="{sy_loss(0.015)}" r="4.5" fill="{ACCENT}" stroke="#FFFFFF" stroke-width="1.5"/>
-  <text x="{sx_ep(161)+8}" y="{sy_loss(0.015)-4}" font-family="{MONO}" font-size="11" font-weight="700" fill="{ACCENT}">0.015</text>
-
-  <circle cx="{sx_ep(240)}" cy="{sy_loss(0.054)}" r="4.5" fill="{BLUE}" stroke="#FFFFFF" stroke-width="1.5"/>
-  <text x="{sx_ep(240)-42}" y="{sy_loss(0.054)-8}" font-family="{MONO}" font-size="11" font-weight="700" fill="{BLUE}">0.054</text>
-
-  <line x1="120" y1="572" x2="1140" y2="572" stroke="{RULE_LIGHT}" stroke-width="1"/>
-  <rect x="120" y="580" width="18" height="9" rx="2" fill="{ACCENT}"/>
-  <text x="146" y="589" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}">CoMER 8k train_loss (cuối: 0,015)</text>
-  <rect x="380" y="580" width="18" height="9" rx="2" fill="{BLUE}"/>
-  <text x="406" y="589" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}">PosFormer 8k loss tổng (0,054)</text>
-  <rect x="640" y="580" width="18" height="9" rx="2" fill="{SAGE}"/>
-  <text x="666" y="589" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}">PF loss_rec (0,023)</text>
-  <rect x="860" y="580" width="18" height="9" rx="2" fill="{MUSTARD}"/>
-  <text x="886" y="589" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}">PF loss_pos (0,031)</text>
+  <rect x="56" y="572" width="1168" height="28" rx="6" fill="{CARD}" stroke="{RULE_LIGHT}" stroke-width="1"/>
+  <rect x="76" y="582" width="14" height="8" rx="2" fill="{ACCENT}"/>
+  <text x="96" y="590" font-family="{FONT}" font-size="11" font-weight="700" fill="{INK}">CoMER 8k → 10k FT (nét đứt)</text>
+  <rect x="290" y="582" width="14" height="8" rx="2" fill="{BLUE}"/>
+  <text x="310" y="590" font-family="{FONT}" font-size="11" font-weight="700" fill="{INK}">PF loss tổng 8k → 10k</text>
+  <rect x="490" y="582" width="14" height="8" rx="2" fill="{SAGE}"/>
+  <text x="510" y="590" font-family="{FONT}" font-size="11" font-weight="700" fill="{INK}">PF loss_rec 8k → 10k</text>
+  <rect x="690" y="582" width="14" height="8" rx="2" fill="{MUSTARD}"/>
+  <text x="710" y="590" font-family="{FONT}" font-size="11" font-weight="700" fill="{INK}">PF loss_pos 8k → 10k</text>
+  <rect x="895" y="582" width="14" height="8" rx="2" fill="{BLUE_BG}" stroke="{BLUE}" stroke-width="1"/>
+  <text x="915" y="590" font-family="{FONT}" font-size="11" fill="{MUTED}">Vùng tô màu: Giai đoạn Fine-tune 10k</text>
 
   <rect x="56" y="612" width="572" height="54" rx="8" fill="{CARD_ALT}" stroke="{RULE}" stroke-width="1"/>
-  <text x="76" y="635" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{INK}">Hội tụ song song của Position Forest (240 ep):</text>
-  <text x="76" y="654" font-family="{FONT}" font-size="12" fill="{MUTED}">loss_pos giảm đều từ 1,608 (ep 1) → 0,031 (ep 240); loss_rec xuống tới 0,023.</text>
+  <text x="76" y="635" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{INK}">Diễn biến khi chuyển sang 10k mẫu (ep 162 &amp; ep 241):</text>
+  <text x="76" y="654" font-family="{FONT}" font-size="12" fill="{MUTED}">Loss tăng nhẹ đầu pha FT do thêm 1.145 mẫu ký hiệu hiếm, sau đó hội tụ lại nhanh sau 15–25 ep.</text>
 
   <rect x="652" y="612" width="572" height="54" rx="8" fill="{ACCENT_BG}" stroke="{ACCENT}" stroke-width="1"/>
-  <text x="672" y="635" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{ACCENT}">Vai trò sống còn của clip_grad=1.0 ở PosFormer:</text>
-  <text x="672" y="654" font-family="{FONT}" font-size="12" fill="{INK}">Khi bỏ clip_grad, loss L_rec+L_pos kẹt ở 5,89; giữ clip=1.0 giúp hội tụ sâu về 0,054.</text>
+  <text x="672" y="635" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{ACCENT}">Vai trò sống còn của clip_grad=1.0 trên loss_rec &amp; loss_pos:</text>
+  <text x="672" y="654" font-family="{FONT}" font-size="12" fill="{INK}">Giữ clip=1.0 giúp cả hai nhánh giảm sâu (rec: 0,023; pos: 0,031) thay vì kẹt ở 5,89.</text>
 """
-write_slide("09_chart_train_loss.svg", slide_shell(9, TOTAL, "08 · DIỄN BIẾN HUẤN LUYỆN (2/2)", "Biểu đồ Train Loss theo Epoch & Tách nhánh PosFormer", "Theo dõi tốc độ giảm loss tổng và sự hội tụ đồng thời của nhánh nhận dạng (loss_rec) và vị trí (loss_pos)", s09_body))
+write_slide("09_chart_train_loss.svg", slide_shell(9, TOTAL, "08 · DIỄN BIẾN HUẤN LUYỆN (2/2)", "Biểu đồ Train Loss, Loss_rec & Loss_pos theo Epoch (8k → 10k)", "Chuỗi kéo dài 8k → 10k mẫu tách riêng 3 thành phần: tổng loss, nhánh nhận dạng (loss_rec) và nhánh vị trí (loss_pos)", s09_body))
 
 # ==============================================================================
 # SLIDE 10: BAR CHART - CROHME RESULTS

@@ -1,53 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="vi" font-family="Arial">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="vi">
 
-  <rect width="1280" height="720" fill="#F8FAFC" />
-  <rect x="0" y="0" width="1280" height="5" fill="#BF4520" />
-  <text x="56" y="42" font-size="11" font-weight="700" fill="#BF4520" letter-spacing="1.5">13 · KẾT LUẬN &amp; ĐỀ XUẤT</text>
-  <text x="56" y="76" font-size="28" font-weight="700" fill="#1E293B">Tổng kết Thực nghiệm 4 Mô hình &amp; Hướng Cải tiến</text>
-  <text x="56" y="102" font-size="14" fill="#475569">PosFormer 10k dẫn đầu (61,55% TB) — lộ trình tối ưu hóa tiếp theo cho HMER</text>
-  <line x1="56" y1="118" x2="1224" y2="118" stroke="#E2E8F0" stroke-width="1.5" />
+  <rect width="1280" height="720" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="1280" height="5" fill="#BF4520"/>
+  <text x="56" y="42" font-family="Arial" font-size="11" font-weight="700" fill="#BF4520" letter-spacing="1.5">13 · KẾT LUẬN &amp; ĐỀ XUẤT</text>
+  <text x="56" y="76" font-family="Arial" font-size="28" font-weight="700" fill="#1E293B">Tổng kết Thực nghiệm 4 Mô hình &amp; Hướng Cải tiến</text>
+  <text x="56" y="102" font-family="Arial" font-size="14" fill="#475569">PosFormer 10k dẫn đầu (61,55% TB) — lộ trình tối ưu hóa tiếp theo cho HMER</text>
+  <line x1="56" y1="118" x2="1224" y2="118" stroke="#E2E8F0" stroke-width="1.5"/>
 
-  <rect x="56" y="138" width="1168" height="122" rx="10" fill="#1E293B" />
-  <text x="84" y="170" font-size="11" font-weight="700" fill="#FDBA74" letter-spacing="1.2">KẾT LUẬN CHÍNH</text>
-  <text x="84" y="200" font-size="15.5" font-weight="700" fill="#FFFFFF">1. PosFormer 8k (61,05%) vượt CoMER 8k (60,74%) sau khi đồng bộ AJS 2 chiều, 113 vocab, AreaBatch &amp; 240 ep.</text>
-  <text x="84" y="226" font-size="15.5" font-weight="700" fill="#FFFFFF">2. Bổ sung 10k giúp PosFormer 10k đạt đỉnh 61,55% TB (CROHME 2016: 60,33% · 2019: 64,47%, sát 64,97% paper).</text>
-  <text x="84" y="248" font-size="13" fill="#CBD5E1">Tổng chi phí Modal A100 cho 3 lần chạy (CoMER 10k + PosFormer 8k + PosFormer 10k) ~ $27–$32 (Free Tier).</text>
+  <rect x="56" y="138" width="1168" height="122" rx="10" fill="#1E293B"/>
+  <text x="84" y="170" font-family="Arial" font-size="11" font-weight="700" fill="#FDBA74" letter-spacing="1.2">KẾT LUẬN CHÍNH</text>
+  <text x="84" y="200" font-family="Arial" font-size="15.5" font-weight="700" fill="#FFFFFF">1. PosFormer 8k (61,05%) vượt CoMER 8k (60,74%) sau khi đồng bộ AJS 2 chiều, 113 vocab, AreaBatch &amp; 240 ep.</text>
+  <text x="84" y="226" font-family="Arial" font-size="15.5" font-weight="700" fill="#FFFFFF">2. Bổ sung 10k giúp PosFormer 10k đạt đỉnh 61,55% TB (CROHME 2016: 60,33% · 2019: 64,47%, sát 64,97% paper).</text>
+  <text x="84" y="248" font-family="Arial" font-size="13" fill="#CBD5E1">Tổng chi phí Modal A100 cho 3 lần chạy (CoMER 10k + PosFormer 8k + PosFormer 10k) ~ $27–$32 (Free Tier).</text>
 
-  <text x="56" y="294" font-size="11.5" font-weight="700" fill="#BF4520" letter-spacing="1.2">ĐIỂM ĐẠT ĐƯỢC &amp; HƯỚNG PHÁT TRIỂN TIẾP THEO</text>
+  <text x="56" y="294" font-family="Arial" font-size="11.5" font-weight="700" fill="#BF4520" letter-spacing="1.2">ĐIỂM ĐẠT ĐƯỢC &amp; HƯỚNG PHÁT TRIỂN TIẾP THEO</text>
 
-  <rect x="56" y="312" width="572" height="164" rx="10" fill="#FFFFFF" stroke="#2E5AA8" stroke-width="1.5" />
-  <rect x="80" y="334" width="32" height="32" rx="16" fill="#2E5AA8" />
-  <text x="96" y="355" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
-  <text x="126" y="355" font-size="16" font-weight="700" fill="#2E5AA8">Giải mã &amp; Tối ưu hóa đã hoàn thiện</text>
-  <text x="80" y="388" font-size="13" fill="#1E293B">• Sửa <tspan font-weight="700">beam_search</tspan> PosFormer thành AJS 2 chiều (L2R + R2L).</text>
-  <text x="80" y="412" font-size="13" fill="#1E293B">• Chế độ <tspan font-weight="700">spawn_train</tspan> + <tspan font-weight="700">bf16</tspan> trên A100 đạt ~2,45 phút/ep,</text>
-  <text x="90" y="432" font-size="13" fill="#1E293B">hỗ trợ dừng &amp; resume mượt qua nhiều tài khoản Modal.</text>
+  <rect x="56" y="312" width="572" height="164" rx="10" fill="#FFFFFF" stroke="#2E5AA8" stroke-width="1.5"/>
+  <rect x="80" y="334" width="32" height="32" rx="16" fill="#2E5AA8"/>
+  <text x="96" y="355" font-family="Arial" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="126" y="355" font-family="Arial" font-size="16" font-weight="700" fill="#2E5AA8">Giải mã &amp; Tối ưu hóa đã hoàn thiện</text>
+  <text x="80" y="388" font-family="Arial" font-size="13" fill="#1E293B">• Sửa <tspan font-family="Arial" font-weight="700">beam_search</tspan> PosFormer thành AJS 2 chiều (L2R + R2L).</text>
+  <text x="80" y="412" font-family="Arial" font-size="13" fill="#1E293B">• Chế độ <tspan font-family="Arial" font-weight="700">spawn_train</tspan> + <tspan font-family="Arial" font-weight="700">bf16</tspan> trên A100 đạt ~2,45 phút/ep,</text>
+  <text x="90" y="432" font-family="Arial" font-size="13" fill="#1E293B">hỗ trợ dừng &amp; resume mượt qua nhiều tài khoản Modal.</text>
 
-  <rect x="652" y="312" width="572" height="164" rx="10" fill="#FFFFFF" stroke="#BF4520" stroke-width="1.5" />
-  <rect x="676" y="334" width="32" height="32" rx="16" fill="#BF4520" />
-  <text x="692" y="355" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
-  <text x="722" y="355" font-size="16" font-weight="700" fill="#BF4520">Hiệu quả dữ liệu bổ sung 10k</text>
-  <text x="676" y="388" font-size="13" fill="#1E293B">• Giảm <tspan font-weight="700">24,5%</tspan> lỗi trên 23 token hiếm/dễ nhầm (CoMER 10k).</text>
-  <text x="676" y="412" font-size="13" fill="#1E293B">• Với <tspan font-weight="700">extra_repeat=1</tspan>, PosFormer 10k giữ vững 2014 và tăng</text>
-  <text x="686" y="432" font-size="13" fill="#1E293B">mạnh trên 2016 (+0,52%) &amp; 2019 (+1,08% → 64,47%).</text>
+  <rect x="652" y="312" width="572" height="164" rx="10" fill="#FFFFFF" stroke="#BF4520" stroke-width="1.5"/>
+  <rect x="676" y="334" width="32" height="32" rx="16" fill="#BF4520"/>
+  <text x="692" y="355" font-family="Arial" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="722" y="355" font-family="Arial" font-size="16" font-weight="700" fill="#BF4520">Hiệu quả dữ liệu bổ sung 10k</text>
+  <text x="676" y="388" font-family="Arial" font-size="13" fill="#1E293B">• Giảm <tspan font-weight="700">24,5%</tspan> lỗi trên 23 token hiếm/dễ nhầm (CoMER 10k).</text>
+  <text x="676" y="412" font-family="Arial" font-size="13" fill="#1E293B">• Với <tspan font-family="Arial" font-weight="700">extra_repeat=1</tspan>, PosFormer 10k giữ vững 2014 và tăng</text>
+  <text x="686" y="432" font-family="Arial" font-size="13" fill="#1E293B">mạnh trên 2016 (+0,52%) &amp; 2019 (+1,08% → 64,47%).</text>
 
-  <rect x="56" y="494" width="572" height="164" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
-  <rect x="80" y="516" width="32" height="32" rx="16" fill="#1E293B" />
-  <text x="96" y="537" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
-  <text x="126" y="537" font-size="16" font-weight="700" fill="#1E293B">Chọn Checkpoint bằng Beam Search (AJS)</text>
-  <text x="80" y="570" font-size="13" fill="#1E293B">• Hiện PosFormer vẫn chọn <tspan>best.pt</tspan> bằng <tspan>greedy</tspan> lúc val.</text>
-  <text x="80" y="594" font-size="13" fill="#1E293B">• Batch hóa AJS cho validation sẽ giúp thu hẹp nốt khoảng cách</text>
-  <text x="90" y="614" font-size="13" fill="#1E293B">còn lại (~1,3%) so với paper gốc trên CROHME 2014.</text>
+  <rect x="56" y="494" width="572" height="164" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="80" y="516" width="32" height="32" rx="16" fill="#1E293B"/>
+  <text x="96" y="537" font-family="Arial" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="126" y="537" font-family="Arial" font-size="16" font-weight="700" fill="#1E293B">Chọn Checkpoint bằng Beam Search (AJS)</text>
+  <text x="80" y="570" font-family="Arial" font-size="13" fill="#1E293B">• Hiện PosFormer vẫn chọn <tspan font-family="Arial">best.pt</tspan> bằng <tspan font-family="Arial">greedy</tspan> lúc val.</text>
+  <text x="80" y="594" font-family="Arial" font-size="13" fill="#1E293B">• Batch hóa AJS cho validation sẽ giúp thu hẹp nốt khoảng cách</text>
+  <text x="90" y="614" font-family="Arial" font-size="13" fill="#1E293B">còn lại (~1,3%) so với paper gốc trên CROHME 2014.</text>
 
-  <rect x="652" y="494" width="572" height="164" rx="10" fill="#FFFFFF" stroke="#15803D" stroke-width="1.5" />
-  <rect x="676" y="516" width="32" height="32" rx="16" fill="#15803D" />
-  <text x="692" y="537" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
-  <text x="722" y="537" font-size="16" font-weight="700" fill="#15803D">Cải tiến Decode Cú pháp &amp; Train từ đầu 10k</text>
-  <text x="676" y="570" font-size="13" fill="#1E293B">• <tspan font-weight="700">Ràng buộc ngoặc {} khi beam search:</tspan> giảm ~3% lỗi cú pháp.</text>
-  <text x="676" y="594" font-size="13" fill="#1E293B">• Thử nghiệm train PosFormer từ đầu trên 10k (240 ep) và mở rộng</text>
-  <text x="686" y="614" font-size="13" fill="#1E293B">thêm dữ liệu MathWriting chuẩn hóa ký hiệu độ / chỉ số.</text>
+  <rect x="652" y="494" width="572" height="164" rx="10" fill="#FFFFFF" stroke="#15803D" stroke-width="1.5"/>
+  <rect x="676" y="516" width="32" height="32" rx="16" fill="#15803D"/>
+  <text x="692" y="537" font-family="Arial" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="722" y="537" font-family="Arial" font-size="16" font-weight="700" fill="#15803D">Cải tiến Decode Cú pháp &amp; Train từ đầu 10k</text>
+  <text x="676" y="570" font-family="Arial" font-size="13" fill="#1E293B">• <tspan font-weight="700">Ràng buộc ngoặc &#123;&#125; khi beam search:</tspan> giảm ~3% lỗi cú pháp.</text>
+  <text x="676" y="594" font-family="Arial" font-size="13" fill="#1E293B">• Thử nghiệm train PosFormer từ đầu trên 10k (240 ep) và mở rộng</text>
+  <text x="686" y="614" font-family="Arial" font-size="13" fill="#1E293B">thêm dữ liệu MathWriting chuẩn hóa ký hiệu độ / chỉ số.</text>
 
-  <line x1="56" y1="680" x2="1224" y2="680" stroke="#E2E8F0" stroke-width="1" />
-  <text x="56" y="702" font-size="11" fill="#64748B">HMER trên CROHME · So sánh thực nghiệm CoMER Fusion vs PosFormer</text>
-  <text x="1224" y="702" font-size="11" font-weight="700" fill="#475569" text-anchor="end">14 / 14</text>
+  <line x1="56" y1="680" x2="1224" y2="680" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="56" y="702" font-family="Arial" font-size="11" fill="#64748B">HMER trên CROHME · So sánh thực nghiệm CoMER Fusion vs PosFormer</text>
+  <text x="1224" y="702" font-family="Arial" font-size="11" font-weight="700" fill="#475569" text-anchor="end">14 / 14</text>
 </svg>
