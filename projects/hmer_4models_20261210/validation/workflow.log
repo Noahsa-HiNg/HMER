@@ -231,3 +231,14 @@ stdout:
     [PPTX] projects/hmer_4models_20261210/exports/hmer_4models_final.pptx
     [REPORT] projects/hmer_4models_20261210/validation/hmer_4models_final.report.json
 === 2026-12-10T08:17:21.631Z END run=44badefdad89 elapsed_ms=8780 output_lines=53 retained=5 omitted=48 ===
+
+=== 2026-12-10T08:18:19.159Z PYTHON run=42bc48db0757 ===
+cwd: /home/hieu/personal/semeter7/machinelearning/HMER
+argv: ["/home/hieu/personal/semeter7/machinelearning/HMER/.venv/bin/python", "/mnt/c/Users/quyen/.gemini/config/skills/ppt-master/skills/ppt-master/scripts/svg_to_pptx.py", "projects/hmer_4models_20261210", "-s", "output", "--quick-generate", "-o", "projects/hmer_4models_20261210/exports/hmer_4models_final.pptx"]
+stdout:
+  [Done] Saved: projects/hmer_4models_20261210/exports/hmer_4models_final.pptx
+    [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=15 warning_categories=1
+    [POSTFLIGHT][WARNING] quality_introduced_warnings=60
+    [PPTX] projects/hmer_4models_20261210/exports/hmer_4models_final.pptx
+    [REPORT] projects/hmer_4models_20261210/validation/hmer_4models_final.report.json
+=== 2026-12-10T08:18:29.920Z END run=42bc48db0757 elapsed_ms=10761 output_lines=53 retained=5 omitted=48 ===
