@@ -9,9 +9,13 @@ from __future__ import annotations
 import argparse
 import base64
 import io
+import re
 from pathlib import Path
 from typing import Any
 
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 import numpy as np
 import torch
 import uvicorn
@@ -76,6 +80,143 @@ def _encode_png_base64(arr: np.ndarray) -> str:
     buf = io.BytesIO()
     Image.fromarray(arr.astype(np.uint8)).save(buf, format="PNG")
     return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
+
+
+_SUP_MAP = str.maketrans("0123456789+-=()in", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁱⁿ")
+_SUB_MAP = str.maketrans("0123456789+-=()aeoxhklmnpst", "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₒₓₕₖₗₘₙₚₛₜ")
+
+_LATEX_SYMBOLS: dict[str, str] = {
+    r"\alpha": "α", r"\beta": "β", r"\gamma": "γ", r"\delta": "δ", r"\Delta": "Δ",
+    r"\epsilon": "ε", r"\theta": "θ", r"\lambda": "λ", r"\mu": "μ", r"\pi": "π",
+    r"\Pi": "Π", r"\sigma": "σ", r"\phi": "φ", r"\omega": "ω", r"\infty": "∞",
+    r"\pm": "±", r"\times": "×", r"\div": "÷", r"\cdot": "·", r"\cdots": "⋯",
+    r"\ldots": "…", r"\leq": "≤", r"\geq": "≥", r"\neq": "≠", r"\approx": "≈",
+    r"\equiv": "≡", r"\in": "∈", r"\forall": "∀", r"\exists": "∃", r"\rightarrow": "→",
+    r"\leftarrow": "←", r"\Rightarrow": "⇒", r"\int": "∫", r"\sum": "∑", r"\prod": "∏",
+    r"\prime": "′", r"\degree": "°", r"\{": "{", r"\}": "}", r"\limits": "",
+    r"\sin": "sin", r"\cos": "cos", r"\tan": "tan", r"\cot": "cot", r"\log": "log",
+    r"\ln": "ln", r"\lim": "lim", r"\exp": "exp", r"\max": "max", r"\min": "min",
+    r"\quad": " ", r"\,": " ",
+}
+
+
+def _extract_group(s: str, pos: int) -> tuple[str, int]:
+    """Lấy nội dung trong cặp ngoặc nhọn {...} bắt đầu từ pos (bỏ qua khoảng trắng)."""
+    n = len(s)
+    while pos < n and s[pos].isspace():
+        pos += 1
+    if pos >= n:
+        return "", pos
+    if s[pos] != "{":
+        end = pos
+        while end < n and not s[end].isspace() and s[end] not in "{}^_":
+            end += 1
+        return s[pos:end], end
+    depth = 0
+    start = pos + 1
+    i = pos
+    while i < n:
+        if s[i] == "{" and (i == 0 or s[i - 1] != "\\"):
+            depth += 1
+        elif s[i] == "}" and (i == 0 or s[i - 1] != "\\"):
+            depth -= 1
+            if depth == 0:
+                return s[start:i].strip(), i + 1
+        i += 1
+    return s[start:].strip(), n
+
+
+def _latex_to_plain(latex: str) -> str:
+    """Chuyển chuỗi LaTeX CROHME sang biểu thức toán dạng văn bản dễ đọc (Unicode)."""
+    if not latex:
+        return ""
+    s = latex.strip()
+
+    # Đệ quy chuyển \frac{a}{b} → (a)/(b) và \sqrt{a} → √(a)
+    def expand_cmds(expr: str, depth: int = 0) -> str:
+        if depth > 8:
+            return expr
+        out: list[str] = []
+        i = 0
+        n = len(expr)
+        while i < n:
+            if expr.startswith(r"\frac", i) and (i + 5 == n or not expr[i + 5].isalpha()):
+                num, j = _extract_group(expr, i + 5)
+                den, k = _extract_group(expr, j)
+                num_p = expand_cmds(num, depth + 1)
+                den_p = expand_cmds(den, depth + 1)
+                num_s = f"({num_p})" if any(op in num_p for op in (" + ", " - ", " / ")) else num_p
+                den_s = f"({den_p})" if any(op in den_p for op in (" + ", " - ", " / ", " ")) else den_p
+                out.append(f"({num_s} / {den_s})")
+                i = k
+            elif expr.startswith(r"\sqrt", i) and (i + 5 == n or not expr[i + 5].isalpha()):
+                j = i + 5
+                while j < n and expr[j].isspace():
+                    j += 1
+                root_idx = ""
+                if j < n and expr[j] == "[":
+                    end_b = expr.find("]", j)
+                    if end_b != -1:
+                        root_idx = expand_cmds(expr[j + 1 : end_b].strip(), depth + 1)
+                        j = end_b + 1
+                body, k = _extract_group(expr, j)
+                body_p = expand_cmds(body, depth + 1)
+                prefix = f"{root_idx.translate(_SUP_MAP)}√" if root_idx else "√"
+                if body_p.startswith("(") and body_p.endswith(")"):
+                    out.append(f"{prefix}{body_p}")
+                else:
+                    out.append(f"{prefix}({body_p})")
+                i = k
+            elif expr[i] in ("^", "_"):
+                op = expr[i]
+                arg, k = _extract_group(expr, i + 1)
+                arg_p = expand_cmds(arg, depth + 1).replace(" ", "")
+                if op == "^" and arg_p and all(ch in "0123456789+-=()in" for ch in arg_p):
+                    out.append(arg_p.translate(_SUP_MAP))
+                elif op == "_" and arg_p and all(ch in "0123456789+-=()aeoxhklmnpst" for ch in arg_p):
+                    out.append(arg_p.translate(_SUB_MAP))
+                else:
+                    out.append(f"{op}({arg_p})" if len(arg_p) > 1 else f"{op}{arg_p}")
+                i = k
+            else:
+                out.append(expr[i])
+                i += 1
+        return "".join(out)
+
+    s = expand_cmds(s)
+    # Thay các lệnh LaTeX sang ký hiệu Unicode
+    for cmd in sorted(_LATEX_SYMBOLS, key=len, reverse=True):
+        s = s.replace(cmd, _LATEX_SYMBOLS[cmd])
+    # Làm gọn khoảng trắng trong biểu thức CROHME (ví dụ "1 2" -> "12", "( x + 1 )" -> "(x + 1)")
+    s = re.sub(r"\s+", " ", s).strip()
+    s = re.sub(r"(?<=\d)\s+(?=\d)", "", s)
+    s = re.sub(r"\(\s+", "(", s)
+    s = re.sub(r"\s+\)", ")", s)
+    s = re.sub(r"\[\s+", "[", s)
+    s = re.sub(r"\s+\]", "]", s)
+    s = re.sub(r"\s+,", ",", s)
+    s = re.sub(r"\s+([⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁱⁿ₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₒₓₕₖₗₘₙₚₛₜ′°])", r"\1", s)
+    return s
+
+
+def _render_latex_png(latex: str) -> str | None:
+    """Render ảnh công thức toán (PNG nền trong suốt) làm phương án dự phòng nếu KaTeX không tải được."""
+    if not latex:
+        return None
+    try:
+        clean = latex.replace(r"\limits", "").strip()
+        fig = plt.figure(figsize=(6.5, 1.15), dpi=180)
+        fig.patch.set_alpha(0.0)
+        ax = fig.add_axes([0, 0, 1, 1])
+        ax.axis("off")
+        ax.text(0.5, 0.5, f"${clean}$", fontsize=22, color="#0f172a", ha="center", va="center")
+        buf = io.BytesIO()
+        plt.savefig(buf, format="png", dpi=180, transparent=True, bbox_inches="tight", pad_inches=0.12)
+        plt.close(fig)
+        return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
+    except Exception:
+        plt.close("all")
+        return None
 
 
 def _build_prob_payload(pred: Prediction) -> tuple[list[dict[str, Any]], dict[str, Any] | None]:
@@ -171,6 +312,8 @@ def create_app(recognizers: dict[str, Recognizer | PosFormerRecognizer]) -> Fast
         fh, fw = pred.feature_shape or (0, 0)
         return {
             "latex": pred.latex,
+            "plain_math": _latex_to_plain(pred.latex),
+            "rendered_image": _render_latex_png(pred.latex),
             "model": req.model,
             "timings": pred.timings or {},
             "input_shape": [int(h_in), int(w_in)],

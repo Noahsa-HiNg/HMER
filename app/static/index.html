@@ -580,9 +580,20 @@
           Hãy dán ảnh (<kbd>Ctrl+V</kbd>), tải ảnh hoặc vẽ công thức rồi nhấn <strong>Nhận dạng</strong>.
         </div>
 
-        <div class="latex-row">
-          <input type="text" class="latex-box" id="latexOut" readonly placeholder="Chuỗi LaTeX đầu ra..." />
-          <button class="btn btn-blue" id="btnCopyLatex" type="button">Sao chép LaTeX</button>
+        <div style="margin-top:12px;">
+          <div style="font-size:11.5px; font-weight:700; color:var(--muted); margin-bottom:4px;">Biểu thức dạng thường (văn bản đọc trực tiếp)</div>
+          <div class="latex-row" style="margin-top:0;">
+            <input type="text" class="latex-box" id="plainMathOut" readonly placeholder="Biểu thức dạng thường (ví dụ: √(2 / β), x² + 1)..." style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 14.5px; font-weight: 600;" />
+            <button class="btn" id="btnCopyPlain" type="button">Sao chép</button>
+          </div>
+        </div>
+
+        <div style="margin-top:10px;">
+          <div style="font-size:11.5px; font-weight:700; color:var(--muted); margin-bottom:4px;">Chuỗi LaTeX</div>
+          <div class="latex-row" style="margin-top:0;">
+            <input type="text" class="latex-box" id="latexOut" readonly placeholder="Chuỗi LaTeX đầu ra..." />
+            <button class="btn btn-blue" id="btnCopyLatex" type="button">Sao chép LaTeX</button>
+          </div>
         </div>
 
         <div class="meta-box" id="metaBox">
@@ -1028,16 +1039,24 @@
       lastResult = data;
       const mathEl = document.getElementById("mathDisplay");
       mathEl.classList.remove("empty");
+      mathEl.innerHTML = "";
       if (data.latex && window.katex) {
         try {
-          window.katex.render(data.latex, mathEl, { displayMode: true, throwOnError: false });
+          window.katex.render(data.latex, mathEl, { displayMode: true, throwOnError: true });
         } catch {
-          mathEl.textContent = data.latex;
+          if (data.rendered_image) {
+            mathEl.innerHTML = `<img src="${data.rendered_image}" alt="Biểu thức toán học" style="max-width:100%; max-height:110px; object-fit:contain;" />`;
+          } else {
+            mathEl.textContent = data.plain_math || data.latex;
+          }
         }
+      } else if (data.rendered_image) {
+        mathEl.innerHTML = `<img src="${data.rendered_image}" alt="Biểu thức toán học" style="max-width:100%; max-height:110px; object-fit:contain;" />`;
       } else {
-        mathEl.textContent = data.latex || "(không nhận dạng được)";
+        mathEl.textContent = data.plain_math || data.latex || "(không nhận dạng được)";
       }
 
+      document.getElementById("plainMathOut").value = data.plain_math || "";
       document.getElementById("latexOut").value = data.latex || "";
       const tm = data.timings || {};
       const [hi, wi] = data.input_shape || [0, 0];
@@ -1150,18 +1169,20 @@
       selectStep(Number(e.target.value));
     });
 
-    document.getElementById("btnCopyLatex").addEventListener("click", async () => {
-      const txt = document.getElementById("latexOut").value;
-      if (!txt) return;
+    async function copyInput(id, label) {
+      const el = document.getElementById(id);
+      if (!el.value) return;
       try {
-        await navigator.clipboard.writeText(txt);
-        showToast("Đã sao chép chuỗi LaTeX!");
+        await navigator.clipboard.writeText(el.value);
+        showToast(`Đã sao chép ${label}!`);
       } catch {
-        document.getElementById("latexOut").select();
+        el.select();
         document.execCommand("copy");
-        showToast("Đã sao chép chuỗi LaTeX!");
+        showToast(`Đã sao chép ${label}!`);
       }
-    });
+    }
+    document.getElementById("btnCopyPlain").addEventListener("click", () => copyInput("plainMathOut", "biểu thức dạng thường"));
+    document.getElementById("btnCopyLatex").addEventListener("click", () => copyInput("latexOut", "chuỗi LaTeX"));
 
     function escapeHtml(s) {
       return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
