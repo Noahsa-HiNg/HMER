@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="vi">
+
+  <rect width="1280" height="720" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="1280" height="5" fill="#BF4520"/>
+  <text x="56" y="42" font-family="Arial" font-size="11" font-weight="700" fill="#BF4520" letter-spacing="1.5">PHẦN 2 · HUẤN LUYỆN (1/5)</text>
+  <text x="56" y="76" font-family="Arial" font-size="28" font-weight="700" fill="#1E293B">Phân chia Dataset &amp; Quy trình Huấn luyện (8k → 10k)</text>
+  <text x="56" y="102" font-family="Arial" font-size="14" fill="#475569">Cách chia tập Train / Val / Test cố định trước khi huấn luyện và lộ trình chuyển tiếp từ 8k sang 10k mẫu</text>
+  <line x1="56" y1="118" x2="1224" y2="118" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Top Left: Dataset Split -->
+  <rect x="56" y="136" width="584" height="316" rx="10" fill="#FFFFFF" stroke="#2E5AA8" stroke-width="1.5"/>
+  <text x="78" y="164" font-family="Arial" font-size="11" font-weight="700" fill="#2E5AA8" letter-spacing="1.1">1. PHÂN CHIA TẬP DỮ LIỆU CHUẨN CROHME (TRƯỚC KHI TRAIN)</text>
+
+  <rect x="78" y="180" width="540" height="30" rx="4" fill="#1E293B"/>
+  <text x="92" y="200" font-family="Arial" font-size="11" font-weight="700" fill="#FFFFFF">Tập dữ liệu</text>
+  <text x="278" y="200" font-family="Arial" font-size="11" font-weight="700" fill="#FED7AA" text-anchor="end">Số mẫu</text>
+  <text x="602" y="200" font-family="Arial" font-size="11" font-weight="700" fill="#BFDBFE" text-anchor="end">Vai trò trong quy trình</text>
+
+  <rect x="78" y="214" width="540" height="36" fill="#FEF2EE"/>
+  <text x="92" y="237" font-family="Arial" font-size="12" font-weight="700" fill="#BF4520">CROHME Train (8k)</text>
+  <text x="278" y="237" font-family="Arial" font-size="12" font-weight="700" fill="#1E293B" text-anchor="end">8.834</text>
+  <text x="602" y="237" font-family="Arial" font-size="11.5" fill="#1E293B" text-anchor="end">Huấn luyện từ đầu (lọc H·W ≤ 320k)</text>
+
+  <rect x="78" y="252" width="540" height="36" fill="#EFF6FF"/>
+  <text x="92" y="275" font-family="Arial" font-size="12" font-weight="700" fill="#2E5AA8">CROHME 2014 (Val)</text>
+  <text x="278" y="275" font-family="Arial" font-size="12" font-weight="700" fill="#1E293B" text-anchor="end">986</text>
+  <text x="602" y="275" font-family="Arial" font-size="11.5" fill="#1E293B" text-anchor="end">Chọn checkpoint tốt nhất &amp; ReduceLR</text>
+
+  <rect x="78" y="290" width="540" height="34" fill="#F1F5F9"/>
+  <text x="92" y="312" font-family="Arial" font-size="12" font-weight="700" fill="#1E293B">CROHME 2016 (Test)</text>
+  <text x="278" y="312" font-family="Arial" font-size="12" fill="#1E293B" text-anchor="end">1.147</text>
+  <text x="602" y="312" font-family="Arial" font-size="11.5" fill="#475569" text-anchor="end">Đánh giá độc lập (không chạm lúc train)</text>
+
+  <rect x="78" y="326" width="540" height="34" fill="#FFFFFF"/>
+  <text x="92" y="348" font-family="Arial" font-size="12" font-weight="700" fill="#1E293B">CROHME 2019 (Test)</text>
+  <text x="278" y="348" font-family="Arial" font-size="12" fill="#1E293B" text-anchor="end">1.199</text>
+  <text x="602" y="348" font-family="Arial" font-size="11.5" fill="#475569" text-anchor="end">Đánh giá độc lập (mẫu mới &amp; khó hơn)</text>
+
+  <rect x="78" y="364" width="540" height="36" fill="#F0FDF4"/>
+  <text x="92" y="387" font-family="Arial" font-size="12" font-weight="700" fill="#15803D">Extra Train (+2k ghép)</text>
+  <text x="278" y="387" font-family="Arial" font-size="12" font-weight="700" fill="#15803D" text-anchor="end">+1.145</text>
+  <text x="602" y="387" font-family="Arial" font-size="11.5" fill="#1E293B" text-anchor="end">Bổ sung pha 10k (PF: 9.979 · C: 11.124)</text>
+
+  <text x="78" y="424" font-family="Arial" font-size="11.5" fill="#475569">• <tspan font-weight="700" fill="#1E293B">Từ điển dùng chung:</tspan> Cố định <tspan font-weight="700">113 token</tspan> (<tspan font-family="Arial">dictionary.txt</tspan>: 110 LaTeX + pad/sos/eos).</text>
+  <text x="78" y="442" font-family="Arial" font-size="11.5" fill="#475569">• <tspan font-weight="700" fill="#1E293B">Tiền xử lý &amp; Batch:</tspan> Scale Aug [0.7, 1.4], <tspan font-family="Arial">AreaBatchSampler</tspan> (batch hiệu dụng = 32).</text>
+
+  <!-- Top Right: 2-Phase Training Pipeline -->
+  <rect x="656" y="136" width="568" height="316" rx="10" fill="#FFFFFF" stroke="#BF4520" stroke-width="1.5"/>
+  <text x="678" y="164" font-family="Arial" font-size="11" font-weight="700" fill="#BF4520" letter-spacing="1.1">2. LỘ TRÌNH HUẤN LUYỆN HAI PHA (8K → THỐNG KÊ LỖI → 10K)</text>
+
+  <rect x="678" y="182" width="524" height="74" rx="8" fill="#FEF2EE" stroke="#BF4520" stroke-width="1"/>
+  <text x="694" y="204" font-family="Arial" font-size="12.5" font-weight="700" fill="#BF4520">Pha 1 — Train từ đầu trên 8.834 mẫu (Random Init)</text>
+  <text x="694" y="224" font-family="Arial" font-size="11.5" fill="#1E293B">• <tspan font-weight="700">CoMER 8k:</tspan> 161 ep (T4 fp32, SGD lr=0,08→0,005, ~21,4h, best ep 121).</text>
+  <text x="694" y="242" font-family="Arial" font-size="11.5" fill="#1E293B">• <tspan font-weight="700">PosFormer 8k:</tspan> 240 ep (A100 bf16, clip=1,0, 2 chiều AJS, ~10h, ~$25).</text>
+
+  <rect x="678" y="268" width="524" height="66" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="694" y="290" font-family="Arial" font-size="12.5" font-weight="700" fill="#1E293B">Bước trung gian — Thống kê lỗi Token &amp; Tuyển 1.145 mẫu</text>
+  <text x="694" y="310" font-family="Arial" font-size="11.5" fill="#475569">Đo lỗi trên 3.332 ảnh (4.050 lỗi CoMER · 3.426 lỗi PF) → chọn 24 <tspan font-family="Arial">TARGET_TOKENS</tspan></text>
+  <text x="694" y="326" font-family="Arial" font-size="11.5" fill="#475569">tỉ lệ sai cao (<tspan font-family="Arial">o, P, C, &#92;&#123;, &#92;&#125;, _, n...</tspan>) để lọc 1.145 mẫu từ MathWriting &amp; HME100k.</text>
+
+  <rect x="678" y="346" width="524" height="86" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1"/>
+  <text x="694" y="368" font-family="Arial" font-size="12.5" font-weight="700" fill="#15803D">Pha 2 — Fine-tune mở rộng trên ~10k mẫu (LR nhỏ)</text>
+  <text x="694" y="388" font-family="Arial" font-size="11.5" fill="#1E293B">• <tspan font-weight="700">CoMER 10k:</tspan> +15 ep từ best 8k (<tspan font-family="Arial">repeat=2</tspan>, 11.124 mẫu/ep, lr=0,003, ~1,42h).</text>
+  <text x="694" y="406" font-family="Arial" font-size="11.5" fill="#1E293B">• <tspan font-weight="700">PosFormer 10k:</tspan> +25 ep từ best 8k (<tspan font-family="Arial">repeat=1</tspan>, 9.979 mẫu/ep, lr=0,003, ~1,31h).</text>
+  <text x="694" y="424" font-family="Arial" font-size="11.5" fill="#15803D">→ Kết quả: Tổng lỗi token giảm mạnh và CROHME 2019 đạt kỷ lục 64,47%.</text>
+
+  <!-- Bottom Strip -->
+  <rect x="56" y="468" width="1168" height="196" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="78" y="496" font-family="Arial" font-size="11" font-weight="700" fill="#1E293B">CẤU TRÚC PHẦN TRÌNH BÀY TIẾP THEO TRONG PHẦN 2 (HUẤN LUYỆN &amp; PHÂN TÍCH DỮ LIỆU)</text>
+
+  <rect x="78" y="512" width="266" height="132" rx="8" fill="#FEF2EE" stroke="#BF4520" stroke-width="1"/>
+  <text x="94" y="538" font-family="Arial" font-size="11" font-weight="700" fill="#BF4520">SLIDE 09 (2/5)</text>
+  <text x="94" y="562" font-family="Arial" font-size="14" font-weight="700" fill="#1E293B">Val ExpRate theo Epoch</text>
+  <text x="94" y="586" font-family="Arial" font-size="11.5" fill="#475569">Đường cong hội tụ liên tục</text>
+  <text x="94" y="604" font-family="Arial" font-size="11.5" fill="#475569">8k → 10k và các mốc giảm LR</text>
+  <text x="94" y="622" font-family="Arial" font-size="11.5" fill="#475569">trên tập Val CROHME 2014.</text>
+
+  <rect x="364" y="512" width="266" height="132" rx="8" fill="#EFF6FF" stroke="#2E5AA8" stroke-width="1"/>
+  <text x="380" y="538" font-family="Arial" font-size="11" font-weight="700" fill="#2E5AA8">SLIDE 10 (3/5)</text>
+  <text x="380" y="562" font-family="Arial" font-size="14" font-weight="700" fill="#1E293B">Loss, Loss_rec &amp; Loss_pos</text>
+  <text x="380" y="586" font-family="Arial" font-size="11.5" fill="#475569">Tách riêng 3 thành phần loss</text>
+  <text x="380" y="604" font-family="Arial" font-size="11.5" fill="#475569">liền mạch từ 8k sang 10k</text>
+  <text x="380" y="622" font-family="Arial" font-size="11.5" fill="#475569">cùng tác động của clip=1,0.</text>
+
+  <rect x="650" y="512" width="266" height="132" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="666" y="538" font-family="Arial" font-size="11" font-weight="700" fill="#1E293B">SLIDE 11 (4/5)</text>
+  <text x="666" y="562" font-family="Arial" font-size="14" font-weight="700" fill="#1E293B">Thống kê Lỗi Token</text>
+  <text x="666" y="586" font-family="Arial" font-size="11.5" fill="#475569">Top ký tự sai theo số lượng</text>
+  <text x="666" y="604" font-family="Arial" font-size="11.5" fill="#475569">&amp; tỉ lệ sai trên 3.332 ảnh</text>
+  <text x="666" y="622" font-family="Arial" font-size="11.5" fill="#475569">của 4 mô hình (8k vs 10k).</text>
+
+  <rect x="936" y="512" width="266" height="132" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1"/>
+  <text x="952" y="538" font-family="Arial" font-size="11" font-weight="700" fill="#15803D">SLIDE 12 (5/5)</text>
+  <text x="952" y="562" font-family="Arial" font-size="14" font-weight="700" fill="#1E293B">Dữ liệu Thêm ~2k (10k)</text>
+  <text x="952" y="586" font-family="Arial" font-size="11.5" fill="#475569">Lý do tăng cường, nguồn gốc,</text>
+  <text x="952" y="604" font-family="Arial" font-size="11.5" fill="#475569">định dạng 1.145 mẫu bổ sung</text>
+  <text x="952" y="622" font-family="Arial" font-size="11.5" fill="#475569">và phân bố 24 TARGET_TOKENS.</text>
+
+  <line x1="56" y1="680" x2="1224" y2="680" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="56" y="702" font-family="Arial" font-size="11" fill="#64748B">HMER trên CROHME · So sánh thực nghiệm CoMER Fusion vs PosFormer</text>
+  <text x="1224" y="702" font-family="Arial" font-size="11" font-weight="700" fill="#475569" text-anchor="end">8 / 17</text>
+</svg>

@@ -56,5 +56,5 @@
 
   <line x1="56" y1="680" x2="1224" y2="680" stroke="#E2E8F0" stroke-width="1"/>
   <text x="56" y="702" font-family="Arial" font-size="11" fill="#64748B">Nguồn dữ liệu: log.csv, metrics.json (CoMER E4), history.json &amp; results.json (PosFormer), PosFormer.pdf</text>
-  <text x="1224" y="702" font-family="Arial" font-size="11" font-weight="700" fill="#475569" text-anchor="end">1 / 16</text>
+  <text x="1224" y="702" font-family="Arial" font-size="11" font-weight="700" fill="#475569" text-anchor="end">1 / 17</text>
 </svg>
