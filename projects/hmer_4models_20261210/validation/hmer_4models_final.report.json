@@ -1,0 +1,663 @@
+{
+  "schema": "ppt-master.pptx-postflight-report.v1",
+  "status": "passed-with-warnings",
+  "output": {
+    "path": "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_4models_20261210/exports/hmer_4models_final.pptx",
+    "bytes": 199616
+  },
+  "source": {
+    "svg_slide_count": 22,
+    "layout_definition_count": 0,
+    "fingerprint": {
+      "algorithm": "sha256",
+      "digest": "55f973602b9bfd9418d5991704b8a25f3638f250deff5d12c2321356a2af1ecf",
+      "file_count": 22,
+      "files": [
+        {
+          "file": "01_title_intro.svg",
+          "sha256": "6b4fc3a129a89d05d7cd1981b7658a73954811e4ff19e31cb4d4578f50b724a0"
+        },
+        {
+          "file": "02_table_of_contents.svg",
+          "sha256": "eb1ab2998187cd9ab23bf1ffdc1875633004cf07273fd586feda89514bd23293"
+        },
+        {
+          "file": "03_sec1_intro.svg",
+          "sha256": "9bf3d37017465814f5dc4db1b4fb7ac9e64494a39d2f379e9517828c9174b05c"
+        },
+        {
+          "file": "04_problem_and_dataset.svg",
+          "sha256": "89f043279e2710f5d971139d04752781770ab9eed941dcf58529b70433d498eb"
+        },
+        {
+          "file": "05_crohme_examples.svg",
+          "sha256": "b9d6583be0312ae8689976b9808a2558c693d4223d61e537d0f7e522e59e8805"
+        },
+        {
+          "file": "06_arch_comer_diagram.svg",
+          "sha256": "cdea2170f2f9ca23fe3cd7136462e14ded8fe53a2d4b54988286b7d8588a7922"
+        },
+        {
+          "file": "07_arch_posformer_diagram.svg",
+          "sha256": "b4a680b40ebb48e4bf6b9ac10a3d907891b6f686b31fcc2fa31a3da4a930a999"
+        },
+        {
+          "file": "08_arch_math.svg",
+          "sha256": "5699c74b5b71c297685f23355ff256d549a5d414fba971e949f65a6b61984740"
+        },
+        {
+          "file": "09_strengths_weaknesses.svg",
+          "sha256": "bd34e6ba792592c574aebfd282c42d02026b63273a8405b12b828b9ec28c8836"
+        },
+        {
+          "file": "10_sec2_intro.svg",
+          "sha256": "9b3c4e8a95b0b61edb5bab57b803863d935cb38a1197a4c97d44569876c69fa3"
+        },
+        {
+          "file": "11_train_split_and_pipeline.svg",
+          "sha256": "ff68039913db3e8d3cafc27b6709fb7b36b7f966fa275c125a279b3cca5f6ad8"
+        },
+        {
+          "file": "12_chart_val_exprate.svg",
+          "sha256": "2c441bdc541aba033bd6fe449f76b31abfd0ad7fbb7c206608888cdd6ade7eef"
+        },
+        {
+          "file": "13_chart_train_loss.svg",
+          "sha256": "afa6d78a67897172699c7e32a3705849f5a55701fd44269408638adbe15037ac"
+        },
+        {
+          "file": "14_error_token_stats.svg",
+          "sha256": "2a0acbc0505bcd9cfca95589911d2f59f574913e1ddd8e30d14c9d464b850b87"
+        },
+        {
+          "file": "15_extra_data_10k.svg",
+          "sha256": "76575111f3e4e61c7848f6250490dbefe881065ba52d756e5ea326d0f74b9c31"
+        },
+        {
+          "file": "16_sec3_intro.svg",
+          "sha256": "59246c09828a1196a505ef8d08157deb10b6bd33537cb2911c3cee3f587a1aca"
+        },
+        {
+          "file": "17_chart_results_bar.svg",
+          "sha256": "05edab789c1ae3b40e474ba2d7bdca63fbe79aa5e55ff9a5f8db14d4406cbbfd"
+        },
+        {
+          "file": "18_results_comer_deep.svg",
+          "sha256": "901a0996f73e8a5d4a512b5784ec9101fc3e299d8a4631ed132253463c04566d"
+        },
+        {
+          "file": "19_results_posformer_deep.svg",
+          "sha256": "052e4d88df2b8225b9892bba12137d314f1386992cbbb77582aafba230365a93"
+        },
+        {
+          "file": "20_comprehensive_comparison.svg",
+          "sha256": "a82ab1fa15d3cfb840c1b9a5f123d1b830678bc464d76eac3000b46211947689"
+        },
+        {
+          "file": "21_sec4_intro.svg",
+          "sha256": "445c65cbf6df589b9c0bfd66d9ceac53e5c92d6e8b797162d115f3486cdbd34c"
+        },
+        {
+          "file": "22_conclusion_recommendations.svg",
+          "sha256": "79e1fdef05c9fb75535ade2688f57f9ba1bcdf72e49c47c8a554c89227add993"
+        }
+      ]
+    },
+    "authoring_roundtrip": null
+  },
+  "package": {
+    "zip_integrity": "passed",
+    "corrupt_member": null,
+    "slides": 22,
+    "notes": 0,
+    "masters": 1,
+    "layouts": 1
+  },
+  "checks": {
+    "zip_integrity": "passed",
+    "slide_count": "passed",
+    "internal_relationships": "enforced-at-build",
+    "structured_package": "not-applicable",
+    "transitions": "enforced-at-build",
+    "animations": "enforced-at-build",
+    "project_svg_contract": "enforced-at-build",
+    "compatibility_normalization": "not-applicable",
+    "authoring_roundtrip": "not-applicable",
+    "quality_gate": "passed",
+    "quality_warnings": "warning",
+    "template_tokens": "passed",
+    "external_images": "passed",
+    "font_portability": "passed"
+  },
+  "quality": {
+    "status": "loaded",
+    "path": "projects/hmer_4models_20261210/validation/svg_quality_report.json",
+    "schema": "ppt-master.svg-quality-report.v1",
+    "stage": "final",
+    "source_match": "passed",
+    "source_fingerprint": {
+      "algorithm": "sha256",
+      "digest": "55f973602b9bfd9418d5991704b8a25f3638f250deff5d12c2321356a2af1ecf",
+      "file_count": 22,
+      "files": [
+        {
+          "file": "01_title_intro.svg",
+          "sha256": "6b4fc3a129a89d05d7cd1981b7658a73954811e4ff19e31cb4d4578f50b724a0"
+        },
+        {
+          "file": "02_table_of_contents.svg",
+          "sha256": "eb1ab2998187cd9ab23bf1ffdc1875633004cf07273fd586feda89514bd23293"
+        },
+        {
+          "file": "03_sec1_intro.svg",
+          "sha256": "9bf3d37017465814f5dc4db1b4fb7ac9e64494a39d2f379e9517828c9174b05c"
+        },
+        {
+          "file": "04_problem_and_dataset.svg",
+          "sha256": "89f043279e2710f5d971139d04752781770ab9eed941dcf58529b70433d498eb"
+        },
+        {
+          "file": "05_crohme_examples.svg",
+          "sha256": "b9d6583be0312ae8689976b9808a2558c693d4223d61e537d0f7e522e59e8805"
+        },
+        {
+          "file": "06_arch_comer_diagram.svg",
+          "sha256": "cdea2170f2f9ca23fe3cd7136462e14ded8fe53a2d4b54988286b7d8588a7922"
+        },
+        {
+          "file": "07_arch_posformer_diagram.svg",
+          "sha256": "b4a680b40ebb48e4bf6b9ac10a3d907891b6f686b31fcc2fa31a3da4a930a999"
+        },
+        {
+          "file": "08_arch_math.svg",
+          "sha256": "5699c74b5b71c297685f23355ff256d549a5d414fba971e949f65a6b61984740"
+        },
+        {
+          "file": "09_strengths_weaknesses.svg",
+          "sha256": "bd34e6ba792592c574aebfd282c42d02026b63273a8405b12b828b9ec28c8836"
+        },
+        {
+          "file": "10_sec2_intro.svg",
+          "sha256": "9b3c4e8a95b0b61edb5bab57b803863d935cb38a1197a4c97d44569876c69fa3"
+        },
+        {
+          "file": "11_train_split_and_pipeline.svg",
+          "sha256": "ff68039913db3e8d3cafc27b6709fb7b36b7f966fa275c125a279b3cca5f6ad8"
+        },
+        {
+          "file": "12_chart_val_exprate.svg",
+          "sha256": "2c441bdc541aba033bd6fe449f76b31abfd0ad7fbb7c206608888cdd6ade7eef"
+        },
+        {
+          "file": "13_chart_train_loss.svg",
+          "sha256": "afa6d78a67897172699c7e32a3705849f5a55701fd44269408638adbe15037ac"
+        },
+        {
+          "file": "14_error_token_stats.svg",
+          "sha256": "2a0acbc0505bcd9cfca95589911d2f59f574913e1ddd8e30d14c9d464b850b87"
+        },
+        {
+          "file": "15_extra_data_10k.svg",
+          "sha256": "76575111f3e4e61c7848f6250490dbefe881065ba52d756e5ea326d0f74b9c31"
+        },
+        {
+          "file": "16_sec3_intro.svg",
+          "sha256": "59246c09828a1196a505ef8d08157deb10b6bd33537cb2911c3cee3f587a1aca"
+        },
+        {
+          "file": "17_chart_results_bar.svg",
+          "sha256": "05edab789c1ae3b40e474ba2d7bdca63fbe79aa5e55ff9a5f8db14d4406cbbfd"
+        },
+        {
+          "file": "18_results_comer_deep.svg",
+          "sha256": "901a0996f73e8a5d4a512b5784ec9101fc3e299d8a4631ed132253463c04566d"
+        },
+        {
+          "file": "19_results_posformer_deep.svg",
+          "sha256": "052e4d88df2b8225b9892bba12137d314f1386992cbbb77582aafba230365a93"
+        },
+        {
+          "file": "20_comprehensive_comparison.svg",
+          "sha256": "a82ab1fa15d3cfb840c1b9a5f123d1b830678bc464d76eac3000b46211947689"
+        },
+        {
+          "file": "21_sec4_intro.svg",
+          "sha256": "445c65cbf6df589b9c0bfd66d9ceac53e5c92d6e8b797162d115f3486cdbd34c"
+        },
+        {
+          "file": "22_conclusion_recommendations.svg",
+          "sha256": "79e1fdef05c9fb75535ade2688f57f9ba1bcdf72e49c47c8a554c89227add993"
+        }
+      ]
+    },
+    "summary": {
+      "total": 22,
+      "passed": 0,
+      "warnings": 22,
+      "errors": 0
+    },
+    "categories": {
+      "blocking": {
+        "count": 0,
+        "issues": []
+      },
+      "introduced": {
+        "count": 88,
+        "issues": [
+          {
+            "file": "01_title_intro.svg",
+            "message": "Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "01_title_intro.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (43 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[6]:font-family 'Arial' -> None; text[7]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "01_title_intro.svg",
+            "message": "60 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <rect> #3, <rect> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "01_title_intro.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "02_table_of_contents.svg",
+            "message": "Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "02_table_of_contents.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (34 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[4]:font-family 'Arial' -> None; text[5]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "02_table_of_contents.svg",
+            "message": "48 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "02_table_of_contents.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "03_sec1_intro.svg",
+            "message": "Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "03_sec1_intro.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (24 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[6]:font-family 'Arial' -> None; text[7]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "03_sec1_intro.svg",
+            "message": "39 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <rect> #3, <rect> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "03_sec1_intro.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "04_problem_and_dataset.svg",
+            "message": "Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "04_problem_and_dataset.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (53 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[4]:font-family 'Arial' -> None; text[5]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "04_problem_and_dataset.svg",
+            "message": "68 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "04_problem_and_dataset.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "05_crohme_examples.svg",
+            "message": "Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "05_crohme_examples.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (40 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[4]:font-family 'Arial' -> None; text[5]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "05_crohme_examples.svg",
+            "message": "59 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "05_crohme_examples.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "06_arch_comer_diagram.svg",
+            "message": "Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "06_arch_comer_diagram.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (62 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[11]:font-family 'Arial' -> None; text[12]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "06_arch_comer_diagram.svg",
+            "message": "107 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "06_arch_comer_diagram.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "07_arch_posformer_diagram.svg",
+            "message": "Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "07_arch_posformer_diagram.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (55 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[11]:font-family 'Arial' -> None; text[12]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "07_arch_posformer_diagram.svg",
+            "message": "101 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "07_arch_posformer_diagram.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "08_arch_math.svg",
+            "message": "Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "08_arch_math.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (22 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[4]:font-family 'Arial' -> None; text[5]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "08_arch_math.svg",
+            "message": "36 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "08_arch_math.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "09_strengths_weaknesses.svg",
+            "message": "Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "09_strengths_weaknesses.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (38 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[4]:font-family 'Arial' -> None; text[5]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "09_strengths_weaknesses.svg",
+            "message": "50 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "09_strengths_weaknesses.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "10_sec2_intro.svg",
+            "message": "Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "10_sec2_intro.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (21 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[6]:font-family 'Arial' -> None; text[7]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "10_sec2_intro.svg",
+            "message": "34 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <rect> #3, <rect> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "10_sec2_intro.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "11_train_split_and_pipeline.svg",
+            "message": "Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "11_train_split_and_pipeline.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (65 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[4]:font-family 'Arial' -> None; text[5]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "11_train_split_and_pipeline.svg",
+            "message": "77 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "11_train_split_and_pipeline.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "12_chart_val_exprate.svg",
+            "message": "Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "12_chart_val_exprate.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (39 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[4]:font-family 'Arial' -> None; text[5]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "12_chart_val_exprate.svg",
+            "message": "87 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "12_chart_val_exprate.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "13_chart_train_loss.svg",
+            "message": "Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "13_chart_train_loss.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (50 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[4]:font-family 'Arial' -> None; text[5]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "13_chart_train_loss.svg",
+            "message": "120 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "13_chart_train_loss.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "14_error_token_stats.svg",
+            "message": "Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "14_error_token_stats.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (117 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[4]:font-family 'Arial' -> None; text[5]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "14_error_token_stats.svg",
+            "message": "140 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "14_error_token_stats.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "15_extra_data_10k.svg",
+            "message": "Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "15_extra_data_10k.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (55 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[4]:font-family 'Arial' -> None; text[5]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "15_extra_data_10k.svg",
+            "message": "57 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "15_extra_data_10k.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "16_sec3_intro.svg",
+            "message": "Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "16_sec3_intro.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (18 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[6]:font-family 'Arial' -> None; text[7]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "16_sec3_intro.svg",
+            "message": "29 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <rect> #3, <rect> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "16_sec3_intro.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "17_chart_results_bar.svg",
+            "message": "Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "17_chart_results_bar.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (55 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[4]:font-family 'Arial' -> None; text[5]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "17_chart_results_bar.svg",
+            "message": "93 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "17_chart_results_bar.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "18_results_comer_deep.svg",
+            "message": "Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "18_results_comer_deep.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (54 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[4]:font-family 'Arial' -> None; text[5]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "18_results_comer_deep.svg",
+            "message": "73 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "18_results_comer_deep.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "19_results_posformer_deep.svg",
+            "message": "Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "19_results_posformer_deep.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (85 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[4]:font-family 'Arial' -> None; text[5]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "19_results_posformer_deep.svg",
+            "message": "106 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "19_results_posformer_deep.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "20_comprehensive_comparison.svg",
+            "message": "Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "20_comprehensive_comparison.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (83 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[4]:font-family 'Arial' -> None; text[5]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "20_comprehensive_comparison.svg",
+            "message": "102 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "20_comprehensive_comparison.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "21_sec4_intro.svg",
+            "message": "Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "21_sec4_intro.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (18 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[6]:font-family 'Arial' -> None; text[7]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "21_sec4_intro.svg",
+            "message": "29 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <rect> #3, <rect> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "21_sec4_intro.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "22_conclusion_recommendations.svg",
+            "message": "Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "22_conclusion_recommendations.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (37 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[4]:font-family 'Arial' -> None; text[5]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "22_conclusion_recommendations.svg",
+            "message": "42 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "22_conclusion_recommendations.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          }
+        ]
+      },
+      "inherited": {
+        "count": 0,
+        "issues": []
+      },
+      "source-import": {
+        "count": 0,
+        "summary": {
+          "warning_count": 0,
+          "by_code": {}
+        }
+      }
+    }
+  },
+  "resources": {
+    "unresolved_template_tokens": [],
+    "fonts": {
+      "stacks": [
+        "Arial"
+      ],
+      "generic_only_stacks": [],
+      "unsafe_exported_faces": []
+    },
+    "images": {
+      "data_uri": 0,
+      "local": 10,
+      "external": 0,
+      "external_references": []
+    }
+  },
+  "export_policy": {
+    "project_svg_contract": "strict",
+    "dangerous_normalization_count": 0
+  },
+  "deck_motion": {
+    "transition": {
+      "effect": "fade",
+      "effect_options": {},
+      "duration": 0.4,
+      "auto_advance": null,
+      "sound": null
+    },
+    "animation": {
+      "effect": "none",
+      "effect_request": null,
+      "duration": 0.4,
+      "stagger": 0.5,
+      "trigger": "after-previous"
+    },
+    "cli_overrides": {
+      "transition": false,
+      "transition_duration": false,
+      "auto_advance": false,
+      "transition_sound": false,
+      "animation": false,
+      "animation_duration": false,
+      "animation_stagger": false,
+      "animation_trigger": false
+    },
+    "narration_timings": false
+  },
+  "backup_path": null,
+  "conversion_trace_path": null
+}

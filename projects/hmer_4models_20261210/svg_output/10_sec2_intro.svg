@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="vi">
+  <rect width="1280" height="720" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="1280" height="8" fill="#2E5AA8"/>
+  <rect x="56" y="72" width="1168" height="176" rx="14" fill="#EFF6FF" stroke="#2E5AA8" stroke-width="1.5"/>
+  <rect x="88" y="98" width="160" height="28" rx="14" fill="#2E5AA8"/>
+  <text x="168" y="116" font-family="Arial" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="1.2">PHẦN 2</text>
+  <text x="88" y="172" font-family="Arial" font-size="34" font-weight="700" fill="#1E293B">Dữ liệu &amp; Quá trình Huấn luyện (8k → 10k)</text>
+  <text x="88" y="212" font-family="Arial" font-size="15" fill="#475569">Phân chia tập Train/Val/Test, diễn biến hội tụ theo epoch, thống kê lỗi token và tăng cường dữ liệu 10k</text>
+  
+  <rect x="56" y="276" width="574" height="100" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="74" y="296" width="72" height="24" rx="12" fill="#EFF6FF"/>
+  <text x="110" y="312" font-family="Arial" font-size="11" font-weight="700" fill="#2E5AA8" text-anchor="middle">SLIDE 11</text>
+  <text x="160" y="313" font-family="Arial" font-size="15" font-weight="700" fill="#1E293B">Phân chia Dataset &amp; Lộ trình Train</text>
+  <text x="74" y="348" font-family="Arial" font-size="12.5" fill="#475569">Train 8.834 / Val 986 / Test 2.346, Vocab 113 &amp; quy trình 2 pha.</text>
+  <rect x="650" y="276" width="574" height="100" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="668" y="296" width="72" height="24" rx="12" fill="#EFF6FF"/>
+  <text x="704" y="312" font-family="Arial" font-size="11" font-weight="700" fill="#2E5AA8" text-anchor="middle">SLIDE 12</text>
+  <text x="754" y="313" font-family="Arial" font-size="15" font-weight="700" fill="#1E293B">Biểu đồ Val ExpRate (8k → 10k)</text>
+  <text x="668" y="348" font-family="Arial" font-size="12.5" fill="#475569">Đường cong hội tụ liên tục và các mốc giảm Learning Rate.</text>
+  <rect x="56" y="394" width="574" height="100" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="74" y="414" width="72" height="24" rx="12" fill="#EFF6FF"/>
+  <text x="110" y="430" font-family="Arial" font-size="11" font-weight="700" fill="#2E5AA8" text-anchor="middle">SLIDE 13</text>
+  <text x="160" y="431" font-family="Arial" font-size="15" font-weight="700" fill="#1E293B">Biểu đồ Loss, Loss_rec &amp; Loss_pos</text>
+  <text x="74" y="466" font-family="Arial" font-size="12.5" fill="#475569">Tách riêng 3 thành phần loss liền mạch từ pha 8k sang 10k.</text>
+  <rect x="650" y="394" width="574" height="100" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="668" y="414" width="72" height="24" rx="12" fill="#EFF6FF"/>
+  <text x="704" y="430" font-family="Arial" font-size="11" font-weight="700" fill="#2E5AA8" text-anchor="middle">SLIDE 14</text>
+  <text x="754" y="431" font-family="Arial" font-size="15" font-weight="700" fill="#1E293B">Thống kê Ký tự Lỗi nhiều nhất</text>
+  <text x="668" y="466" font-family="Arial" font-size="12.5" fill="#475569">Phân tích lỗi ở mức token trên 3.332 ảnh của 4 mô hình.</text>
+  <rect x="56" y="512" width="574" height="100" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="74" y="532" width="72" height="24" rx="12" fill="#EFF6FF"/>
+  <text x="110" y="548" font-family="Arial" font-size="11" font-weight="700" fill="#2E5AA8" text-anchor="middle">SLIDE 15</text>
+  <text x="160" y="549" font-family="Arial" font-size="15" font-weight="700" fill="#1E293B">Tăng cường Dữ liệu 10k</text>
+  <text x="74" y="584" font-family="Arial" font-size="12.5" fill="#475569">Lý do từ thống kê lỗi &amp; cấu trúc 1.145 mẫu bổ sung.</text>
+  <line x1="56" y1="680" x2="1224" y2="680" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="56" y="702" font-family="Arial" font-size="11" fill="#64748B">HMER trên CROHME · CoMER &amp; PosFormer (8k → 10k)</text>
+  <text x="1224" y="702" font-family="Arial" font-size="11" font-weight="700" fill="#475569" text-anchor="end">10 / 22</text>
+</svg>

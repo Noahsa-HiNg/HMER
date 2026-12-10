@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="vi">
+  <rect width="1280" height="720" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="1280" height="8" fill="#BF4520"/>
+  <rect x="0" y="8" width="1280" height="4" fill="#2E5AA8"/>
+
+  <rect x="860" y="60" width="364" height="400" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="888" y="98" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#2E5AA8" letter-spacing="1.2">TỔNG QUAN THỰC NGHIỆM</text>
+  <line x1="888" y1="112" x2="1196" y2="112" stroke="#E2E8F0" stroke-width="1"/>
+
+  <text x="888" y="146" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#BF4520">1. CoMER Fusion (8k &amp; 10k)</text>
+  <text x="888" y="166" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">• 8k: 161 ep (T4, fp32) → TB 60,74% (2014: 61,46%)</text>
+  <text x="888" y="184" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">• 10k: +15 ep FT (A100) → 2019: 62,80% (−24,5% lỗi hiếm)</text>
+
+  <text x="888" y="220" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#2E5AA8">2. PosFormer v3 (8k &amp; 10k)</text>
+  <text x="888" y="240" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">• 8k: 240 ep (A100, bf16, AJS 2 chiều) → TB 61,05%</text>
+  <text x="888" y="258" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">• 10k: +25 ep FT (A100) → TB 61,55% (2019: 64,47%)</text>
+
+  <text x="888" y="294" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E293B">3. Bộ dữ liệu CROHME (8k → 10k)</text>
+  <text x="888" y="314" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">• Train 8k: 8.834 | Extra: +1.145 (~10k) | Vocab: 113</text>
+  <text x="888" y="332" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">• Val 2014: 986 | Test 2016: 1.147 | Test 2019: 1.199</text>
+
+  <rect x="888" y="356" width="308" height="80" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1"/>
+  <text x="904" y="380" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#15803D">Kết quả nổi bật (14 slides)</text>
+  <text x="904" y="400" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1E293B">PosFormer 8k (61,05%) vượt CoMER 8k (60,74%);</text>
+  <text x="904" y="418" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1E293B">PosFormer 10k đạt đỉnh 61,55% (2019: 64,47%).</text>
+
+  <rect x="56" y="88" width="290" height="28" rx="14" fill="#FEF2EE" stroke="#BF4520" stroke-width="1"/>
+  <text x="201" y="106" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#BF4520" text-anchor="middle">BÁO CÁO KHOA HỌC · HMER 2026</text>
+
+  <text x="56" y="170" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="700" fill="#1E293B">So sánh Thực nghiệm</text>
+  <text x="56" y="224" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="700" fill="#BF4520">CoMER <tspan fill="#1E293B">và</tspan> <tspan fill="#2E5AA8">PosFormer</tspan></text>
+  <text x="56" y="274" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="600" fill="#475569">trên bài toán Nhận dạng Công thức Toán viết tay</text>
+
+  <text x="56" y="328" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#475569">Phân tích sâu kiến trúc mạng (ARM, Position Forest, IAC), diễn biến hội tụ theo epoch,</text>
+  <text x="56" y="352" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#475569">kết quả định lượng chi tiết trên CROHME 2014 / 2016 / 2019 và đối chiếu với Paper gốc.</text>
+
+  <rect x="56" y="510" width="272" height="126" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="80" y="544" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#64748B">DỮ LIỆU (8K → 10K)</text>
+  <text x="80" y="590" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#1E293B">9.979 / 3.332</text>
+  <text x="80" y="618" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#475569">Train (8.834 + 1.145) / Tổng mẫu Test</text>
+
+  <rect x="356" y="510" width="272" height="126" rx="10" fill="#FFFFFF" stroke="#BF4520" stroke-width="1.5"/>
+  <text x="380" y="544" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#BF4520">COMER (8K / 10K)</text>
+  <text x="380" y="590" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#BF4520">60,74%</text>
+  <text x="380" y="618" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#475569">TB 8k (2014: 61,46%) · 10k 2019: 62,80%</text>
+
+  <rect x="656" y="510" width="272" height="126" rx="10" fill="#FFFFFF" stroke="#2E5AA8" stroke-width="1.5"/>
+  <text x="680" y="544" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#2E5AA8">POSFORMER (8K)</text>
+  <text x="680" y="590" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#2E5AA8">61,05%</text>
+  <text x="680" y="618" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#475569">240 ep A100 · 2016: 59,81% · 2019: 63,39%</text>
+
+  <rect x="956" y="510" width="268" height="126" rx="10" fill="#F0FDF4" stroke="#15803D" stroke-width="1.5"/>
+  <text x="980" y="544" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#15803D">POSFORMER (10K BEST)</text>
+  <text x="980" y="590" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#15803D">61,55%</text>
+  <text x="980" y="618" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1E293B">2016: 60,33% · 2019: 64,47% (cao nhất)</text>
+
+  <line x1="56" y1="680" x2="1224" y2="680" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="56" y="702" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748B">Nguồn dữ liệu: log.csv, metrics.json (CoMER E4), history.json &amp; results.json (PosFormer), PosFormer.pdf</text>
+  <text x="1224" y="702" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#475569" text-anchor="end">1 / 14</text>
+</svg>

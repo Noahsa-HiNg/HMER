@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="vi">
+
+  <rect width="1280" height="720" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="1280" height="5" fill="#BF4520"/>
+  <text x="56" y="42" font-family="Arial" font-size="11" font-weight="700" fill="#BF4520" letter-spacing="1.5">MỤC LỤC BÀI TRÌNH BÀY</text>
+  <text x="56" y="76" font-family="Arial" font-size="28" font-weight="700" fill="#1E293B">Cấu trúc 4 Phần của Báo cáo Thực nghiệm HMER</text>
+  <text x="56" y="102" font-family="Arial" font-size="14" fill="#475569">Từ bài toán, kiến trúc mô hình, quy trình huấn luyện 8k → 10k đến đánh giá toàn diện và đề xuất</text>
+  <line x1="56" y1="118" x2="1224" y2="118" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Part 1 -->
+  <rect x="56" y="142" width="572" height="246" rx="12" fill="#FFFFFF" stroke="#BF4520" stroke-width="1.5"/>
+  <rect x="56" y="142" width="572" height="44" rx="12" fill="#BF4520"/>
+  <rect x="56" y="172" width="572" height="14" fill="#BF4520"/>
+  <text x="80" y="170" font-family="Arial" font-size="16" font-weight="700" fill="#FFFFFF">PHẦN 1 · BÀI TOÁN &amp; KIẾN TRÚC MÔ HÌNH</text>
+  <text x="604" y="170" font-family="Arial" font-size="12" font-weight="700" fill="#FED7AA" text-anchor="end">Slide 03 – 09</text>
+  <text x="80" y="216" font-family="Arial" font-size="13" fill="#1E293B">• <tspan font-weight="700">Slide 04:</tspan> Thách thức HMER &amp; tổng quan bộ dữ liệu CROHME</text>
+  <text x="80" y="244" font-family="Arial" font-size="13" fill="#1E293B">• <tspan font-weight="700">Slide 05:</tspan> 4 mẫu ảnh thực tế CROHME 2014 &amp; ca đúng/sai</text>
+  <text x="80" y="272" font-family="Arial" font-size="13" fill="#1E293B">• <tspan font-weight="700">Slide 06:</tspan> Sơ đồ kiến trúc CoMER &amp; luồng Fusion ARM</text>
+  <text x="80" y="300" font-family="Arial" font-size="13" fill="#1E293B">• <tspan font-weight="700">Slide 07:</tspan> Sơ đồ kiến trúc PosFormer (Position Forest + IAC)</text>
+  <text x="80" y="328" font-family="Arial" font-size="13" fill="#1E293B">• <tspan font-weight="700">Slide 08:</tspan> Cơ sở toán học cốt lõi (Coverage, IAC, Loss)</text>
+  <text x="80" y="356" font-family="Arial" font-size="13" fill="#1E293B">• <tspan font-weight="700">Slide 09:</tspan> Phân tích điểm mạnh &amp; điểm yếu hai mô hình</text>
+
+  <!-- Part 2 -->
+  <rect x="652" y="142" width="572" height="246" rx="12" fill="#FFFFFF" stroke="#2E5AA8" stroke-width="1.5"/>
+  <rect x="652" y="142" width="572" height="44" rx="12" fill="#2E5AA8"/>
+  <rect x="652" y="172" width="572" height="14" fill="#2E5AA8"/>
+  <text x="676" y="170" font-family="Arial" font-size="16" font-weight="700" fill="#FFFFFF">PHẦN 2 · DỮ LIỆU &amp; HUẤN LUYỆN (8K → 10K)</text>
+  <text x="1200" y="170" font-family="Arial" font-size="12" font-weight="700" fill="#BFDBFE" text-anchor="end">Slide 10 – 15</text>
+  <text x="676" y="216" font-family="Arial" font-size="13" fill="#1E293B">• <tspan font-weight="700">Slide 11:</tspan> Phân chia tập Train / Val / Test &amp; lộ trình 2 pha</text>
+  <text x="676" y="246" font-family="Arial" font-size="13" fill="#1E293B">• <tspan font-weight="700">Slide 12:</tspan> Biểu đồ Validation ExpRate (%) liên tục 8k → 10k</text>
+  <text x="676" y="276" font-family="Arial" font-size="13" fill="#1E293B">• <tspan font-weight="700">Slide 13:</tspan> Biểu đồ Train Loss, loss_rec &amp; loss_pos (8k → 10k)</text>
+  <text x="676" y="306" font-family="Arial" font-size="13" fill="#1E293B">• <tspan font-weight="700">Slide 14:</tspan> Thống kê ký tự lỗi nhiều nhất của 4 mô hình</text>
+  <text x="676" y="336" font-family="Arial" font-size="13" fill="#1E293B">• <tspan font-weight="700">Slide 15:</tspan> Lý do tăng cường 10k &amp; cấu trúc 1.145 mẫu bổ sung</text>
+
+  <!-- Part 3 -->
+  <rect x="56" y="408" width="572" height="246" rx="12" fill="#FFFFFF" stroke="#15803D" stroke-width="1.5"/>
+  <rect x="56" y="408" width="572" height="44" rx="12" fill="#15803D"/>
+  <rect x="56" y="438" width="572" height="14" fill="#15803D"/>
+  <text x="80" y="436" font-family="Arial" font-size="16" font-weight="700" fill="#FFFFFF">PHẦN 3 · KẾT QUẢ ĐÁNH GIÁ &amp; SO SÁNH</text>
+  <text x="604" y="436" font-family="Arial" font-size="12" font-weight="700" fill="#BBF7D0" text-anchor="end">Slide 16 – 20</text>
+  <text x="80" y="484" font-family="Arial" font-size="13" fill="#1E293B">• <tspan font-weight="700">Slide 17:</tspan> Biểu đồ ExpRate 4 mô hình trên CROHME 14/16/19</text>
+  <text x="80" y="516" font-family="Arial" font-size="13" fill="#1E293B">• <tspan font-weight="700">Slide 18:</tspan> Phân tích sâu hiệu năng CoMER (độ dài, TER, ngoặc)</text>
+  <text x="80" y="548" font-family="Arial" font-size="13" fill="#1E293B">• <tspan font-weight="700">Slide 19:</tspan> Phân tích sâu PosFormer, Ablation &amp; tập lồng MNE</text>
+  <text x="80" y="580" font-family="Arial" font-size="13" fill="#1E293B">• <tspan font-weight="700">Slide 20:</tspan> Bảng so sánh toàn diện cấu hình, thời lượng &amp; credit</text>
+
+  <!-- Part 4 -->
+  <rect x="652" y="408" width="572" height="246" rx="12" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+  <rect x="652" y="408" width="572" height="44" rx="12" fill="#1E293B"/>
+  <rect x="652" y="438" width="572" height="14" fill="#1E293B"/>
+  <text x="676" y="436" font-family="Arial" font-size="16" font-weight="700" fill="#FFFFFF">PHẦN 4 · KẾT LUẬN &amp; HƯỚNG PHÁT TRIỂN</text>
+  <text x="1200" y="436" font-family="Arial" font-size="12" font-weight="700" fill="#CBD5E1" text-anchor="end">Slide 21 – 22</text>
+  <text x="676" y="484" font-family="Arial" font-size="13" fill="#1E293B">• <tspan font-weight="700">Slide 21:</tspan> Giới thiệu phần tổng kết đề tài</text>
+  <text x="676" y="516" font-family="Arial" font-size="13" fill="#1E293B">• <tspan font-weight="700">Slide 22:</tspan> Kết luận chính &amp; 4 hướng phát triển tiếp theo:</text>
+  <text x="692" y="546" font-family="Arial" font-size="12.5" fill="#475569">– Đánh giá AJS trực tiếp lúc validation cho PosFormer</text>
+  <text x="692" y="572" font-family="Arial" font-size="12.5" fill="#475569">– Ràng buộc cú pháp cân bằng ngoặc &#123;&#125; khi beam search</text>
+  <text x="692" y="598" font-family="Arial" font-size="12.5" fill="#475569">– Mở rộng huấn luyện với dữ liệu MathWriting</text>
+
+  <line x1="56" y1="680" x2="1224" y2="680" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="56" y="702" font-family="Arial" font-size="11" fill="#64748B">HMER trên CROHME · So sánh thực nghiệm CoMER Fusion vs PosFormer</text>
+  <text x="1224" y="702" font-family="Arial" font-size="11" font-weight="700" fill="#475569" text-anchor="end">2 / 22</text>
+</svg>

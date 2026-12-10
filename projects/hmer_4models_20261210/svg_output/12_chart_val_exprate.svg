@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="vi">
+
+  <rect width="1280" height="720" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="1280" height="5" fill="#BF4520"/>
+  <text x="56" y="42" font-family="Arial" font-size="11" font-weight="700" fill="#BF4520" letter-spacing="1.5">PHẦN 2 · HUẤN LUYỆN (2/5)</text>
+  <text x="56" y="76" font-family="Arial" font-size="28" font-weight="700" fill="#1E293B">Biểu đồ Validation ExpRate (%) theo Epoch (8k → 10k)</text>
+  <text x="56" y="102" font-family="Arial" font-size="14" fill="#475569">Chuỗi kéo dài liên tục từ giai đoạn huấn luyện 8k sang fine-tune 10k mẫu trên CROHME 2014</text>
+  <line x1="56" y1="118" x2="1224" y2="118" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <rect x="56" y="136" width="1168" height="464" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="120" y="162" font-family="Arial" font-size="11" font-weight="700" fill="#475569">VAL EXPRATE (%) TRÊN CROHME 2014 THEO EPOCH — CHUỖI KÉO DÀI 8K → 10K FINE-TUNE</text>
+
+  <rect x="730.1" y="175" width="54.8" height="360" fill="#FEF2EE" opacity="0.7"/>
+  <rect x="1028.6" y="175" width="92.5" height="360" fill="#EFF6FF" opacity="0.85"/>
+
+  <line x1="120" y1="483.6" x2="1140" y2="483.6" stroke="#E2E8F0" stroke-width="1"/><text x="108" y="487.6" font-family="Arial" font-size="11" fill="#475569" text-anchor="end">10%</text><line x1="120" y1="432.1" x2="1140" y2="432.1" stroke="#E2E8F0" stroke-width="1"/><text x="108" y="436.1" font-family="Arial" font-size="11" fill="#475569" text-anchor="end">20%</text><line x1="120" y1="380.7" x2="1140" y2="380.7" stroke="#E2E8F0" stroke-width="1"/><text x="108" y="384.7" font-family="Arial" font-size="11" fill="#475569" text-anchor="end">30%</text><line x1="120" y1="329.3" x2="1140" y2="329.3" stroke="#E2E8F0" stroke-width="1"/><text x="108" y="333.3" font-family="Arial" font-size="11" fill="#475569" text-anchor="end">40%</text><line x1="120" y1="277.9" x2="1140" y2="277.9" stroke="#E2E8F0" stroke-width="1"/><text x="108" y="281.9" font-family="Arial" font-size="11" fill="#475569" text-anchor="end">50%</text><line x1="120" y1="226.4" x2="1140" y2="226.4" stroke="#E2E8F0" stroke-width="1"/><text x="108" y="230.4" font-family="Arial" font-size="11" fill="#475569" text-anchor="end">60%</text><line x1="120" y1="175.0" x2="1140" y2="175.0" stroke="#E2E8F0" stroke-width="1"/><text x="108" y="179.0" font-family="Arial" font-size="11" fill="#475569" text-anchor="end">70%</text>
+  <line x1="120" y1="535" x2="1140" y2="535" stroke="#475569" stroke-width="1.5"/>
+  <line x1="120" y1="175" x2="120" y2="535" stroke="#475569" stroke-width="1.5"/>
+  <text x="108" y="539" font-family="Arial" font-size="11" fill="#475569" text-anchor="end">0%</text>
+  <line x1="120.0" y1="535" x2="120.0" y2="541" stroke="#475569" stroke-width="1"/><text x="120.0" y="558" font-family="Arial" font-size="11" fill="#475569" text-anchor="middle">ep 0</text><line x1="271.1" y1="535" x2="271.1" y2="541" stroke="#475569" stroke-width="1"/><text x="271.1" y="558" font-family="Arial" font-size="11" fill="#475569" text-anchor="middle">ep 40</text><line x1="422.2" y1="535" x2="422.2" y2="541" stroke="#475569" stroke-width="1"/><text x="422.2" y="558" font-family="Arial" font-size="11" fill="#475569" text-anchor="middle">ep 80</text><line x1="573.3" y1="535" x2="573.3" y2="541" stroke="#475569" stroke-width="1"/><text x="573.3" y="558" font-family="Arial" font-size="11" fill="#475569" text-anchor="middle">ep 120</text><line x1="724.4" y1="535" x2="724.4" y2="541" stroke="#475569" stroke-width="1"/><text x="724.4" y="558" font-family="Arial" font-size="11" fill="#475569" text-anchor="middle">ep 160</text><line x1="875.6" y1="535" x2="875.6" y2="541" stroke="#475569" stroke-width="1"/><text x="875.6" y="558" font-family="Arial" font-size="11" fill="#475569" text-anchor="middle">ep 200</text><line x1="1026.7" y1="535" x2="1026.7" y2="541" stroke="#475569" stroke-width="1"/><text x="1026.7" y="558" font-family="Arial" font-size="11" fill="#475569" text-anchor="middle">ep 240</text><line x1="1121.1" y1="535" x2="1121.1" y2="541" stroke="#475569" stroke-width="1"/><text x="1121.1" y="558" font-family="Arial" font-size="11" fill="#475569" text-anchor="middle">ep 265</text>
+
+  <line x1="730.1" y1="175" x2="730.1" y2="535" stroke="#BF4520" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <rect x="734.1" y="382" width="112" height="20" rx="4" fill="#FEF2EE"/>
+  <text x="740.1" y="396" font-family="Arial" font-size="10" font-weight="700" fill="#BF4520">CoMER 10k FT</text>
+
+  <line x1="1028.6" y1="175" x2="1028.6" y2="535" stroke="#2E5AA8" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <rect x="1032.6" y="382" width="90" height="20" rx="4" fill="#EFF6FF"/>
+  <text x="1038.6" y="396" font-family="Arial" font-size="10" font-weight="700" fill="#2E5AA8">PF 10k FT</text>
+
+  <line x1="796.2" y1="175" x2="796.2" y2="535" stroke="#2E5AA8" stroke-width="1.1" stroke-dasharray="5,4"/>
+  <rect x="638.2" y="182" width="152" height="20" rx="4" fill="#EFF6FF"/>
+  <text x="788.2" y="196" font-family="Arial" font-size="10" font-weight="700" fill="#2E5AA8" text-anchor="end">PF LR → 0.02 (ep 179)</text>
+
+  <line x1="909.6" y1="175" x2="909.6" y2="535" stroke="#2E5AA8" stroke-width="1.1" stroke-dasharray="3,4" opacity="0.8"/>
+  <rect x="751.6" y="210" width="152" height="20" rx="4" fill="#EFF6FF"/>
+  <text x="901.6" y="224" font-family="Arial" font-size="10" font-weight="700" fill="#2E5AA8" text-anchor="end">PF → 0.005 (ep 209)</text>
+
+  <line x1="535.6" y1="175" x2="535.6" y2="535" stroke="#BF4520" stroke-width="1.1" stroke-dasharray="5,4"/>
+  <rect x="349.6" y="220" width="180" height="20" rx="4" fill="#FEF2EE"/>
+  <text x="527.6" y="234" font-family="Arial" font-size="10" font-weight="700" fill="#BF4520" text-anchor="end">CoMER LR → 0.02 (ep 110)</text>
+
+  <polyline points="127.6,535.0 135.1,534.5 142.7,532.4 150.2,526.7 157.8,502.1 165.3,478.2 172.9,502.7 180.4,455.2 188.0,445.8 195.6,406.2 203.1,405.7 210.7,373.8 218.2,377.5 225.8,367.0 233.3,372.3 240.9,383.7 248.4,361.3 256.0,355.1 263.6,348.8 271.1,331.6 278.7,360.2 286.2,354.5 293.8,360.8 301.3,339.4 308.9,333.7 316.4,330.5 324.0,352.4 331.6,335.3 339.1,330.0 346.7,335.8 354.2,329.0 361.8,332.1 369.3,316.5 376.9,324.3 384.4,325.3 392.0,325.3 399.6,307.1 407.1,356.1 414.7,318.0 422.2,312.3 429.8,302.9 437.3,348.3 444.9,346.2 452.4,317.0 460.0,330.0 467.6,368.6 475.1,325.3 482.7,339.4 490.2,298.2 497.8,317.5 505.3,306.6 512.9,316.5 520.4,332.1 528.0,305.0 535.6,317.0 543.1,295.1 550.7,377.0 558.2,327.9 565.8,309.2 573.3,306.6 580.9,316.5 588.4,298.2 596.0,321.7 603.6,302.4 611.1,296.6 618.7,289.3 626.2,300.8 633.8,300.8 641.3,298.7 648.9,337.3 656.4,338.9 664.0,310.2 671.6,282.0 679.1,291.4 686.7,290.9 694.2,288.3 701.8,289.3 709.3,281.5 716.9,287.8 724.4,309.2 732.0,337.8 739.6,283.1 747.1,291.4 754.7,302.9 762.2,293.0 769.8,308.1 777.3,298.2 784.9,288.3 792.4,288.3 800.0,266.9 807.6,250.2 815.1,259.1 822.7,240.8 830.2,248.6 837.8,248.6 845.3,241.9 852.9,254.4 860.4,254.9 868.0,251.3 875.6,245.5 883.1,246.5 890.7,253.3 898.2,248.6 905.8,248.6 913.3,245.0 920.9,235.6 928.4,236.7 936.0,236.7 943.6,234.6 951.1,232.5 958.7,234.0 966.2,232.5 973.8,237.2 981.3,229.4 988.9,230.4 996.4,236.1 1004.0,232.5 1011.6,238.2 1019.1,230.4 1026.7,237.2" fill="none" stroke="#2E5AA8" stroke-width="2.0" stroke-linejoin="round"/>
+  <polyline points="1026.7,237.2 1030.4,237.2 1034.2,234.6 1038.0,234.6 1041.8,246.0 1045.6,237.7 1049.3,239.8 1053.1,237.7 1056.9,233.5 1060.7,239.2 1064.4,235.1 1068.2,232.5 1072.0,235.1 1075.8,237.2 1079.6,240.8 1083.3,234.6 1087.1,238.2 1090.9,238.7 1094.7,237.2 1098.4,233.0 1102.2,236.1 1106.0,235.1 1109.8,242.9 1113.6,237.2 1117.3,236.7 1121.1,233.5" fill="none" stroke="#1D4ED8" stroke-width="2.6" stroke-linejoin="round"/>
+  <polyline points="123.8,535.0 131.3,527.2 138.9,491.7 146.4,463.6 154.0,419.2 161.6,380.1 169.1,364.5 176.7,360.2 184.2,333.7 191.8,324.8 199.3,323.2 206.9,343.6 214.4,317.0 222.0,339.4 229.6,293.0 237.1,294.6 244.7,300.3 252.2,299.8 259.8,306.0 267.3,311.2 274.9,280.5 282.4,294.0 290.0,313.3 297.6,290.4 305.1,281.5 312.7,287.3 320.2,313.9 327.8,299.8 335.3,323.2 342.9,286.2 350.4,276.3 358.0,287.3 365.6,284.1 373.1,302.4 380.7,300.3 388.2,284.6 395.8,270.0 403.3,300.8 410.9,275.7 418.4,286.7 426.0,266.4 433.6,273.2 441.1,263.3 448.7,261.1 456.2,320.1 463.8,298.2 471.3,274.2 478.9,274.2 486.4,293.5 494.0,283.6 501.6,361.3 509.1,284.1 516.7,265.9 524.2,271.1 531.8,268.4 539.3,226.2 546.9,232.5 554.4,226.2 562.0,224.7 569.6,226.7 577.1,218.9 584.7,225.7 592.2,225.7 599.8,221.0 607.3,232.0 614.9,232.5 622.4,229.9 630.0,234.0 637.6,234.0 645.1,228.3 652.7,224.1 660.2,225.2 667.8,221.5 675.3,226.7 682.9,219.9 690.4,222.1 698.0,226.2 705.6,222.1 713.1,221.0 720.7,223.6 728.2,222.1" fill="none" stroke="#BF4520" stroke-width="2.4" stroke-linejoin="round"/>
+  <polyline points="728.2,222.1 732.0,235.6 735.8,237.2 739.6,242.4 743.3,232.0 747.1,228.8 750.9,228.8 754.7,228.3 758.4,241.9 762.2,231.4 766.0,235.6 769.8,230.4 773.6,227.8 777.3,230.9 781.1,224.7 784.9,233.0" fill="none" stroke="#9A3412" stroke-width="2.6" stroke-linejoin="round"/>
+
+  <circle cx="577.1" cy="218.9" r="5" fill="#BF4520" stroke="#FFFFFF" stroke-width="2"/>
+  <rect x="509.1" y="188.9" width="136" height="20" rx="4" fill="#BF4520"/>
+  <text x="577.1" y="202.9" font-family="Arial" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">61,46% (ep 121)</text>
+
+  <circle cx="981.3" cy="229.4" r="5" fill="#2E5AA8" stroke="#FFFFFF" stroke-width="2"/>
+  <rect x="913.3" y="199.4" width="136" height="20" rx="4" fill="#2E5AA8"/>
+  <text x="981.3" y="213.4" font-family="Arial" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">59,43% (ep 228)</text>
+
+  <circle cx="1121.1" cy="233.5" r="4.5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="1127.1" y="237.5" font-family="Arial" font-size="10" font-weight="700" fill="#1D4ED8">58,62%</text>
+
+  <line x1="120" y1="572" x2="1140" y2="572" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="120" y="580" width="16" height="8" rx="2" fill="#BF4520"/>
+  <text x="142" y="588" font-family="Arial" font-size="11.5" font-weight="700" fill="#1E293B">CoMER 8k (0–161)</text>
+  <rect x="300" y="580" width="16" height="8" rx="2" fill="#9A3412"/>
+  <text x="322" y="588" font-family="Arial" font-size="11.5" font-weight="700" fill="#1E293B">CoMER 10k FT (162–176)</text>
+  <rect x="515" y="580" width="16" height="8" rx="2" fill="#2E5AA8"/>
+  <text x="537" y="588" font-family="Arial" font-size="11.5" font-weight="700" fill="#1E293B">PosFormer 8k (1–240)</text>
+  <rect x="720" y="580" width="16" height="8" rx="2" fill="#1D4ED8"/>
+  <text x="742" y="588" font-family="Arial" font-size="11.5" font-weight="700" fill="#1E293B">PosFormer 10k FT (241–265 → Test 2019: 64,47%)</text>
+
+  <rect x="56" y="612" width="572" height="54" rx="8" fill="#FEF2EE" stroke="#BF4520" stroke-width="1"/>
+  <text x="76" y="635" font-family="Arial" font-size="12.5" font-weight="700" fill="#BF4520">CoMER 8k → 10k (ep 0–161 → 162–176):</text>
+  <text x="76" y="654" font-family="Arial" font-size="12" fill="#1E293B">8k đạt đỉnh 61,46% ở ep 121; FT 10k thêm 15 ep giúp CROHME 2019 tăng +1,42% (62,80%).</text>
+
+  <rect x="652" y="612" width="572" height="54" rx="8" fill="#EFF6FF" stroke="#2E5AA8" stroke-width="1"/>
+  <text x="672" y="635" font-family="Arial" font-size="12.5" font-weight="700" fill="#2E5AA8">PosFormer 8k → 10k (ep 1–240 → 241–265):</text>
+  <text x="672" y="654" font-family="Arial" font-size="12" fill="#1E293B">Val greedy đạt 59,43% (8k) và 58,62% (10k FT); Test AJS đạt kỷ lục 64,47% (2019).</text>
+
+  <line x1="56" y1="680" x2="1224" y2="680" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="56" y="702" font-family="Arial" font-size="11" fill="#64748B">HMER trên CROHME · So sánh thực nghiệm CoMER Fusion vs PosFormer</text>
+  <text x="1224" y="702" font-family="Arial" font-size="11" font-weight="700" fill="#475569" text-anchor="end">12 / 22</text>
+</svg>
