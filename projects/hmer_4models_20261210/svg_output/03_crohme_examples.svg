@@ -1,85 +1,85 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="vi">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="vi" font-family="Arial">
 
-  <rect width="1280" height="720" fill="#F8FAFC"/>
-  <rect x="0" y="0" width="1280" height="5" fill="#BF4520"/>
-  <text x="56" y="42" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#BF4520" letter-spacing="1.5">02 · VÍ DỤ THỰC TẾ CROHME</text>
-  <text x="56" y="76" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1E293B">Mẫu ảnh CROHME 2014 &amp; Phân tích ca đúng / sai</text>
-  <text x="56" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#475569">4 mẫu ảnh thực tế (nét đen trên nền trắng) minh họa từ biểu thức đơn giản đến cấu trúc lồng sâu</text>
-  <line x1="56" y1="118" x2="1224" y2="118" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect width="1280" height="720" fill="#F8FAFC" />
+  <rect x="0" y="0" width="1280" height="5" fill="#BF4520" />
+  <text x="56" y="42" font-size="11" font-weight="700" fill="#BF4520" letter-spacing="1.5">02 · VÍ DỤ THỰC TẾ CROHME</text>
+  <text x="56" y="76" font-size="28" font-weight="700" fill="#1E293B">Mẫu ảnh CROHME 2014 &amp; Phân tích ca đúng / sai</text>
+  <text x="56" y="102" font-size="14" fill="#475569">4 mẫu ảnh thực tế (nét đen trên nền trắng) minh họa từ biểu thức đơn giản đến cấu trúc lồng sâu</text>
+  <line x1="56" y1="118" x2="1224" y2="118" stroke="#E2E8F0" stroke-width="1.5" />
 
-  <rect x="56" y="138" width="274" height="432" rx="10" fill="#FFFFFF" stroke="#15803D" stroke-width="1.5"/>
-  <rect x="74" y="156" width="106" height="24" rx="12" fill="#F0FDF4"/>
-  <text x="127" y="172" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="700" fill="#15803D" text-anchor="middle">ĐƠN GIẢN · ĐÚNG</text>
-  <text x="312" y="172" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#64748B" text-anchor="end">27_em_120</text>
-  <rect x="74" y="192" width="238" height="144" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
-  <image href="../images/ex_simple_27_em_120.png" x="86" y="204" width="214" height="120" preserveAspectRatio="xMidYMid meet"/>
-  <text x="74" y="362" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="700" fill="#475569">GROUND TRUTH:</text>
+  <rect x="56" y="138" width="274" height="432" rx="10" fill="#FFFFFF" stroke="#15803D" stroke-width="1.5" />
+  <rect x="74" y="156" width="106" height="24" rx="12" fill="#F0FDF4" />
+  <text x="127" y="172" font-size="10.5" font-weight="700" fill="#15803D" text-anchor="middle">ĐƠN GIẢN · ĐÚNG</text>
+  <text x="312" y="172" font-size="10.5" fill="#64748B" text-anchor="end">27_em_120</text>
+  <rect x="74" y="192" width="238" height="144" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+  <image href="../images/ex_simple_27_em_120.png" x="86" y="204" width="214" height="120" preserveAspectRatio="xMidYMid meet" />
+  <text x="74" y="362" font-size="10.5" font-weight="700" fill="#475569">GROUND TRUTH:</text>
   <g id="ex1-gt" data-pptx-replace-with="formula" data-pptx-x="74" data-pptx-y="370" data-pptx-width="238" data-pptx-height="66" data-pptx-bounds="74 370 238 66">
     <metadata type="application/json"><![CDATA[{"latex": "\\sqrt{15}", "display": "block", "font_size": 24, "color": "#1E293B", "align": "center"}]]></metadata>
-    <text x="193.0" y="411.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#1E293B">√15</text>
+    <text x="193.0" y="411.4" text-anchor="middle" font-size="24" fill="#1E293B">√15</text>
   </g>
-  <line x1="74" y1="448" x2="312" y2="448" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="74" y="472" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#15803D">CoMER: Đúng (ED = 0)</text>
-  <text x="74" y="494" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#2E5AA8">PosFormer: Đúng (ED = 0)</text>
-  <text x="74" y="518" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">• Độ dài: 5 token (69×65 px).</text>
-  <text x="74" y="540" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">• Nhóm ≤10: CoMER 72,8% | PF 71,5%.</text>
+  <line x1="74" y1="448" x2="312" y2="448" stroke="#E2E8F0" stroke-width="1" />
+  <text x="74" y="472" font-size="12.5" font-weight="700" fill="#15803D">CoMER: Đúng (ED = 0)</text>
+  <text x="74" y="494" font-size="12.5" font-weight="700" fill="#2E5AA8">PosFormer: Đúng (ED = 0)</text>
+  <text x="74" y="518" font-size="12" fill="#475569">• Độ dài: 5 token (69×65 px).</text>
+  <text x="74" y="540" font-size="12" fill="#475569">• Nhóm ≤10: CoMER 72,8% | PF 71,5%.</text>
 
-  <rect x="354" y="138" width="274" height="432" rx="10" fill="#FFFFFF" stroke="#15803D" stroke-width="1.5"/>
-  <rect x="372" y="156" width="112" height="24" rx="12" fill="#F0FDF4"/>
-  <text x="428" y="172" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="700" fill="#15803D" text-anchor="middle">TÍCH PHÂN · ĐÚNG</text>
-  <text x="610" y="172" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#64748B" text-anchor="end">RIT_2014_228</text>
-  <rect x="372" y="192" width="238" height="144" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
-  <image href="../images/ex_nested_RIT_2014_228.png" x="384" y="204" width="214" height="120" preserveAspectRatio="xMidYMid meet"/>
-  <text x="372" y="362" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="700" fill="#475569">GROUND TRUTH:</text>
+  <rect x="354" y="138" width="274" height="432" rx="10" fill="#FFFFFF" stroke="#15803D" stroke-width="1.5" />
+  <rect x="372" y="156" width="112" height="24" rx="12" fill="#F0FDF4" />
+  <text x="428" y="172" font-size="10.5" font-weight="700" fill="#15803D" text-anchor="middle">TÍCH PHÂN · ĐÚNG</text>
+  <text x="610" y="172" font-size="10.5" fill="#64748B" text-anchor="end">RIT_2014_228</text>
+  <rect x="372" y="192" width="238" height="144" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+  <image href="../images/ex_nested_RIT_2014_228.png" x="384" y="204" width="214" height="120" preserveAspectRatio="xMidYMid meet" />
+  <text x="372" y="362" font-size="10.5" font-weight="700" fill="#475569">GROUND TRUTH:</text>
   <g id="ex2-gt" data-pptx-replace-with="formula" data-pptx-x="372" data-pptx-y="370" data-pptx-width="238" data-pptx-height="66" data-pptx-bounds="372 370 238 66">
     <metadata type="application/json"><![CDATA[{"latex": "\\int u^8 \\frac{du}{12}", "display": "block", "font_size": 22, "color": "#1E293B", "align": "center"}]]></metadata>
-    <text x="491.0" y="410.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#1E293B">∫ u⁸ (du / 12)</text>
+    <text x="491.0" y="410.7" text-anchor="middle" font-size="22" fill="#1E293B">∫ u⁸ (du / 12)</text>
   </g>
-  <line x1="372" y1="448" x2="610" y2="448" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="372" y="472" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#15803D">CoMER: Đúng (ED = 0)</text>
-  <text x="372" y="494" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#2E5AA8">PosFormer: Đúng (ED = 0)</text>
-  <text x="372" y="518" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">• Độ dài: 12 token (145×106 px).</text>
-  <text x="372" y="540" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">• Cả 2 xử lý tốt tích phân + phân số.</text>
+  <line x1="372" y1="448" x2="610" y2="448" stroke="#E2E8F0" stroke-width="1" />
+  <text x="372" y="472" font-size="12.5" font-weight="700" fill="#15803D">CoMER: Đúng (ED = 0)</text>
+  <text x="372" y="494" font-size="12.5" font-weight="700" fill="#2E5AA8">PosFormer: Đúng (ED = 0)</text>
+  <text x="372" y="518" font-size="12" fill="#475569">• Độ dài: 12 token (145×106 px).</text>
+  <text x="372" y="540" font-size="12" fill="#475569">• Cả 2 xử lý tốt tích phân + phân số.</text>
 
-  <rect x="652" y="138" width="274" height="432" rx="10" fill="#FFFFFF" stroke="#2E5AA8" stroke-width="1.5"/>
-  <rect x="670" y="156" width="120" height="24" rx="12" fill="#EFF6FF"/>
-  <text x="730" y="172" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="700" fill="#2E5AA8" text-anchor="middle">MŨ LỒNG · ĐÚNG</text>
-  <text x="908" y="172" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#64748B" text-anchor="end">513_em_311</text>
-  <rect x="670" y="192" width="238" height="144" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
-  <image href="../images/ex_nested_513_em_311.png" x="682" y="204" width="214" height="120" preserveAspectRatio="xMidYMid meet"/>
-  <text x="670" y="362" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="700" fill="#475569">GROUND TRUTH:</text>
+  <rect x="652" y="138" width="274" height="432" rx="10" fill="#FFFFFF" stroke="#2E5AA8" stroke-width="1.5" />
+  <rect x="670" y="156" width="120" height="24" rx="12" fill="#EFF6FF" />
+  <text x="730" y="172" font-size="10.5" font-weight="700" fill="#2E5AA8" text-anchor="middle">MŨ LỒNG · ĐÚNG</text>
+  <text x="908" y="172" font-size="10.5" fill="#64748B" text-anchor="end">513_em_311</text>
+  <rect x="670" y="192" width="238" height="144" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+  <image href="../images/ex_nested_513_em_311.png" x="682" y="204" width="214" height="120" preserveAspectRatio="xMidYMid meet" />
+  <text x="670" y="362" font-size="10.5" font-weight="700" fill="#475569">GROUND TRUTH:</text>
   <g id="ex3-gt" data-pptx-replace-with="formula" data-pptx-x="670" data-pptx-y="370" data-pptx-width="238" data-pptx-height="66" data-pptx-bounds="670 370 238 66">
     <metadata type="application/json"><![CDATA[{"latex": "10^{\\frac{1}{10}}", "display": "block", "font_size": 24, "color": "#1E293B", "align": "center"}]]></metadata>
-    <text x="789.0" y="411.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#1E293B">10^(1/10)</text>
+    <text x="789.0" y="411.4" text-anchor="middle" font-size="24" fill="#1E293B">10^(1/10)</text>
   </g>
-  <line x1="670" y1="448" x2="908" y2="448" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="670" y="472" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#15803D">CoMER: Đúng (ED = 0)</text>
-  <text x="670" y="494" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#B91C1C">PosFormer: Sai 1 token (ED = 1)</text>
-  <text x="670" y="518" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1E293B">• Nhầm 0 → <tspan font-weight="700" fill="#B91C1C">n</tspan> ở mẫu số (1/(1n)).</text>
-  <text x="670" y="540" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">• Đúng cấu trúc mũ lồng (121×139 px).</text>
+  <line x1="670" y1="448" x2="908" y2="448" stroke="#E2E8F0" stroke-width="1" />
+  <text x="670" y="472" font-size="12.5" font-weight="700" fill="#15803D">CoMER: Đúng (ED = 0)</text>
+  <text x="670" y="494" font-size="12.5" font-weight="700" fill="#B91C1C">PosFormer: Sai 1 token (ED = 1)</text>
+  <text x="670" y="518" font-size="12" fill="#1E293B">• Nhầm 0 → <tspan font-weight="700" fill="#B91C1C">n</tspan> ở mẫu số (1/(1n)).</text>
+  <text x="670" y="540" font-size="12" fill="#475569">• Đúng cấu trúc mũ lồng (121×139 px).</text>
 
-  <rect x="950" y="138" width="274" height="432" rx="10" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.5"/>
-  <rect x="968" y="156" width="124" height="24" rx="12" fill="#FEF2F2"/>
-  <text x="1030" y="172" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="700" fill="#B91C1C" text-anchor="middle">CA LỖI · ED = 2</text>
-  <text x="1206" y="172" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#64748B" text-anchor="end">RIT_2014_101</text>
-  <rect x="968" y="192" width="238" height="144" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
-  <image href="../images/ex_error_RIT_2014_101.png" x="980" y="204" width="214" height="120" preserveAspectRatio="xMidYMid meet"/>
-  <text x="968" y="362" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="700" fill="#475569">GROUND TRUTH:</text>
+  <rect x="950" y="138" width="274" height="432" rx="10" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.5" />
+  <rect x="968" y="156" width="124" height="24" rx="12" fill="#FEF2F2" />
+  <text x="1030" y="172" font-size="10.5" font-weight="700" fill="#B91C1C" text-anchor="middle">CA LỖI · ED = 2</text>
+  <text x="1206" y="172" font-size="10.5" fill="#64748B" text-anchor="end">RIT_2014_101</text>
+  <rect x="968" y="192" width="238" height="144" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+  <image href="../images/ex_error_RIT_2014_101.png" x="980" y="204" width="214" height="120" preserveAspectRatio="xMidYMid meet" />
+  <text x="968" y="362" font-size="10.5" font-weight="700" fill="#475569">GROUND TRUTH:</text>
   <g id="ex4-gt" data-pptx-replace-with="formula" data-pptx-x="968" data-pptx-y="370" data-pptx-width="238" data-pptx-height="66" data-pptx-bounds="968 370 238 66">
     <metadata type="application/json"><![CDATA[{"latex": "\\frac{1}{2}\\left(1-\\sqrt{\\frac{\\gamma}{1+\\gamma_0}}\\right)", "display": "block", "font_size": 18, "color": "#1E293B", "align": "center"}]]></metadata>
-    <text x="1087.0" y="409.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#1E293B">1/2 (1 - √(γ / (1 + γ₀)))</text>
+    <text x="1087.0" y="409.3" text-anchor="middle" font-size="18" fill="#1E293B">1/2 (1 - √(γ / (1 + γ₀)))</text>
   </g>
-  <line x1="968" y1="448" x2="1206" y2="448" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="968" y="472" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#B91C1C">CoMER (ED = 3): <tspan font-weight="400" fill="#1E293B">γ → 8, thiếu &#125;</tspan></text>
-  <text x="968" y="494" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#2E5AA8">PosFormer (ED = 2): <tspan font-weight="400" fill="#1E293B">ít lỗi hơn!</tspan></text>
-  <text x="968" y="518" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1E293B">• Đúng γ tử số; nhầm γ₀ → <tspan font-weight="700" fill="#B91C1C">f₀</tspan>, thiếu &#125;.</text>
-  <text x="968" y="540" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">• ~3% dự đoán mất cân bằng &#123;&#125;.</text>
+  <line x1="968" y1="448" x2="1206" y2="448" stroke="#E2E8F0" stroke-width="1" />
+  <text x="968" y="472" font-size="12" font-weight="700" fill="#B91C1C">CoMER (ED = 3): <tspan font-weight="400" fill="#1E293B">γ → 8, thiếu }</tspan></text>
+  <text x="968" y="494" font-size="12" font-weight="700" fill="#2E5AA8">PosFormer (ED = 2): <tspan font-weight="400" fill="#1E293B">ít lỗi hơn!</tspan></text>
+  <text x="968" y="518" font-size="12" fill="#1E293B">• Đúng γ tử số; nhầm γ₀ → <tspan font-weight="700" fill="#B91C1C">f₀</tspan>, thiếu }.</text>
+  <text x="968" y="540" font-size="12" fill="#475569">• ~3% dự đoán mất cân bằng {}.</text>
 
-  <rect x="56" y="590" width="1168" height="72" rx="8" fill="#FEF2EE" stroke="#BF4520" stroke-width="1"/>
-  <text x="80" y="618" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#BF4520">Phân tích theo độ dài chuỗi trên CoMER (CROHME 2014 / 2016 / 2019):</text>
-  <text x="80" y="644" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1E293B">• ≤10 token: <tspan font-weight="700">72,75% / 74,82% / 77,26%</tspan>   |   11–20 token: <tspan font-weight="700">62,02% / 57,01% / 64,85%</tspan>   |   21–50 token: <tspan font-weight="700">49,27% / 48,58% / 40,64%</tspan>   |   &gt;50 token: <tspan font-weight="700" fill="#B91C1C">8,00% / 10,26% / 9,09%</tspan></text>
+  <rect x="56" y="590" width="1168" height="72" rx="8" fill="#FEF2EE" stroke="#BF4520" stroke-width="1" />
+  <text x="80" y="618" font-size="13.5" font-weight="700" fill="#BF4520">Phân tích theo độ dài chuỗi trên CoMER (CROHME 2014 / 2016 / 2019):</text>
+  <text x="80" y="644" font-size="13" fill="#1E293B">• ≤10 token: <tspan font-weight="700">72,75% / 74,82% / 77,26%</tspan>   |   11–20 token: <tspan font-weight="700">62,02% / 57,01% / 64,85%</tspan>   |   21–50 token: <tspan font-weight="700">49,27% / 48,58% / 40,64%</tspan>   |   &gt;50 token: <tspan font-weight="700" fill="#B91C1C">8,00% / 10,26% / 9,09%</tspan></text>
 
-  <line x1="56" y1="680" x2="1224" y2="680" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="56" y="702" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748B">HMER trên CROHME · So sánh thực nghiệm CoMER Fusion vs PosFormer</text>
-  <text x="1224" y="702" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#475569" text-anchor="end">3 / 14</text>
+  <line x1="56" y1="680" x2="1224" y2="680" stroke="#E2E8F0" stroke-width="1" />
+  <text x="56" y="702" font-size="11" fill="#64748B">HMER trên CROHME · So sánh thực nghiệm CoMER Fusion vs PosFormer</text>
+  <text x="1224" y="702" font-size="11" font-weight="700" fill="#475569" text-anchor="end">3 / 14</text>
 </svg>

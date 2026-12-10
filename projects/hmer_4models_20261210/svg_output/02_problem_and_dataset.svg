@@ -1,86 +1,86 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="vi">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="vi" font-family="Arial">
 
-  <rect width="1280" height="720" fill="#F8FAFC"/>
-  <rect x="0" y="0" width="1280" height="5" fill="#BF4520"/>
-  <text x="56" y="42" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#BF4520" letter-spacing="1.5">01 · ĐẶT VẤN ĐỀ &amp; DỮ LIỆU</text>
-  <text x="56" y="76" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1E293B">Bài toán HMER &amp; Bộ dữ liệu CROHME</text>
-  <text x="56" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#475569">Thách thức nhận dạng cấu trúc toán học 2D và phân bố tập dữ liệu thực nghiệm</text>
-  <line x1="56" y1="118" x2="1224" y2="118" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect width="1280" height="720" fill="#F8FAFC" />
+  <rect x="0" y="0" width="1280" height="5" fill="#BF4520" />
+  <text x="56" y="42" font-size="11" font-weight="700" fill="#BF4520" letter-spacing="1.5">01 · ĐẶT VẤN ĐỀ &amp; DỮ LIỆU</text>
+  <text x="56" y="76" font-size="28" font-weight="700" fill="#1E293B">Bài toán HMER &amp; Bộ dữ liệu CROHME</text>
+  <text x="56" y="102" font-size="14" fill="#475569">Thách thức nhận dạng cấu trúc toán học 2D và phân bố tập dữ liệu thực nghiệm</text>
+  <line x1="56" y1="118" x2="1224" y2="118" stroke="#E2E8F0" stroke-width="1.5" />
 
-  <rect x="56" y="138" width="564" height="444" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
-  <text x="80" y="172" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#BF4520" letter-spacing="1.2">THÁCH THỨC BÀI TOÁN HMER</text>
+  <rect x="56" y="138" width="564" height="444" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+  <text x="80" y="172" font-size="11" font-weight="700" fill="#BF4520" letter-spacing="1.2">THÁCH THỨC BÀI TOÁN HMER</text>
 
-  <rect x="80" y="192" width="516" height="84" rx="8" fill="#F1F5F9"/>
-  <text x="96" y="218" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E293B">1. Cấu trúc không gian 2D phức tạp</text>
-  <text x="96" y="242" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#475569">Biểu thức như <tspan data-pptx-inline-formula="\frac{\sqrt{x^2+1}}{y}">√(x²+1)/y</tspan> chứa phân số, căn, chỉ số lồng nhau;</text>
-  <text x="96" y="264" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#475569">cần ánh xạ từ ảnh 2D sang chuỗi LaTeX 1D đúng cú pháp cây.</text>
+  <rect x="80" y="192" width="516" height="84" rx="8" fill="#F1F5F9" />
+  <text x="96" y="218" font-size="14" font-weight="700" fill="#1E293B">1. Cấu trúc không gian 2D phức tạp</text>
+  <text x="96" y="242" font-size="12.5" fill="#475569">Biểu thức như <tspan data-pptx-inline-formula="\frac{\sqrt{x^2+1}}{y}">√(x²+1)/y</tspan> chứa phân số, căn, chỉ số lồng nhau;</text>
+  <text x="96" y="264" font-size="12.5" fill="#475569">cần ánh xạ từ ảnh 2D sang chuỗi LaTeX 1D đúng cú pháp cây.</text>
 
-  <rect x="80" y="288" width="516" height="84" rx="8" fill="#F1F5F9"/>
-  <text x="96" y="314" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E293B">2. Bài toán Coverage (Under/Over-parsing)</text>
-  <text x="96" y="336" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#475569">Mô hình Attention dễ đọc lặp ký hiệu hoặc bỏ sót vùng ảnh khi</text>
-  <text x="96" y="356" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#475569">chuỗi dài (&gt;20 token) nếu không theo dõi lịch sử vùng đã quét.</text>
+  <rect x="80" y="288" width="516" height="84" rx="8" fill="#F1F5F9" />
+  <text x="96" y="314" font-size="14" font-weight="700" fill="#1E293B">2. Bài toán Coverage (Under/Over-parsing)</text>
+  <text x="96" y="336" font-size="12.5" fill="#475569">Mô hình Attention dễ đọc lặp ký hiệu hoặc bỏ sót vùng ảnh khi</text>
+  <text x="96" y="356" font-size="12.5" fill="#475569">chuỗi dài (&gt;20 token) nếu không theo dõi lịch sử vùng đã quét.</text>
 
-  <rect x="80" y="384" width="516" height="84" rx="8" fill="#F1F5F9"/>
-  <text x="96" y="410" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E293B">3. Nhiễu từ Structure Symbols</text>
-  <text x="96" y="432" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#475569">Các ký hiệu cấu trúc (^, _, &#123;, &#125;, \limits) không có nét mực trực tiếp</text>
-  <text x="96" y="452" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#475569">trên ảnh nhưng vẫn sinh attention, làm nhiễu bản đồ coverage.</text>
+  <rect x="80" y="384" width="516" height="84" rx="8" fill="#F1F5F9" />
+  <text x="96" y="410" font-size="14" font-weight="700" fill="#1E293B">3. Nhiễu từ Structure Symbols</text>
+  <text x="96" y="432" font-size="12.5" fill="#475569">Các ký hiệu cấu trúc (^, _, {, }, \limits) không có nét mực trực tiếp</text>
+  <text x="96" y="452" font-size="12.5" fill="#475569">trên ảnh nhưng vẫn sinh attention, làm nhiễu bản đồ coverage.</text>
 
-  <rect x="80" y="480" width="516" height="84" rx="8" fill="#FEF2EE" stroke="#BF4520" stroke-width="1"/>
-  <text x="96" y="506" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#BF4520">4. Biến thiên nét viết tay &amp; dữ liệu ít</text>
-  <text x="96" y="528" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1E293B">Chỉ có 8.834 mẫu train (nét trắng nền đen, dày ~3,7 px); dễ sai khi</text>
-  <text x="96" y="548" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1E293B">gặp nét mảnh/đậm hoặc biểu thức dài (&gt;50 token chỉ đạt ~9%).</text>
+  <rect x="80" y="480" width="516" height="84" rx="8" fill="#FEF2EE" stroke="#BF4520" stroke-width="1" />
+  <text x="96" y="506" font-size="14" font-weight="700" fill="#BF4520">4. Biến thiên nét viết tay &amp; dữ liệu ít</text>
+  <text x="96" y="528" font-size="12.5" fill="#1E293B">Chỉ có 8.834 mẫu train (nét trắng nền đen, dày ~3,7 px); dễ sai khi</text>
+  <text x="96" y="548" font-size="12.5" fill="#1E293B">gặp nét mảnh/đậm hoặc biểu thức dài (&gt;50 token chỉ đạt ~9%).</text>
 
-  <rect x="644" y="138" width="580" height="444" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
-  <text x="668" y="172" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#2E5AA8" letter-spacing="1.2">THỐNG KÊ BỘ DỮ LIỆU CROHME (data/crohme)</text>
+  <rect x="644" y="138" width="580" height="444" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+  <text x="668" y="172" font-size="11" font-weight="700" fill="#2E5AA8" letter-spacing="1.2">THỐNG KÊ BỘ DỮ LIỆU CROHME (data/crohme)</text>
 
-  <rect x="668" y="192" width="532" height="36" rx="4" fill="#1E293B"/>
-  <text x="684" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Split</text>
-  <text x="790" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">Số mẫu</text>
-  <text x="900" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">H tv (max)</text>
-  <text x="1020" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">W tv (max)</text>
-  <text x="1184" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">Len tv / max</text>
+  <rect x="668" y="192" width="532" height="36" rx="4" fill="#1E293B" />
+  <text x="684" y="215" font-size="12" font-weight="700" fill="#FFFFFF">Split</text>
+  <text x="835" y="215" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">Số mẫu</text>
+  <text x="935" y="215" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">H tv (max)</text>
+  <text x="1055" y="215" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">W tv (max)</text>
+  <text x="1184" y="215" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">Len tv / max</text>
 
-  <rect x="668" y="232" width="532" height="40" fill="#F1F5F9"/>
-  <text x="684" y="257" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">Train</text>
-  <text x="790" y="257" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#1E293B" text-anchor="end">8.834</text>
-  <text x="900" y="257" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#475569" text-anchor="end">93 (481)</text>
-  <text x="1020" y="257" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#475569" text-anchor="end">268 (2116)</text>
-  <text x="1184" y="257" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#475569" text-anchor="end">13 / 97</text>
+  <rect x="668" y="232" width="532" height="40" fill="#F1F5F9" />
+  <text x="684" y="257" font-size="12" font-weight="700" fill="#1E293B">Train</text>
+  <text x="835" y="257" font-size="12" fill="#1E293B" text-anchor="end">8.834</text>
+  <text x="935" y="257" font-size="12" fill="#475569" text-anchor="end">93 (481)</text>
+  <text x="1055" y="257" font-size="12" fill="#475569" text-anchor="end">268 (2116)</text>
+  <text x="1184" y="257" font-size="12" fill="#475569" text-anchor="end">13 / 97</text>
 
-  <rect x="668" y="274" width="532" height="40" fill="#FFFFFF"/>
-  <text x="684" y="299" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#2E5AA8">CROHME 2014</text>
-  <text x="790" y="299" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#1E293B" text-anchor="end">986</text>
-  <text x="900" y="299" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#475569" text-anchor="end">94 (311)</text>
-  <text x="1020" y="299" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#475569" text-anchor="end">256 (1734)</text>
-  <text x="1184" y="299" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#475569" text-anchor="end">13 / 204</text>
+  <rect x="668" y="274" width="532" height="40" fill="#FFFFFF" />
+  <text x="684" y="299" font-size="12" font-weight="700" fill="#2E5AA8">CROHME 2014</text>
+  <text x="835" y="299" font-size="12" fill="#1E293B" text-anchor="end">986</text>
+  <text x="935" y="299" font-size="12" fill="#475569" text-anchor="end">94 (311)</text>
+  <text x="1055" y="299" font-size="12" fill="#475569" text-anchor="end">256 (1734)</text>
+  <text x="1184" y="299" font-size="12" fill="#475569" text-anchor="end">13 / 204</text>
 
-  <rect x="668" y="316" width="532" height="40" fill="#F1F5F9"/>
-  <text x="684" y="341" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">CROHME 2016</text>
-  <text x="790" y="341" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#1E293B" text-anchor="end">1.147</text>
-  <text x="900" y="341" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#475569" text-anchor="end">96 (297)</text>
-  <text x="1020" y="341" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#475569" text-anchor="end">276 (1399)</text>
-  <text x="1184" y="341" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#475569" text-anchor="end">14 / 113</text>
+  <rect x="668" y="316" width="532" height="40" fill="#F1F5F9" />
+  <text x="684" y="341" font-size="12" font-weight="700" fill="#1E293B">CROHME 2016</text>
+  <text x="835" y="341" font-size="12" fill="#1E293B" text-anchor="end">1.147</text>
+  <text x="935" y="341" font-size="12" fill="#475569" text-anchor="end">96 (297)</text>
+  <text x="1055" y="341" font-size="12" fill="#475569" text-anchor="end">276 (1399)</text>
+  <text x="1184" y="341" font-size="12" fill="#475569" text-anchor="end">14 / 113</text>
 
-  <rect x="668" y="358" width="532" height="40" fill="#FFFFFF"/>
-  <text x="684" y="383" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">CROHME 2019</text>
-  <text x="790" y="383" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#1E293B" text-anchor="end">1.199</text>
-  <text x="900" y="383" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#475569" text-anchor="end">100 (443)</text>
-  <text x="1020" y="383" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#475569" text-anchor="end">301 (1480)</text>
-  <text x="1184" y="383" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#475569" text-anchor="end">14 / 90</text>
+  <rect x="668" y="358" width="532" height="40" fill="#FFFFFF" />
+  <text x="684" y="383" font-size="12" font-weight="700" fill="#1E293B">CROHME 2019</text>
+  <text x="835" y="383" font-size="12" fill="#1E293B" text-anchor="end">1.199</text>
+  <text x="935" y="383" font-size="12" fill="#475569" text-anchor="end">100 (443)</text>
+  <text x="1055" y="383" font-size="12" fill="#475569" text-anchor="end">301 (1480)</text>
+  <text x="1184" y="383" font-size="12" fill="#475569" text-anchor="end">14 / 90</text>
 
-  <rect x="668" y="416" width="532" height="148" rx="8" fill="#EFF6FF" stroke="#2E5AA8" stroke-width="1"/>
-  <text x="684" y="442" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#2E5AA8">Chi tiết tiền xử lý &amp; Từ điển</text>
-  <text x="684" y="466" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1E293B">• Ảnh BMP 8-bit nhị phân &#123;0, 255&#125;, nét trắng trên nền đen, lề ~12 px.</text>
-  <text x="684" y="488" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1E293B">• CoMER dùng dictionary.txt cố định (113 token, gồm \Pi không có ở train).</text>
-  <text x="684" y="510" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1E293B">• PosFormer dựng vocab từ tập train (112 token: 109 ký hiệu + 3 special).</text>
-  <text x="684" y="532" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1E293B">• Phân bố độ dài 2014: 400 (≤10), 287 (11–20), 274 (21–50), 25 (&gt;50).</text>
+  <rect x="668" y="416" width="532" height="148" rx="8" fill="#EFF6FF" stroke="#2E5AA8" stroke-width="1" />
+  <text x="684" y="442" font-size="13" font-weight="700" fill="#2E5AA8">Chi tiết tiền xử lý &amp; Từ điển</text>
+  <text x="684" y="466" font-size="12.5" fill="#1E293B">• Ảnh BMP 8-bit nhị phân {0, 255}, nét trắng trên nền đen, lề ~12 px.</text>
+  <text x="684" y="488" font-size="12.5" fill="#1E293B">• CoMER dùng dictionary.txt cố định (113 token, gồm \Pi không có ở train).</text>
+  <text x="684" y="510" font-size="12.5" fill="#1E293B">• PosFormer dựng vocab từ tập train (112 token: 109 ký hiệu + 3 special).</text>
+  <text x="684" y="532" font-size="12.5" fill="#1E293B">• Phân bố độ dài 2014: 400 (≤10), 287 (11–20), 274 (21–50), 25 (&gt;50).</text>
 
-  <rect x="56" y="600" width="1168" height="62" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
-  <text x="80" y="627" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E293B">Tiêu chí đánh giá chuẩn:</text>
-  <text x="255" y="627" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#475569">ExpRate (%) — tỉ lệ khớp chính xác hoàn toàn chuỗi LaTeX; kèm các mức ≤1, ≤2, ≤3 lỗi (edit distance) và Token Error Rate (TER).</text>
-  <text x="80" y="648" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#64748B">Checkpoint tốt nhất của cả hai mô hình được chọn trên CROHME 2014 (986 ảnh), sau đó kiểm thử độc lập trên CROHME 2016 và 2019.</text>
+  <rect x="56" y="600" width="1168" height="62" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+  <text x="80" y="627" font-size="13" font-weight="700" fill="#1E293B">Tiêu chí đánh giá chuẩn:</text>
+  <text x="255" y="627" font-size="13" fill="#475569">ExpRate (%) — tỉ lệ khớp chính xác hoàn toàn chuỗi LaTeX; kèm các mức ≤1, ≤2, ≤3 lỗi (edit distance) và Token Error Rate (TER).</text>
+  <text x="80" y="648" font-size="12.5" fill="#64748B">Checkpoint tốt nhất của cả hai mô hình được chọn trên CROHME 2014 (986 ảnh), sau đó kiểm thử độc lập trên CROHME 2016 và 2019.</text>
 
-  <line x1="56" y1="680" x2="1224" y2="680" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="56" y="702" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748B">HMER trên CROHME · So sánh thực nghiệm CoMER Fusion vs PosFormer</text>
-  <text x="1224" y="702" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#475569" text-anchor="end">2 / 14</text>
+  <line x1="56" y1="680" x2="1224" y2="680" stroke="#E2E8F0" stroke-width="1" />
+  <text x="56" y="702" font-size="11" fill="#64748B">HMER trên CROHME · So sánh thực nghiệm CoMER Fusion vs PosFormer</text>
+  <text x="1224" y="702" font-size="11" font-weight="700" fill="#475569" text-anchor="end">2 / 14</text>
 </svg>

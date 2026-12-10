@@ -28,8 +28,8 @@ GREEN_BG = "#F0FDF4"
 RED = "#B91C1C"
 RED_BG = "#FEF2F2"
 
-FONT = "Segoe UI, Arial, sans-serif"
-MONO = "Consolas, Courier New, monospace"
+FONT = "Arial"
+MONO = "Arial"
 
 
 def esc(s):
@@ -152,17 +152,17 @@ s01 = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="
   <rect x="356" y="510" width="272" height="126" rx="10" fill="{CARD}" stroke="{ACCENT}" stroke-width="1.5"/>
   <text x="380" y="544" font-family="{MONO}" font-size="11" font-weight="700" fill="{ACCENT}">COMER (8K / 10K)</text>
   <text x="380" y="590" font-family="{FONT}" font-size="34" font-weight="700" fill="{ACCENT}">60,74%</text>
-  <text x="380" y="618" font-family="{FONT}" font-size="12.5" fill="{MUTED}">TB 8k (2014: 61,46%) · 10k 2019: 62,80%</text>
+  <text x="380" y="618" font-family="{FONT}" font-size="11.5" fill="{MUTED}">8k TB: 60,74% · 10k 2019: 62,80%</text>
 
   <rect x="656" y="510" width="272" height="126" rx="10" fill="{CARD}" stroke="{BLUE}" stroke-width="1.5"/>
   <text x="680" y="544" font-family="{MONO}" font-size="11" font-weight="700" fill="{BLUE}">POSFORMER (8K)</text>
   <text x="680" y="590" font-family="{FONT}" font-size="34" font-weight="700" fill="{BLUE}">61,05%</text>
-  <text x="680" y="618" font-family="{FONT}" font-size="12.5" fill="{MUTED}">240 ep A100 · 2016: 59,81% · 2019: 63,39%</text>
+  <text x="680" y="618" font-family="{FONT}" font-size="11.5" fill="{MUTED}">240 ep A100 · 2019: 63,39%</text>
 
   <rect x="956" y="510" width="268" height="126" rx="10" fill="{GREEN_BG}" stroke="{GREEN}" stroke-width="1.5"/>
   <text x="980" y="544" font-family="{MONO}" font-size="11" font-weight="700" fill="{GREEN}">POSFORMER (10K BEST)</text>
   <text x="980" y="590" font-family="{FONT}" font-size="34" font-weight="700" fill="{GREEN}">61,55%</text>
-  <text x="980" y="618" font-family="{FONT}" font-size="12.5" fill="{INK}">2016: 60,33% · 2019: 64,47% (cao nhất)</text>
+  <text x="980" y="618" font-family="{FONT}" font-size="11.5" fill="{INK}">2016: 60,33% · 2019: 64,47%</text>
 
   <line x1="56" y1="680" x2="1224" y2="680" stroke="{RULE_LIGHT}" stroke-width="1"/>
   <text x="56" y="702" font-family="{FONT}" font-size="11" fill="{SOFT}">Nguồn dữ liệu: log.csv, metrics.json (CoMER E4), history.json &amp; results.json (PosFormer), PosFormer.pdf</text>
@@ -203,38 +203,38 @@ s02_body = rf"""
 
   <rect x="668" y="192" width="532" height="36" rx="4" fill="{INK}"/>
   <text x="684" y="215" font-family="{FONT}" font-size="12" font-weight="700" fill="#FFFFFF">Split</text>
-  <text x="790" y="215" font-family="{FONT}" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">Số mẫu</text>
-  <text x="900" y="215" font-family="{FONT}" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">H tv (max)</text>
-  <text x="1020" y="215" font-family="{FONT}" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">W tv (max)</text>
+  <text x="835" y="215" font-family="{FONT}" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">Số mẫu</text>
+  <text x="935" y="215" font-family="{FONT}" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">H tv (max)</text>
+  <text x="1055" y="215" font-family="{FONT}" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">W tv (max)</text>
   <text x="1184" y="215" font-family="{FONT}" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">Len tv / max</text>
 
   <rect x="668" y="232" width="532" height="40" fill="{CARD_ALT}"/>
-  <text x="684" y="257" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{INK}">Train</text>
-  <text x="790" y="257" font-family="{MONO}" font-size="12.5" fill="{INK}" text-anchor="end">8.834</text>
-  <text x="900" y="257" font-family="{MONO}" font-size="12.5" fill="{MUTED}" text-anchor="end">93 (481)</text>
-  <text x="1020" y="257" font-family="{MONO}" font-size="12.5" fill="{MUTED}" text-anchor="end">268 (2116)</text>
-  <text x="1184" y="257" font-family="{MONO}" font-size="12.5" fill="{MUTED}" text-anchor="end">13 / 97</text>
+  <text x="684" y="257" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}">Train</text>
+  <text x="835" y="257" font-family="{MONO}" font-size="12" fill="{INK}" text-anchor="end">8.834</text>
+  <text x="935" y="257" font-family="{MONO}" font-size="12" fill="{MUTED}" text-anchor="end">93 (481)</text>
+  <text x="1055" y="257" font-family="{MONO}" font-size="12" fill="{MUTED}" text-anchor="end">268 (2116)</text>
+  <text x="1184" y="257" font-family="{MONO}" font-size="12" fill="{MUTED}" text-anchor="end">13 / 97</text>
 
   <rect x="668" y="274" width="532" height="40" fill="{CARD}"/>
-  <text x="684" y="299" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{BLUE}">CROHME 2014</text>
-  <text x="790" y="299" font-family="{MONO}" font-size="12.5" fill="{INK}" text-anchor="end">986</text>
-  <text x="900" y="299" font-family="{MONO}" font-size="12.5" fill="{MUTED}" text-anchor="end">94 (311)</text>
-  <text x="1020" y="299" font-family="{MONO}" font-size="12.5" fill="{MUTED}" text-anchor="end">256 (1734)</text>
-  <text x="1184" y="299" font-family="{MONO}" font-size="12.5" fill="{MUTED}" text-anchor="end">13 / 204</text>
+  <text x="684" y="299" font-family="{FONT}" font-size="12" font-weight="700" fill="{BLUE}">CROHME 2014</text>
+  <text x="835" y="299" font-family="{MONO}" font-size="12" fill="{INK}" text-anchor="end">986</text>
+  <text x="935" y="299" font-family="{MONO}" font-size="12" fill="{MUTED}" text-anchor="end">94 (311)</text>
+  <text x="1055" y="299" font-family="{MONO}" font-size="12" fill="{MUTED}" text-anchor="end">256 (1734)</text>
+  <text x="1184" y="299" font-family="{MONO}" font-size="12" fill="{MUTED}" text-anchor="end">13 / 204</text>
 
   <rect x="668" y="316" width="532" height="40" fill="{CARD_ALT}"/>
-  <text x="684" y="341" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{INK}">CROHME 2016</text>
-  <text x="790" y="341" font-family="{MONO}" font-size="12.5" fill="{INK}" text-anchor="end">1.147</text>
-  <text x="900" y="341" font-family="{MONO}" font-size="12.5" fill="{MUTED}" text-anchor="end">96 (297)</text>
-  <text x="1020" y="341" font-family="{MONO}" font-size="12.5" fill="{MUTED}" text-anchor="end">276 (1399)</text>
-  <text x="1184" y="341" font-family="{MONO}" font-size="12.5" fill="{MUTED}" text-anchor="end">14 / 113</text>
+  <text x="684" y="341" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}">CROHME 2016</text>
+  <text x="835" y="341" font-family="{MONO}" font-size="12" fill="{INK}" text-anchor="end">1.147</text>
+  <text x="935" y="341" font-family="{MONO}" font-size="12" fill="{MUTED}" text-anchor="end">96 (297)</text>
+  <text x="1055" y="341" font-family="{MONO}" font-size="12" fill="{MUTED}" text-anchor="end">276 (1399)</text>
+  <text x="1184" y="341" font-family="{MONO}" font-size="12" fill="{MUTED}" text-anchor="end">14 / 113</text>
 
   <rect x="668" y="358" width="532" height="40" fill="{CARD}"/>
-  <text x="684" y="383" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{INK}">CROHME 2019</text>
-  <text x="790" y="383" font-family="{MONO}" font-size="12.5" fill="{INK}" text-anchor="end">1.199</text>
-  <text x="900" y="383" font-family="{MONO}" font-size="12.5" fill="{MUTED}" text-anchor="end">100 (443)</text>
-  <text x="1020" y="383" font-family="{MONO}" font-size="12.5" fill="{MUTED}" text-anchor="end">301 (1480)</text>
-  <text x="1184" y="383" font-family="{MONO}" font-size="12.5" fill="{MUTED}" text-anchor="end">14 / 90</text>
+  <text x="684" y="383" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}">CROHME 2019</text>
+  <text x="835" y="383" font-family="{MONO}" font-size="12" fill="{INK}" text-anchor="end">1.199</text>
+  <text x="935" y="383" font-family="{MONO}" font-size="12" fill="{MUTED}" text-anchor="end">100 (443)</text>
+  <text x="1055" y="383" font-family="{MONO}" font-size="12" fill="{MUTED}" text-anchor="end">301 (1480)</text>
+  <text x="1184" y="383" font-family="{MONO}" font-size="12" fill="{MUTED}" text-anchor="end">14 / 90</text>
 
   <rect x="668" y="416" width="532" height="148" rx="8" fill="{BLUE_BG}" stroke="{BLUE}" stroke-width="1"/>
   <text x="684" y="442" font-family="{FONT}" font-size="13" font-weight="700" fill="{BLUE}">Chi tiết tiền xử lý &amp; Từ điển</text>
@@ -860,7 +860,7 @@ for gi, (gname, items) in enumerate(groups_10):
         by = sy_bar(val)
         bh = round(535 - by, 1)
         bars_10.append(f'<rect x="{bx}" y="{by}" width="32" height="{bh}" fill="{col}" rx="3"/>')
-        bars_10.append(f'<text x="{bx+16}" y="{by-6}" font-family="{MONO}" font-size="9.5" font-weight="700" fill="{INK}" text-anchor="middle">{val:.2f}</text>')
+        bars_10.append(f'<text x="{bx+16}" y="{by-6}" font-family="{MONO}" font-size="8.5" font-weight="700" fill="{INK}" text-anchor="middle">{val:.2f}</text>')
     bars_10.append(f'<text x="{gx+92}" y="558" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{INK}" text-anchor="middle">{gname}</text>')
 
 s10_body = f"""
@@ -943,32 +943,32 @@ s11_body = f"""
   <text x="700" y="170" font-family="{MONO}" font-size="11" font-weight="700" fill="{BLUE}" letter-spacing="1.2">CHỈ SỐ CHẤT LƯỢNG &amp; TỐC ĐỘ ĐÁNH GIÁ (AJS BEAM=10)</text>
 
   <rect x="700" y="190" width="500" height="36" rx="4" fill="{INK}"/>
-  <text x="716" y="213" font-family="{FONT}" font-size="12" font-weight="700" fill="#FFFFFF">Tập dữ liệu</text>
-  <text x="860" y="213" font-family="{FONT}" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">ExpRate</text>
-  <text x="950" y="213" font-family="{FONT}" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">TER</text>
-  <text x="1080" y="213" font-family="{FONT}" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">Ngoặc &#123;&#125; lỗi</text>
-  <text x="1184" y="213" font-family="{FONT}" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="end">Time (s)</text>
+  <text x="716" y="213" font-family="{FONT}" font-size="11.5" font-weight="700" fill="#FFFFFF">Tập dữ liệu</text>
+  <text x="910" y="213" font-family="{FONT}" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="end">ExpRate</text>
+  <text x="990" y="213" font-family="{FONT}" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="end">TER</text>
+  <text x="1105" y="213" font-family="{FONT}" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="end">Ngoặc &#123;&#125; lỗi</text>
+  <text x="1188" y="213" font-family="{FONT}" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="end">Time (s)</text>
 
   <rect x="700" y="230" width="500" height="44" fill="{CARD_ALT}"/>
-  <text x="716" y="257" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{INK}">CROHME 2014 (986)</text>
-  <text x="860" y="257" font-family="{MONO}" font-size="12.5" font-weight="700" fill="{ACCENT}" text-anchor="end">61,46%</text>
-  <text x="950" y="257" font-family="{MONO}" font-size="12.5" fill="{INK}" text-anchor="end">9,76%</text>
-  <text x="1080" y="257" font-family="{MONO}" font-size="12.5" fill="{RED}" text-anchor="end">3,14%</text>
-  <text x="1184" y="257" font-family="{MONO}" font-size="12.5" fill="{MUTED}" text-anchor="end">99,2s</text>
+  <text x="716" y="257" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}">CROHME 2014 (986)</text>
+  <text x="910" y="257" font-family="{MONO}" font-size="12" font-weight="700" fill="{ACCENT}" text-anchor="end">61,46%</text>
+  <text x="990" y="257" font-family="{MONO}" font-size="12" fill="{INK}" text-anchor="end">9,76%</text>
+  <text x="1105" y="257" font-family="{MONO}" font-size="12" fill="{RED}" text-anchor="end">3,14%</text>
+  <text x="1188" y="257" font-family="{MONO}" font-size="12" fill="{MUTED}" text-anchor="end">99,2s</text>
 
   <rect x="700" y="276" width="500" height="44" fill="{CARD}"/>
-  <text x="716" y="303" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{INK}">CROHME 2016 (1.147)</text>
-  <text x="860" y="303" font-family="{MONO}" font-size="12.5" font-weight="700" fill="{ACCENT}" text-anchor="end">59,37%</text>
-  <text x="950" y="303" font-family="{MONO}" font-size="12.5" fill="{INK}" text-anchor="end">9,03%</text>
-  <text x="1080" y="303" font-family="{MONO}" font-size="12.5" fill="{RED}" text-anchor="end">3,49%</text>
-  <text x="1184" y="303" font-family="{MONO}" font-size="12.5" fill="{MUTED}" text-anchor="end">110,3s</text>
+  <text x="716" y="303" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}">CROHME 2016 (1.147)</text>
+  <text x="910" y="303" font-family="{MONO}" font-size="12" font-weight="700" fill="{ACCENT}" text-anchor="end">59,37%</text>
+  <text x="990" y="303" font-family="{MONO}" font-size="12" fill="{INK}" text-anchor="end">9,03%</text>
+  <text x="1105" y="303" font-family="{MONO}" font-size="12" fill="{RED}" text-anchor="end">3,49%</text>
+  <text x="1188" y="303" font-family="{MONO}" font-size="12" fill="{MUTED}" text-anchor="end">110,3s</text>
 
   <rect x="700" y="322" width="500" height="44" fill="{CARD_ALT}"/>
-  <text x="716" y="349" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{INK}">CROHME 2019 (1.199)</text>
-  <text x="860" y="349" font-family="{MONO}" font-size="12.5" font-weight="700" fill="{ACCENT}" text-anchor="end">61,38%</text>
-  <text x="950" y="349" font-family="{MONO}" font-size="12.5" fill="{INK}" text-anchor="end">8,68%</text>
-  <text x="1080" y="349" font-family="{MONO}" font-size="12.5" fill="{RED}" text-anchor="end">2,75%</text>
-  <text x="1184" y="349" font-family="{MONO}" font-size="12.5" fill="{MUTED}" text-anchor="end">112,1s</text>
+  <text x="716" y="349" font-family="{FONT}" font-size="12" font-weight="700" fill="{INK}">CROHME 2019 (1.199)</text>
+  <text x="910" y="349" font-family="{MONO}" font-size="12" font-weight="700" fill="{ACCENT}" text-anchor="end">61,38%</text>
+  <text x="990" y="349" font-family="{MONO}" font-size="12" fill="{INK}" text-anchor="end">8,68%</text>
+  <text x="1105" y="349" font-family="{MONO}" font-size="12" fill="{RED}" text-anchor="end">2,75%</text>
+  <text x="1188" y="349" font-family="{MONO}" font-size="12" fill="{MUTED}" text-anchor="end">112,1s</text>
 
   <rect x="700" y="384" width="500" height="126" rx="8" fill="{BLUE_BG}" stroke="{BLUE}" stroke-width="1"/>
   <text x="716" y="410" font-family="{FONT}" font-size="13" font-weight="700" fill="{BLUE}">Phát hiện quan trọng từ metrics.json</text>

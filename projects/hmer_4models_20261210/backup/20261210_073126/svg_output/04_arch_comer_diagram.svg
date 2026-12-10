@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="vi" font-family="Arial">
+  <defs>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#BF4520" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2E5AA8" />
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#F8FAFC" />
+  <rect x="0" y="0" width="1280" height="5" fill="#BF4520" />
+  <text x="56" y="42" font-size="11" font-weight="700" fill="#BF4520" letter-spacing="1.5">03 · KIẾN TRÚC COMER (SƠ ĐỒ)</text>
+  <text x="56" y="76" font-size="28" font-weight="700" fill="#1E293B">Sơ đồ Kiến trúc Chi tiết CoMER &amp; Luồng ARM</text>
+  <text x="56" y="102" font-size="14" fill="#475569">Từ ảnh xám [B,1,H,W] qua DenseNet-B, Transformer Decoder 3 lớp và chi tiết luồng Fusion ARM</text>
+  <line x1="56" y1="118" x2="1224" y2="118" stroke="#E2E8F0" stroke-width="1.5" />
+
+  <!-- Zone 1: Visual Encoder -->
+  <rect x="56" y="136" width="536" height="220" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+  <rect x="72" y="128" width="160" height="16" rx="3" fill="#F8FAFC" />
+  <text x="152" y="140" font-size="10" font-weight="700" fill="#64748B" text-anchor="middle" letter-spacing="1.2">VISUAL ENCODER</text>
+
+  <!-- Zone 2: Transformer Decoder (3 layers) -->
+  <rect x="616" y="136" width="608" height="220" rx="8" fill="#FFFFFF" stroke="#BF4520" stroke-width="1.2" />
+  <rect x="632" y="128" width="230" height="16" rx="3" fill="#F8FAFC" />
+  <text x="747" y="140" font-size="10" font-weight="700" fill="#BF4520" text-anchor="middle" letter-spacing="1.2">TRANSFORMER DECODER (3 LỚP)</text>
+
+  <!-- Zone 3: Internal ARM Pipeline -->
+  <rect x="56" y="384" width="1168" height="278" rx="8" fill="#FFFFFF" stroke="#2E5AA8" stroke-width="1.2" />
+  <rect x="72" y="376" width="340" height="16" rx="3" fill="#F8FAFC" />
+  <text x="242" y="388" font-size="10" font-weight="700" fill="#2E5AA8" text-anchor="middle" letter-spacing="1.2">LUỒNG BÊN TRONG ARM (FUSION COVERAGE)</text>
+
+  <!-- Connectors drawn BEFORE boxes (z-order) -->
+  <!-- Top row arrows -->
+  <line x1="168" y1="226" x2="196" y2="226" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-muted)" />
+  <line x1="296" y1="226" x2="324" y2="226" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-muted)" />
+  <line x1="444" y1="226" x2="472" y2="226" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-muted)" />
+  <line x1="572" y1="226" x2="640" y2="226" stroke="#BF4520" stroke-width="1.8" marker-end="url(#arr-accent)" />
+  <line x1="772" y1="226" x2="804" y2="226" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-muted)" />
+  <line x1="948" y1="226" x2="980" y2="226" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-muted)" />
+  <line x1="1076" y1="226" x2="1104" y2="226" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-muted)" />
+  <!-- Orthogonal connector from Cross-Attn+ARM down to ARM detail zone -->
+  <path d="M 876,268 V 370 H 128 V 418" fill="none" stroke="#BF4520" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-accent)" />
+
+  <!-- Top Row Nodes: Encoder -->
+  <rect x="72" y="184" width="96" height="84" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <text x="120" y="212" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">Ảnh xám</text>
+  <text x="120" y="232" font-size="10" fill="#475569" text-anchor="middle">[B, 1, H, W]</text>
+  <text x="120" y="252" font-size="10" fill="#64748B" text-anchor="middle">Nét trắng/đen</text>
+
+  <rect x="196" y="184" width="100" height="84" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <text x="246" y="210" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">Stem</text>
+  <text x="246" y="230" font-size="10" fill="#475569" text-anchor="middle">Conv7×7/2</text>
+  <text x="246" y="248" font-size="10" fill="#64748B" text-anchor="middle">BN+MaxPool</text>
+
+  <rect x="324" y="184" width="120" height="84" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <text x="384" y="208" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">3× DenseBlock</text>
+  <text x="384" y="228" font-size="10" fill="#475569" text-anchor="middle">16 bottle, k=24</text>
+  <text x="384" y="248" font-size="10" fill="#64748B" text-anchor="middle">+Trans (θ=0.5)</text>
+
+  <rect x="472" y="184" width="100" height="84" rx="6" fill="#EFF6FF" stroke="#2E5AA8" stroke-width="1.2" />
+  <text x="522" y="208" font-size="12" font-weight="700" fill="#2E5AA8" text-anchor="middle">Conv1×1+PE</text>
+  <text x="522" y="228" font-size="9.5" fill="#1E293B" text-anchor="middle">[B,H/16,W/16,</text>
+  <text x="522" y="244" font-size="9.5" fill="#1E293B" text-anchor="middle">256] + 2D PE</text>
+
+  <!-- Tensor label on bridge arrow -->
+  <rect x="576" y="200" width="60" height="18" rx="3" fill="#F8FAFC" />
+  <text x="606" y="213" font-size="9.5" font-weight="700" fill="#BF4520" text-anchor="middle">Memory</text>
+
+  <!-- Top Row Nodes: Decoder -->
+  <rect x="640" y="184" width="132" height="84" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <text x="706" y="208" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">Masked Self-Attn</text>
+  <text x="706" y="228" font-size="10" fill="#475569" text-anchor="middle">[2B, T, 256]</text>
+  <text x="706" y="248" font-size="10" fill="#64748B" text-anchor="middle">nhead=8 (L2R+R2L)</text>
+
+  <rect x="804" y="184" width="144" height="84" rx="6" fill="#FEF2EE" stroke="#BF4520" stroke-width="1.8" />
+  <text x="876" y="210" font-size="12.5" font-weight="700" fill="#BF4520" text-anchor="middle">Cross-Attn + ARM</text>
+  <text x="876" y="230" font-size="10" fill="#1E293B" text-anchor="middle">Từ lớp 2 trở đi</text>
+  <text x="876" y="248" font-size="10" fill="#475569" text-anchor="middle">Chia sẻ trọng số ARM</text>
+
+  <rect x="980" y="184" width="96" height="84" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <text x="1028" y="212" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">FFN</text>
+  <text x="1028" y="232" font-size="10" fill="#475569" text-anchor="middle">dim_ff=1024</text>
+  <text x="1028" y="252" font-size="10" fill="#64748B" text-anchor="middle">drop=0.3</text>
+
+  <rect x="1104" y="184" width="102" height="84" rx="6" fill="#1E293B" />
+  <text x="1155" y="210" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Linear +</text>
+  <text x="1155" y="228" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Softmax</text>
+  <text x="1155" y="250" font-size="10" fill="#FED7AA" text-anchor="middle">113 vocab</text>
+
+  <!-- Bidirectional L2R/R2L note inside Encoder/Decoder -->
+  <rect x="72" y="286" width="500" height="52" rx="6" fill="#F1F5F9" />
+  <text x="88" y="308" font-size="11.5" font-weight="700" fill="#1E293B">Thông số Encoder:</text>
+  <text x="212" y="308" font-size="11.5" fill="#475569">48 → 432 → 216 → 600 → 300 → 684 → Conv1×1 (256 kênh), dropout=0.2</text>
+  <text x="88" y="326" font-size="11.5" fill="#64748B">Giảm độ phân giải không gian 16× (H/16 × W/16), chuẩn hóa LayerNorm sau 2D PE.</text>
+
+  <rect x="640" y="286" width="566" height="52" rx="6" fill="#FEF2EE" />
+  <text x="656" y="308" font-size="11.5" font-weight="700" fill="#BF4520">Huấn luyện 2 chiều L2R + R2L [2B, T, 256]:</text>
+  <text x="936" y="308" font-size="11.5" fill="#1E293B">Ghép chuỗi xuôi &amp; ngược vào cùng batch;</text>
+  <text x="656" y="326" font-size="11.5" fill="#1E293B">Khi test dùng Approximate Joint Search (beam=10, KV-cache) chấm lại hai chiều.</text>
+
+  <!-- Bottom Row: Internal ARM Flow (10 steps) -->
+  <!-- Arrows first -->
+  <line x1="176" y1="454" x2="200" y2="454" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-muted)" />
+  <line x1="300" y1="454" x2="324" y2="454" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-muted)" />
+  <line x1="436" y1="454" x2="460" y2="454" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-muted)" />
+  <line x1="564" y1="454" x2="588" y2="454" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-muted)" />
+  <line x1="704" y1="454" x2="728" y2="454" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-muted)" />
+  <line x1="836" y1="454" x2="860" y2="454" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-muted)" />
+  <line x1="976" y1="454" x2="1000" y2="454" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-muted)" />
+  <line x1="1104" y1="454" x2="1126" y2="454" stroke="#BF4520" stroke-width="1.8" marker-end="url(#arr-accent)" />
+
+  <!-- ARM Step Boxes -->
+  <rect x="80" y="420" width="96" height="68" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <text x="128" y="446" font-size="11" font-weight="700" fill="#1E293B" text-anchor="middle">E (Raw)</text>
+  <text x="128" y="466" font-size="10.5" fill="#475569" text-anchor="middle">Q·Kᵀ / √d_k</text>
+
+  <rect x="200" y="420" width="100" height="68" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <text x="250" y="446" font-size="11" font-weight="700" fill="#1E293B" text-anchor="middle">Softmax</text>
+  <text x="250" y="466" font-size="10.5" fill="#475569" text-anchor="middle">→ A (mask)</text>
+
+  <rect x="324" y="420" width="112" height="68" rx="6" fill="#EFF6FF" stroke="#2E5AA8" stroke-width="1.2" />
+  <text x="380" y="444" font-size="10.5" font-weight="700" fill="#2E5AA8" text-anchor="middle">Excl. Cumsum</text>
+  <text x="380" y="464" font-size="10" fill="#1E293B" text-anchor="middle">C = Σ(i&lt;t) A</text>
+
+  <rect x="460" y="420" width="104" height="68" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <text x="512" y="444" font-size="11" font-weight="700" fill="#1E293B" text-anchor="middle">Reshape 2D</text>
+  <text x="512" y="464" font-size="9.5" fill="#475569" text-anchor="middle">[cross; self] 2h</text>
+
+  <rect x="588" y="420" width="116" height="68" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <text x="646" y="444" font-size="11" font-weight="700" fill="#1E293B" text-anchor="middle">Conv5×5+ReLU</text>
+  <text x="646" y="464" font-size="10" fill="#475569" text-anchor="middle">d_c=32 (pad=0)</text>
+
+  <rect x="728" y="420" width="108" height="68" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <text x="782" y="444" font-size="11" font-weight="700" fill="#1E293B" text-anchor="middle">Conv1×1 (Lin)</text>
+  <text x="782" y="464" font-size="10" fill="#475569" text-anchor="middle">d_c → h heads</text>
+
+  <rect x="860" y="420" width="116" height="68" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <text x="918" y="444" font-size="11" font-weight="700" fill="#1E293B" text-anchor="middle">Masked BN</text>
+  <text x="918" y="464" font-size="10" fill="#475569" text-anchor="middle">chỉ ô không pad</text>
+
+  <rect x="1000" y="420" width="104" height="68" rx="6" fill="#FEF2EE" stroke="#BF4520" stroke-width="1.2" />
+  <text x="1052" y="444" font-size="11" font-weight="700" fill="#BF4520" text-anchor="middle">R → Ê = E − R</text>
+  <text x="1052" y="464" font-size="10" fill="#1E293B" text-anchor="middle">Trừ năng lượng</text>
+
+  <rect x="1126" y="420" width="80" height="68" rx="6" fill="#BF4520" />
+  <text x="1166" y="448" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Softmax</text>
+  <text x="1166" y="466" font-size="10.5" fill="#FFE4D6" text-anchor="middle">→ Ã</text>
+
+  <!-- ARM bottom summary strip -->
+  <rect x="80" y="512" width="1126" height="128" rx="8" fill="#F1F5F9" />
+  <text x="100" y="538" font-size="13" font-weight="700" fill="#1E293B">Ý nghĩa thiết kế bên trong CoMER Fusion:</text>
+  <text x="100" y="562" font-size="12.5" fill="#475569">• <tspan font-weight="700" fill="#1E293B">Fusion [cross; self]:</tspan> kết hợp lịch sử attention của cả bản thân lớp hiện tại và lớp trước đó (2h = 16 kênh), giúp ngữ cảnh phủ không gian đầy đủ hơn.</text>
+  <text x="100" y="586" font-size="12.5" fill="#475569">• <tspan font-weight="700" fill="#1E293B">Che vùng pad nghiêm ngặt:</tspan> đặt R = 0 tại vùng pad và tính thống kê BatchNorm chỉ trên ô ảnh thật, đảm bảo không rò rỉ thông tin padding.</text>
+  <text x="100" y="610" font-size="12.5" fill="#475569">• <tspan font-weight="700" fill="#1E293B">Quy mô gọn:</tspan> Tổng <tspan font-weight="700" fill="#BF4520">6.375.937 tham số (6,38M)</tspan> · Giải mã với KV-cache giảm thời gian CPU từ 121s xuống 12,5s (~10×).</text>
+
+  <line x1="56" y1="680" x2="1224" y2="680" stroke="#E2E8F0" stroke-width="1" />
+  <text x="56" y="702" font-size="11" fill="#64748B">HMER trên CROHME · So sánh thực nghiệm CoMER Fusion vs PosFormer</text>
+  <text x="1224" y="702" font-size="11" font-weight="700" fill="#475569" text-anchor="end">4 / 14</text>
+</svg>

@@ -1,0 +1,359 @@
+{
+  "schema": "ppt-master.pptx-postflight-report.v1",
+  "status": "passed-with-warnings",
+  "output": {
+    "path": "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_4models_20261210/exports/hmer_4models_20261210_073126.pptx",
+    "bytes": 89887
+  },
+  "source": {
+    "svg_slide_count": 14,
+    "layout_definition_count": 0,
+    "fingerprint": {
+      "algorithm": "sha256",
+      "digest": "53d82290fb6e474652dac793c2948cb630234e4b139ed04bb9d841b0e0bfce87",
+      "file_count": 14,
+      "files": [
+        {
+          "file": "01_cover.svg",
+          "sha256": "ba12d234710f91918e0d806cfb3f3d26bb78f9f2f3647ec87639635ed7d4d305"
+        },
+        {
+          "file": "02_problem_and_dataset.svg",
+          "sha256": "ed0c8889b8bf4015a3a79f1637774aec0b7070d4a36d24f9a2a58c6f069f5138"
+        },
+        {
+          "file": "03_crohme_examples.svg",
+          "sha256": "e43a9585d5b82859a8ff4644f5fba56f1d1c8e17d5df628fb66791c012901d66"
+        },
+        {
+          "file": "04_arch_comer_diagram.svg",
+          "sha256": "ce69f1d8b70c872656591f062a227eba8dd3e7731862ca5f3e5a7243f16e475d"
+        },
+        {
+          "file": "05_arch_posformer_diagram.svg",
+          "sha256": "fc863786db8fb7320817e99dc8f37b684e496cb880fd0648b111f5af71390076"
+        },
+        {
+          "file": "06_arch_math.svg",
+          "sha256": "ed38463bc61fcff5e9699b7356c53bba08c7b29215af85c20d4d05d4ea958853"
+        },
+        {
+          "file": "07_strengths_weaknesses.svg",
+          "sha256": "5b938429cc78b2d1687bc0e5476b1a4980ddbe3aef8d621b50de7c280df1d6fc"
+        },
+        {
+          "file": "08_chart_val_exprate.svg",
+          "sha256": "720aa7773bf233a5748bb52ec522411862fc23d0f7840adc9460e520e0f5576e"
+        },
+        {
+          "file": "09_chart_train_loss.svg",
+          "sha256": "59dea25233590115a8a5c836fd37bc857b3c2944c73577595d7582e577a24839"
+        },
+        {
+          "file": "10_chart_results_bar.svg",
+          "sha256": "d4720365cd607280c0f235e078f956273212fe6cb3902d34f5a198e0761b6fb0"
+        },
+        {
+          "file": "11_results_comer_deep.svg",
+          "sha256": "593a5f1bf1ac252cfe83bc294a05cd768ec41465b0adce4e71b4f17294ef02b4"
+        },
+        {
+          "file": "12_results_posformer_deep.svg",
+          "sha256": "2b3f60b1c4abfcf6ba20b1a4f4afdaeadf86cb1d296607979719517289f1849d"
+        },
+        {
+          "file": "13_comprehensive_comparison.svg",
+          "sha256": "cedb5643b7ced8e415613601c20f7bbd2e3901b770f26eec0225b68824f6039c"
+        },
+        {
+          "file": "14_conclusion_recommendations.svg",
+          "sha256": "dcd34bc733f38ce580fa299e23e0574c882d3319541cee749d92c4aa2e4af4f5"
+        }
+      ]
+    },
+    "authoring_roundtrip": null
+  },
+  "package": {
+    "zip_integrity": "passed",
+    "corrupt_member": null,
+    "slides": 14,
+    "notes": 0,
+    "masters": 1,
+    "layouts": 1
+  },
+  "checks": {
+    "zip_integrity": "passed",
+    "slide_count": "passed",
+    "internal_relationships": "enforced-at-build",
+    "structured_package": "not-applicable",
+    "transitions": "enforced-at-build",
+    "animations": "enforced-at-build",
+    "project_svg_contract": "enforced-at-build",
+    "compatibility_normalization": "not-applicable",
+    "authoring_roundtrip": "not-applicable",
+    "quality_gate": "passed",
+    "quality_warnings": "warning",
+    "template_tokens": "passed",
+    "external_images": "passed",
+    "font_portability": "passed"
+  },
+  "quality": {
+    "status": "loaded",
+    "path": "projects/hmer_4models_20261210/validation/svg_quality_report.json",
+    "schema": "ppt-master.svg-quality-report.v1",
+    "stage": "final",
+    "source_match": "passed",
+    "source_fingerprint": {
+      "algorithm": "sha256",
+      "digest": "53d82290fb6e474652dac793c2948cb630234e4b139ed04bb9d841b0e0bfce87",
+      "file_count": 14,
+      "files": [
+        {
+          "file": "01_cover.svg",
+          "sha256": "ba12d234710f91918e0d806cfb3f3d26bb78f9f2f3647ec87639635ed7d4d305"
+        },
+        {
+          "file": "02_problem_and_dataset.svg",
+          "sha256": "ed0c8889b8bf4015a3a79f1637774aec0b7070d4a36d24f9a2a58c6f069f5138"
+        },
+        {
+          "file": "03_crohme_examples.svg",
+          "sha256": "e43a9585d5b82859a8ff4644f5fba56f1d1c8e17d5df628fb66791c012901d66"
+        },
+        {
+          "file": "04_arch_comer_diagram.svg",
+          "sha256": "ce69f1d8b70c872656591f062a227eba8dd3e7731862ca5f3e5a7243f16e475d"
+        },
+        {
+          "file": "05_arch_posformer_diagram.svg",
+          "sha256": "fc863786db8fb7320817e99dc8f37b684e496cb880fd0648b111f5af71390076"
+        },
+        {
+          "file": "06_arch_math.svg",
+          "sha256": "ed38463bc61fcff5e9699b7356c53bba08c7b29215af85c20d4d05d4ea958853"
+        },
+        {
+          "file": "07_strengths_weaknesses.svg",
+          "sha256": "5b938429cc78b2d1687bc0e5476b1a4980ddbe3aef8d621b50de7c280df1d6fc"
+        },
+        {
+          "file": "08_chart_val_exprate.svg",
+          "sha256": "720aa7773bf233a5748bb52ec522411862fc23d0f7840adc9460e520e0f5576e"
+        },
+        {
+          "file": "09_chart_train_loss.svg",
+          "sha256": "59dea25233590115a8a5c836fd37bc857b3c2944c73577595d7582e577a24839"
+        },
+        {
+          "file": "10_chart_results_bar.svg",
+          "sha256": "d4720365cd607280c0f235e078f956273212fe6cb3902d34f5a198e0761b6fb0"
+        },
+        {
+          "file": "11_results_comer_deep.svg",
+          "sha256": "593a5f1bf1ac252cfe83bc294a05cd768ec41465b0adce4e71b4f17294ef02b4"
+        },
+        {
+          "file": "12_results_posformer_deep.svg",
+          "sha256": "2b3f60b1c4abfcf6ba20b1a4f4afdaeadf86cb1d296607979719517289f1849d"
+        },
+        {
+          "file": "13_comprehensive_comparison.svg",
+          "sha256": "cedb5643b7ced8e415613601c20f7bbd2e3901b770f26eec0225b68824f6039c"
+        },
+        {
+          "file": "14_conclusion_recommendations.svg",
+          "sha256": "dcd34bc733f38ce580fa299e23e0574c882d3319541cee749d92c4aa2e4af4f5"
+        }
+      ]
+    },
+    "summary": {
+      "total": 14,
+      "passed": 0,
+      "warnings": 14,
+      "errors": 0
+    },
+    "categories": {
+      "blocking": {
+        "count": 0,
+        "issues": []
+      },
+      "introduced": {
+        "count": 28,
+        "issues": [
+          {
+            "file": "01_cover.svg",
+            "message": "44 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <rect> #3, <rect> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "01_cover.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "02_problem_and_dataset.svg",
+            "message": "68 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "02_problem_and_dataset.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "03_crohme_examples.svg",
+            "message": "59 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "03_crohme_examples.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "04_arch_comer_diagram.svg",
+            "message": "107 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "04_arch_comer_diagram.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "05_arch_posformer_diagram.svg",
+            "message": "101 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "05_arch_posformer_diagram.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "06_arch_math.svg",
+            "message": "30 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "06_arch_math.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "07_strengths_weaknesses.svg",
+            "message": "50 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "07_strengths_weaknesses.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "08_chart_val_exprate.svg",
+            "message": "72 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "08_chart_val_exprate.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "09_chart_train_loss.svg",
+            "message": "58 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "09_chart_train_loss.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "10_chart_results_bar.svg",
+            "message": "93 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "10_chart_results_bar.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "11_results_comer_deep.svg",
+            "message": "73 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "11_results_comer_deep.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "12_results_posformer_deep.svg",
+            "message": "106 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "12_results_posformer_deep.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "13_comprehensive_comparison.svg",
+            "message": "102 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "13_comprehensive_comparison.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          },
+          {
+            "file": "14_conclusion_recommendations.svg",
+            "message": "42 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          },
+          {
+            "file": "14_conclusion_recommendations.svg",
+            "message": "page SVG is missing root data-pptx-page-role"
+          }
+        ]
+      },
+      "inherited": {
+        "count": 0,
+        "issues": []
+      },
+      "source-import": {
+        "count": 0,
+        "summary": {
+          "warning_count": 0,
+          "by_code": {}
+        }
+      }
+    }
+  },
+  "resources": {
+    "unresolved_template_tokens": [],
+    "fonts": {
+      "stacks": [
+        "Arial"
+      ],
+      "generic_only_stacks": [],
+      "unsafe_exported_faces": []
+    },
+    "images": {
+      "data_uri": 0,
+      "local": 4,
+      "external": 0,
+      "external_references": []
+    }
+  },
+  "export_policy": {
+    "project_svg_contract": "strict",
+    "dangerous_normalization_count": 0
+  },
+  "deck_motion": {
+    "transition": {
+      "effect": "fade",
+      "effect_options": {},
+      "duration": 0.4,
+      "auto_advance": null,
+      "sound": null
+    },
+    "animation": {
+      "effect": "none",
+      "effect_request": null,
+      "duration": 0.4,
+      "stagger": 0.5,
+      "trigger": "after-previous"
+    },
+    "cli_overrides": {
+      "transition": false,
+      "transition_duration": false,
+      "auto_advance": false,
+      "transition_sound": false,
+      "animation": false,
+      "animation_duration": false,
+      "animation_stagger": false,
+      "animation_trigger": false
+    },
+    "narration_timings": false
+  },
+  "backup_path": "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_4models_20261210/backup/20261210_073126/svg_output",
+  "conversion_trace_path": null
+}
