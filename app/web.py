@@ -24,8 +24,10 @@ from src.data.transforms import ScaleToLimitRange, to_tensor
 from src.inference import Prediction, Recognizer, preprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_COMER_CKPT = ROOT / "outputs" / "best" / "e4_fusion_ep121_exprate61.46.pt"
-DEFAULT_PF_DIR = ROOT / "outputs" / "posformer_v2"
+DEFAULT_COMER_8K_CKPT = ROOT / "outputs" / "best" / "e4_fusion_ep121_exprate61.46.pt"
+DEFAULT_COMER_10K_CKPT = ROOT / "outputs" / "comer_finetune" / "best.pt"
+DEFAULT_PF_8K_DIR = ROOT / "outputs" / "posformer_v2"
+DEFAULT_PF_10K_DIR = ROOT / "outputs" / "posformer_finetune"
 EXAMPLES = sorted((ROOT / "app" / "examples").glob("*.png"))
 
 
@@ -251,8 +253,8 @@ def build_ui(recognizers: dict[str, Recognizer | PosFormerRecognizer]) -> gr.Blo
         prob_state = gr.State(value=None)
         gr.Markdown(
             "# Nhận dạng công thức toán viết tay (HMER)\n"
-            "Chọn mô hình (**CoMER** hoặc **PosFormer**), viết công thức trực tiếp lên bảng hoặc tải ảnh lên — "
-            "biểu thức toán học tương ứng và ma trận xác suất token từng bước sẽ hiển thị ngay bên cạnh / bên dưới."
+            "Chọn một trong 4 mô hình (**CoMER 8k**, **CoMER 10k**, **PosFormer 8k**, **PosFormer 10k**), "
+            "viết công thức trực tiếp lên bảng hoặc tải ảnh lên — biểu thức toán học tương ứng và ma trận xác suất token sẽ hiển thị ngay bên cạnh / bên dưới."
         )
         with gr.Row():
             with gr.Column(scale=6):
@@ -262,7 +264,7 @@ def build_ui(recognizers: dict[str, Recognizer | PosFormerRecognizer]) -> gr.Blo
                         value=model_names[0],
                         label="Chọn mô hình nhận dạng",
                     )
-                    remove_grid = gr.Checkbox(value=True, label="Khử vạch kẻ ô li (giấy vở)")
+                    remove_grid = gr.Checkbox(value=False, label="Khử vạch kẻ ô li / vở kẻ ngang (tùy chọn)")
                 with gr.Tabs():
                     with gr.Tab("Vẽ lên bảng (Board)"):
                         pad = gr.Sketchpad(
@@ -288,6 +290,7 @@ def build_ui(recognizers: dict[str, Recognizer | PosFormerRecognizer]) -> gr.Blo
                             btn_rot_r = gr.Button("⟳ Xoay phải 90°", size="sm")
                             btn_flip_h = gr.Button("⇄ Lật ngang", size="sm")
                             btn_flip_v = gr.Button("⇅ Lật dọc", size="sm")
+                            btn_clear = gr.Button("🗑 Xóa ảnh", size="sm", variant="stop")
                         btn_img = gr.Button("Nhận dạng", variant="primary")
                         if EXAMPLES:
                             gr.Examples([[str(p)] for p in EXAMPLES], inputs=img, label="Ảnh mẫu (CROHME 2019)")
@@ -322,6 +325,7 @@ def build_ui(recognizers: dict[str, Recognizer | PosFormerRecognizer]) -> gr.Blo
         btn_rot_r.click(lambda x: _transform_editor_image(x, "rot_r"), img, img)
         btn_flip_h.click(lambda x: _transform_editor_image(x, "flip_h"), img, img)
         btn_flip_v.click(lambda x: _transform_editor_image(x, "flip_v"), img, img)
+        btn_clear.click(lambda: None, None, img)
         btn_pad.click(recognize, [pad, model_choice, remove_grid], outs)
         btn_img.click(recognize, [img, model_choice, remove_grid], outs)
         step_slider.change(update_step_plot, [step_slider, prob_state], step_plot)
@@ -330,8 +334,10 @@ def build_ui(recognizers: dict[str, Recognizer | PosFormerRecognizer]) -> gr.Blo
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--comer-ckpt", "--ckpt", dest="comer_ckpt", default=str(DEFAULT_COMER_CKPT))
-    ap.add_argument("--posformer-dir", default=str(DEFAULT_PF_DIR))
+    ap.add_argument("--comer-8k-ckpt", "--ckpt", dest="comer_8k_ckpt", default=str(DEFAULT_COMER_8K_CKPT))
+    ap.add_argument("--comer-10k-ckpt", default=str(DEFAULT_COMER_10K_CKPT))
+    ap.add_argument("--posformer-8k-dir", default=str(DEFAULT_PF_8K_DIR))
+    ap.add_argument("--posformer-10k-dir", default=str(DEFAULT_PF_10K_DIR))
     ap.add_argument("--device", default=None, help="cpu / cuda (mặc định: tự chọn)")
     ap.add_argument("--beam-size", type=int, default=None, help="mặc định: 10")
     ap.add_argument("--host", default="127.0.0.1")
@@ -343,15 +349,17 @@ def main() -> None:
     warm_img = np.zeros((40, 40), dtype=np.uint8) + 255 - np.eye(40, dtype=np.uint8) * 255
     recognizers: dict[str, Recognizer | PosFormerRecognizer] = {}
 
-    if Path(args.comer_ckpt).exists():
-        comer = Recognizer(args.comer_ckpt, device=args.device, beam_size=args.beam_size)
-        comer(warm_img)
-        recognizers["CoMER (Fusion · 161 ep)"] = comer
+    for label, ckpt in [("CoMER 8k", args.comer_8k_ckpt), ("CoMER 10k", args.comer_10k_ckpt)]:
+        if Path(ckpt).exists():
+            rec = Recognizer(ckpt, device=args.device, beam_size=args.beam_size)
+            rec(warm_img)
+            recognizers[label] = rec
 
-    if (Path(args.posformer_dir) / "posformer_best.pt").exists():
-        pf = PosFormerRecognizer(args.posformer_dir, device=args.device, beam_size=args.beam_size)
-        pf(warm_img)
-        recognizers["PosFormer (PF + IAC · 180 ep)"] = pf
+    for label, pdir in [("PosFormer 8k", args.posformer_8k_dir), ("PosFormer 10k", args.posformer_10k_dir)]:
+        if (Path(pdir) / "posformer_best.pt").exists():
+            rec = PosFormerRecognizer(pdir, device=args.device, beam_size=args.beam_size)
+            rec(warm_img)
+            recognizers[label] = rec
 
     if not recognizers:
         raise FileNotFoundError("Không tìm thấy checkpoint nào cho CoMER hoặc PosFormer.")

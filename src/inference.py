@@ -49,48 +49,86 @@ def _stroke_width(mask: np.ndarray) -> float:
 
 
 def remove_grid_lines(mask: np.ndarray) -> np.ndarray:
-    """Loại bỏ vạch kẻ ô li dài (ngang/dọc) mà vẫn giữ nguyên nét chữ giao cắt và dấu phân số cục bộ."""
+    """Loại bỏ vạch kẻ ô li / vở kẻ ngang (kể cả hơi nghiêng hoặc đứt đoạn nhẹ) mà vẫn giữ nét chữ giao cắt."""
     h, w = mask.shape
     h_len = max(60, int(0.45 * w))
     v_len = max(40, int(0.45 * h))
     h_lines = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((1, h_len), np.uint8)) if w >= h_len else np.zeros_like(mask)
     v_lines = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((v_len, 1), np.uint8)) if h >= v_len else np.zeros_like(mask)
+
+    # Dùng HoughLinesP bắt các đường kẻ dài hơi nghiêng hoặc đứt đoạn, rồi kéo dài hết chiều ngang/dọc
+    min_len = max(50, int(0.22 * max(h, w)))
+    lines = cv2.HoughLinesP(
+        (mask * 255).astype(np.uint8),
+        rho=1,
+        theta=np.pi / 180,
+        threshold=max(40, int(0.12 * min(h, w))),
+        minLineLength=min_len,
+        maxLineGap=35,
+    )
+    if lines is not None:
+        for x1, y1, x2, y2 in lines.reshape(-1, 4):
+            dx, dy = abs(x2 - x1), abs(y2 - y1)
+            length = float(np.hypot(dx, dy))
+            if dx >= 4 * dy and length >= 0.25 * w:
+                slope = (y2 - y1) / (x2 - x1)
+                y_l = int(round(y1 - slope * x1))
+                y_r = int(round(y1 + slope * (w - 1 - x1)))
+                cv2.line(h_lines, (0, y_l), (w - 1, y_r), 1, thickness=5)
+            elif dy >= 4 * dx and length >= 0.25 * h:
+                slope = (x2 - x1) / (y2 - y1)
+                x_t = int(round(x1 - slope * y1))
+                x_b = int(round(x1 + slope * (h - 1 - y1)))
+                cv2.line(v_lines, (x_t, 0), (x_b, h - 1), 1, thickness=5)
+
     if not h_lines.any() and not v_lines.any():
         return mask
 
+    # Mở rộng nhẹ mặt nạ đường kẻ theo hướng vuông góc để bắt hết viền mờ quanh vạch kẻ
+    h_band = cv2.dilate(h_lines, np.ones((3, 1), np.uint8)) & mask if h_lines.any() else h_lines
+    v_band = cv2.dilate(v_lines, np.ones((1, 3), np.uint8)) & mask if v_lines.any() else v_lines
+
     # Khôi phục phần nét chữ nằm giao cắt trên đường kẻ để không bị đứt nét
-    no_h = mask & (1 - h_lines)
-    restore_h = cv2.dilate(no_h, np.ones((5, 1), np.uint8)) & h_lines
+    no_h = mask & (1 - h_band)
+    restore_h = cv2.dilate(no_h, np.ones((5, 1), np.uint8)) & h_band
     clean = no_h | restore_h
 
-    no_v = clean & (1 - v_lines)
-    restore_v = cv2.dilate(no_v, np.ones((1, 5), np.uint8)) & v_lines
+    no_v = clean & (1 - v_band)
+    restore_v = cv2.dilate(no_v, np.ones((1, 5), np.uint8)) & v_band
     return (no_v | restore_v).astype(np.uint8)
 
 
 def binarize(gray: np.ndarray, remove_grid: bool = False) -> np.ndarray:
     """Ảnh xám → mask nét (uint8 0/1, 1 = mực).
 
-    Tự nhận cực tính: nền sáng (giấy) thì đảo để mực thành sáng. Trừ nền bằng top-hat để chịu
-    được bóng đổ / ánh sáng không đều của ảnh chụp, rồi ngưỡng Otsu.
+    Tự nhận cực tính: nền sáng (giấy) thì chuẩn hóa ánh sáng để khử bóng đổ rồi đảo thành nét sáng;
+    nền tối thì trừ nền bằng top-hat, sau đó lấy ngưỡng Otsu.
     """
-    ink = 255 - gray if np.median(gray) > 127 else gray.copy()  # mực sáng trên nền tối
-    ink = cv2.GaussianBlur(ink, (3, 3), 0)
-    if int(ink.max()) - int(np.median(ink)) < 30:  # ảnh trống / gần như không có mực
+    is_light = np.median(gray) > 127
+    raw_ink = 255 - gray if is_light else gray.copy()
+    if int(raw_ink.max()) - int(np.median(raw_ink)) < 30:  # ảnh trống / gần như không có mực
         return np.zeros_like(gray, dtype=np.uint8)
-    # Top-hat = ảnh − (mở ảnh): mở ảnh với kernel RỘNG HƠN NHIỀU so với nét sẽ xóa hết nét, chỉ còn
-    # nền (kể cả bóng đổ) → trừ đi là được nét trên nền phẳng. Kernel nhỏ hơn nét sẽ ăn mất nét,
-    # nên đo sơ bộ độ dày nét bằng Otsu trước rồi chọn kernel ≈ 5 lần độ dày.
-    _, rough = cv2.threshold(ink, 0, 1, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
-    k = int(max(15, 5 * _stroke_width(rough))) | 1
-    ink = cv2.morphologyEx(ink, cv2.MORPH_TOPHAT, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
+
+    if is_light:
+        h, w = gray.shape
+        sigma = max(15, min(h, w) // 30)
+        bg = cv2.GaussianBlur(gray, (0, 0), sigma)
+        norm = cv2.divide(gray, np.maximum(bg, 1), scale=255)
+        ink = 255 - norm
+    else:
+        ink = cv2.GaussianBlur(raw_ink, (3, 3), 0)
+        _, rough = cv2.threshold(ink, 0, 1, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+        k = int(max(15, min(51, 5 * _stroke_width(rough)))) | 1
+        ink = cv2.morphologyEx(ink, cv2.MORPH_TOPHAT, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
+
     _, mask = cv2.threshold(ink, 0, 1, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
     if remove_grid:
         mask = remove_grid_lines(mask)
-    # Bỏ đốm nhiễu rất nhỏ so với nét lớn nhất (bụi, hạt giấy)
+    # Bỏ đốm nhiễu nhỏ so với nét lớn nhất (bụi, hạt giấy, mảnh đường kẻ sót ở mép)
     n, lab, st, _ = cv2.connectedComponentsWithStats(mask)
     if n > 1:
-        min_area = max(4, 0.002 * st[1:, cv2.CC_STAT_AREA].max())
+        ratio = 0.015 if remove_grid else 0.002
+        min_area = max(4, ratio * st[1:, cv2.CC_STAT_AREA].max())
         keep = np.zeros(n, dtype=np.uint8)
         keep[1:] = st[1:, cv2.CC_STAT_AREA] >= min_area
         mask = keep[lab]
