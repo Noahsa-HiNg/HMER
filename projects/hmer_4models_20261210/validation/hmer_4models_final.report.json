@@ -3,14 +3,14 @@
   "status": "passed-with-warnings",
   "output": {
     "path": "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_4models_20261210/exports/hmer_4models_final.pptx",
-    "bytes": 98364
+    "bytes": 173081
   },
   "source": {
     "svg_slide_count": 14,
     "layout_definition_count": 0,
     "fingerprint": {
       "algorithm": "sha256",
-      "digest": "add1254eb83bbce89dcfa9c98bb5fb4a33b083472ecbaba32a821486bb88b774",
+      "digest": "0252f1d53f5727a4cec9a3e9788bd85ff09793f47aaeecbb744147a1ae0c29b1",
       "file_count": 14,
       "files": [
         {
@@ -35,7 +35,7 @@
         },
         {
           "file": "06_arch_math.svg",
-          "sha256": "179a94a61400193b9ecef5e7dd892c557b263890e8b4afa85bb91d37e7a474f3"
+          "sha256": "2d75c9cb0e643e7aa29dd21bf36da27564f32363cc97f70b86af1119d91a9fc0"
         },
         {
           "file": "07_strengths_weaknesses.svg",
@@ -43,11 +43,11 @@
         },
         {
           "file": "08_chart_val_exprate.svg",
-          "sha256": "820db8869995bb31c9bafdc7f6ca9f9dbc1911bb940e02665eba62b3f0840348"
+          "sha256": "189d37faed6f7a20691eb09a2558c70f199277081d664c45230480659ca7530f"
         },
         {
           "file": "09_chart_train_loss.svg",
-          "sha256": "41098c4dd1222ccc065cb53062745b13fd866609117d694171d933e4075eaff9"
+          "sha256": "730fe06763c7003cbdc681e8ee03feeaea247d59b57f610dc2324a98c6522465"
         },
         {
           "file": "10_chart_results_bar.svg",
@@ -105,7 +105,7 @@
     "source_match": "passed",
     "source_fingerprint": {
       "algorithm": "sha256",
-      "digest": "add1254eb83bbce89dcfa9c98bb5fb4a33b083472ecbaba32a821486bb88b774",
+      "digest": "0252f1d53f5727a4cec9a3e9788bd85ff09793f47aaeecbb744147a1ae0c29b1",
       "file_count": 14,
       "files": [
         {
@@ -130,7 +130,7 @@
         },
         {
           "file": "06_arch_math.svg",
-          "sha256": "179a94a61400193b9ecef5e7dd892c557b263890e8b4afa85bb91d37e7a474f3"
+          "sha256": "2d75c9cb0e643e7aa29dd21bf36da27564f32363cc97f70b86af1119d91a9fc0"
         },
         {
           "file": "07_strengths_weaknesses.svg",
@@ -138,11 +138,11 @@
         },
         {
           "file": "08_chart_val_exprate.svg",
-          "sha256": "820db8869995bb31c9bafdc7f6ca9f9dbc1911bb940e02665eba62b3f0840348"
+          "sha256": "189d37faed6f7a20691eb09a2558c70f199277081d664c45230480659ca7530f"
         },
         {
           "file": "09_chart_train_loss.svg",
-          "sha256": "41098c4dd1222ccc065cb53062745b13fd866609117d694171d933e4075eaff9"
+          "sha256": "730fe06763c7003cbdc681e8ee03feeaea247d59b57f610dc2324a98c6522465"
         },
         {
           "file": "10_chart_results_bar.svg",
@@ -266,11 +266,11 @@
           },
           {
             "file": "06_arch_math.svg",
-            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (28 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[4]:font-family 'Arial' -> None; text[5]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (22 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[4]:font-family 'Arial' -> None; text[5]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
           },
           {
             "file": "06_arch_math.svg",
-            "message": "30 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+            "message": "36 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
           },
           {
             "file": "06_arch_math.svg",
@@ -430,7 +430,7 @@
     },
     "images": {
       "data_uri": 0,
-      "local": 4,
+      "local": 10,
       "external": 0,
       "external_references": []
     }

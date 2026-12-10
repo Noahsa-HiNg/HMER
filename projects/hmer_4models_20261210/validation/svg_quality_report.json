@@ -4,7 +4,7 @@
   "target": "/home/hieu/personal/semeter7/machinelearning/HMER/projects/hmer_4models_20261210",
   "source_fingerprint": {
     "algorithm": "sha256",
-    "digest": "add1254eb83bbce89dcfa9c98bb5fb4a33b083472ecbaba32a821486bb88b774",
+    "digest": "0252f1d53f5727a4cec9a3e9788bd85ff09793f47aaeecbb744147a1ae0c29b1",
     "file_count": 14,
     "files": [
       {
@@ -29,7 +29,7 @@
       },
       {
         "file": "06_arch_math.svg",
-        "sha256": "179a94a61400193b9ecef5e7dd892c557b263890e8b4afa85bb91d37e7a474f3"
+        "sha256": "2d75c9cb0e643e7aa29dd21bf36da27564f32363cc97f70b86af1119d91a9fc0"
       },
       {
         "file": "07_strengths_weaknesses.svg",
@@ -37,11 +37,11 @@
       },
       {
         "file": "08_chart_val_exprate.svg",
-        "sha256": "820db8869995bb31c9bafdc7f6ca9f9dbc1911bb940e02665eba62b3f0840348"
+        "sha256": "189d37faed6f7a20691eb09a2558c70f199277081d664c45230480659ca7530f"
       },
       {
         "file": "09_chart_train_loss.svg",
-        "sha256": "41098c4dd1222ccc065cb53062745b13fd866609117d694171d933e4075eaff9"
+        "sha256": "730fe06763c7003cbdc681e8ee03feeaea247d59b57f610dc2324a98c6522465"
       },
       {
         "file": "10_chart_results_bar.svg",
@@ -166,11 +166,11 @@
         },
         {
           "file": "06_arch_math.svg",
-          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (28 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[4]:font-family 'Arial' -> None; text[5]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (22 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[4]:font-family 'Arial' -> None; text[5]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
         },
         {
           "file": "06_arch_math.svg",
-          "message": "30 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+          "message": "36 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
         },
         {
           "file": "06_arch_math.svg",
@@ -327,8 +327,8 @@
     "scope": "informational-not-a-quota",
     "pages": 14,
     "totals": {
-      "text_elements": 693,
-      "image_placements": 4,
+      "text_elements": 687,
+      "image_placements": 10,
       "icons": 0,
       "svg_geometry_elements": 409,
       "preset_shapes": 0,
@@ -340,12 +340,12 @@
       "text_effects": 0
     },
     "pages_with": {
-      "images": 1,
+      "images": 2,
       "icons": 0,
       "presets": 0,
       "charts": 0,
       "tables": 0,
-      "formulas": 3,
+      "formulas": 2,
       "inline_emphasis_runs": 8,
       "gradient_uses": 0,
       "filter_uses": 0,
@@ -364,14 +364,14 @@
     "preset_names": {},
     "native_objects": {
       "chart": 0,
-      "formula_block": 10,
+      "formula_block": 4,
       "formula_inline": 1,
       "other": 0,
       "table": 0
     },
     "image_page_max_frame_share_range": [
       0.0279,
-      0.0279
+      0.05
     ]
   },
   "project_issues": {
@@ -709,18 +709,25 @@
       "errors": [],
       "warnings": [
         "Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)",
-        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (28 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[4]:font-family 'Arial' -> None; text[5]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)",
-        "30 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\"",
+        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (22 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[4]:font-family 'Arial' -> None; text[5]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)",
+        "36 ungrouped top-level Slide-local element(s) in svg_output (<rect> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\"",
         "page SVG is missing root data-pptx-page-role"
       ],
       "info": {
         "viewbox": "0 0 1280 720",
         "carrier_receipt": {
-          "text_elements": 27,
+          "text_elements": 21,
           "images": {
-            "placements": 0,
-            "files": [],
-            "max_frame_share": 0.0
+            "placements": 6,
+            "files": [
+              "formula_comer_1.png",
+              "formula_comer_2.png",
+              "formula_comer_3.png",
+              "formula_pf_1.png",
+              "formula_pf_2.png",
+              "formula_pf_3.png"
+            ],
+            "max_frame_share": 0.05
           },
           "icons": 0,
           "effects": {
@@ -751,7 +758,7 @@
           "native_objects": {
             "chart": 0,
             "table": 0,
-            "formula_block": 6,
+            "formula_block": 0,
             "formula_inline": 0,
             "other": 0
           }
@@ -759,11 +766,11 @@
         "fonts": [
           "Arial"
         ],
-        "text_elements": 27,
+        "text_elements": 21,
         "tspan_elements": 0
       },
       "passed": true,
-      "source_sha256": "179a94a61400193b9ecef5e7dd892c557b263890e8b4afa85bb91d37e7a474f3"
+      "source_sha256": "2d75c9cb0e643e7aa29dd21bf36da27564f32363cc97f70b86af1119d91a9fc0"
     },
     {
       "file": "07_strengths_weaknesses.svg",
@@ -889,7 +896,7 @@
         "tspan_elements": 0
       },
       "passed": true,
-      "source_sha256": "820db8869995bb31c9bafdc7f6ca9f9dbc1911bb940e02665eba62b3f0840348"
+      "source_sha256": "189d37faed6f7a20691eb09a2558c70f199277081d664c45230480659ca7530f"
     },
     {
       "file": "09_chart_train_loss.svg",
@@ -952,7 +959,7 @@
         "tspan_elements": 0
       },
       "passed": true,
-      "source_sha256": "41098c4dd1222ccc065cb53062745b13fd866609117d694171d933e4075eaff9"
+      "source_sha256": "730fe06763c7003cbdc681e8ee03feeaea247d59b57f610dc2324a98c6522465"
     },
     {
       "file": "10_chart_results_bar.svg",

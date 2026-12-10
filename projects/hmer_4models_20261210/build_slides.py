@@ -612,15 +612,15 @@ s06_body = f"""
   <text x="80" y="165" font-family="{FONT}" font-size="15.5" font-weight="700" fill="#FFFFFF">Công thức Toán học — CoMER (ARM &amp; BTTR)</text>
 
   <text x="80" y="212" font-family="{FONT}" font-size="13" font-weight="700" fill="{INK}">1. Tích lũy Coverage loại trừ bước hiện tại (Exclusive Cumsum):</text>
-{block_formula("math-comer-cumsum", 80, 222, 524, 62, r"C = \mathrm{cumsum}(A) - A", "C = cumsum(A) − A", font_size=24, color=INK, align="center")}
-  <text x="80" y="302" font-family="{FONT}" font-size="12" fill="{MUTED}">Bước t chỉ sử dụng tổng attention từ các bước 0..t−1 (tránh rò thông tin tương lai).</text>
+  <image href="../images/formula_comer_1.png" x="80" y="218" width="524" height="72" preserveAspectRatio="xMidYMid meet"/>
+  <text x="80" y="304" font-family="{FONT}" font-size="12" fill="{MUTED}">Bước t chỉ sử dụng tổng attention từ các bước 0..t−1 (tránh rò thông tin tương lai).</text>
 
   <text x="80" y="344" font-family="{FONT}" font-size="13" font-weight="700" fill="{INK}">2. Tinh chỉnh năng lượng Attention trước Softmax:</text>
-{block_formula("math-comer-refine", 80, 354, 524, 62, r"\hat{E} = E - R", "Ê = E − R", font_size=24, color=ACCENT, align="center")}
+  <image href="../images/formula_comer_2.png" x="80" y="350" width="524" height="72" preserveAspectRatio="xMidYMid meet"/>
   <text x="80" y="434" font-family="{FONT}" font-size="12" fill="{MUTED}">R = MaskedBN(Conv1×1(ReLU(Conv5×5([C_cross; C_self])))) từ lớp Decoder thứ 2.</text>
 
   <text x="80" y="476" font-family="{FONT}" font-size="13" font-weight="700" fill="{INK}">3. Hàm mất mát 2 chiều (Bidirectional Cross-Entropy):</text>
-{block_formula("math-comer-loss", 80, 488, 524, 86, r"L_{\mathrm{rec}} = \frac{1}{2ZL} \sum_{z} \sum_{j} \left( L_{\rightarrow} + L_{\leftarrow} \right)", "L_rec = (1 / 2ZL) Σ_z Σ_j (L→ + L←)", font_size=22, color=INK, align="center")}
+  <image href="../images/formula_comer_3.png" x="80" y="486" width="524" height="88" preserveAspectRatio="xMidYMid meet"/>
   <text x="80" y="596" font-family="{FONT}" font-size="12" fill="{MUTED}">Trung bình trên mọi token không phải pad của cả hai chiều L2R và R2L.</text>
   <text x="80" y="618" font-family="{FONT}" font-size="12" fill="{MUTED}">• Suy luận AJS (beam=10): Điểm = Σ log p / (len)^α (α = 1,0).</text>
 
@@ -631,15 +631,15 @@ s06_body = f"""
   <text x="676" y="165" font-family="{FONT}" font-size="15.5" font-weight="700" fill="#FFFFFF">Công thức Toán học — PosFormer (PF &amp; IAC)</text>
 
   <text x="676" y="212" font-family="{FONT}" font-size="13" font-weight="700" fill="{INK}">1. Biểu thức minh họa cây Position Forest (Algorithm 1):</text>
-{block_formula("math-pf-expr", 676, 222, 524, 74, r"A y_{1}^{3} + \frac{y_{2}^{\beta_1} B}{C}", "A y₁³ + (y₂^β₁ B) / C", font_size=22, color=BLUE, align="center")}
+  <image href="../images/formula_pf_1.png" x="676" y="218" width="524" height="80" preserveAspectRatio="xMidYMid meet"/>
   <text x="676" y="314" font-family="{FONT}" font-size="12" fill="{MUTED}">Mỗi ký hiệu được gán nhãn độ sâu lồng nhau (4 lớp) &amp; quan hệ vị trí (6 lớp).</text>
 
   <text x="676" y="352" font-family="{FONT}" font-size="13" font-weight="700" fill="{INK}">2. Implicit Attention Correction (IAC) lọc tập Ω = &#123;^, _, &#123;, &#125;, \limits&#125;:</text>
-{block_formula("math-pf-iac", 676, 362, 524, 84, r"A_k^{(t)} = \sum_{i=1}^{t-1} \left( \tilde{E}_k^{(i)} \odot I_{\Omega}\!\left(y_c^{(i)}\right) \right)", "A_k^(t) = Σ_{i=1}^{t-1} (Ẽ_k^(i) ⊙ I_Ω(y_c^(i)))", font_size=21, color=INK, align="center")}
+  <image href="../images/formula_pf_2.png" x="676" y="360" width="524" height="86" preserveAspectRatio="xMidYMid meet"/>
   <text x="676" y="464" font-family="{FONT}" font-size="12" fill="{MUTED}">Chỉ tích lũy coverage đối với ký hiệu có nét mực thật (I_Ω = 1).</text>
 
   <text x="676" y="502" font-family="{FONT}" font-size="13" font-weight="700" fill="{INK}">3. Hàm mục tiêu đa nhiệm (Multi-task Loss):</text>
-{block_formula("math-pf-loss", 676, 514, 524, 72, r"L_{\mathrm{all}} = \lambda_1 L_{\mathrm{rec}} + \lambda_2 L_{\mathrm{pos}}", "L_all = λ₁ L_rec + λ₂ L_pos", font_size=24, color=BLUE, align="center")}
+  <image href="../images/formula_pf_3.png" x="676" y="510" width="524" height="78" preserveAspectRatio="xMidYMid meet"/>
   <text x="676" y="606" font-family="{FONT}" font-size="12" fill="{MUTED}">Thực nghiệm dùng λ₁ = 1,0 và λ₂ = 1,0; L_pos = CE(level) + CE(rel_pos).</text>
   <text x="676" y="628" font-family="{FONT}" font-size="12" fill="{MUTED}">• Khi xuất bản suy luận: gỡ bỏ 2 head phụ trợ (13K params), giữ nguyên tốc độ.</text>
 """
@@ -744,12 +744,12 @@ s08_body = f"""
   {x_ticks_8}
 
   <line x1="{sx_ep(161.5)}" y1="175" x2="{sx_ep(161.5)}" y2="535" stroke="{ACCENT}" stroke-width="1.3" stroke-dasharray="4,3"/>
-  <rect x="{sx_ep(161.5)+4}" y="276" width="112" height="20" rx="4" fill="{ACCENT_BG}"/>
-  <text x="{sx_ep(161.5)+10}" y="290" font-family="{MONO}" font-size="10" font-weight="700" fill="{ACCENT}">CoMER 10k FT</text>
+  <rect x="{sx_ep(161.5)+4}" y="382" width="112" height="20" rx="4" fill="{ACCENT_BG}"/>
+  <text x="{sx_ep(161.5)+10}" y="396" font-family="{MONO}" font-size="10" font-weight="700" fill="{ACCENT}">CoMER 10k FT</text>
 
   <line x1="{sx_ep(240.5)}" y1="175" x2="{sx_ep(240.5)}" y2="535" stroke="{BLUE}" stroke-width="1.3" stroke-dasharray="4,3"/>
-  <rect x="{sx_ep(240.5)+4}" y="276" width="90" height="20" rx="4" fill="{BLUE_BG}"/>
-  <text x="{sx_ep(240.5)+10}" y="290" font-family="{MONO}" font-size="10" font-weight="700" fill="{BLUE}">PF 10k FT</text>
+  <rect x="{sx_ep(240.5)+4}" y="382" width="90" height="20" rx="4" fill="{BLUE_BG}"/>
+  <text x="{sx_ep(240.5)+10}" y="396" font-family="{MONO}" font-size="10" font-weight="700" fill="{BLUE}">PF 10k FT</text>
 
   <line x1="{sx_ep(179)}" y1="175" x2="{sx_ep(179)}" y2="535" stroke="{BLUE}" stroke-width="1.1" stroke-dasharray="5,4"/>
   <rect x="{sx_ep(179)-158}" y="182" width="152" height="20" rx="4" fill="{BLUE_BG}"/>
@@ -760,13 +760,13 @@ s08_body = f"""
   <text x="{sx_ep(209)-8}" y="224" font-family="{MONO}" font-size="10" font-weight="700" fill="{BLUE}" text-anchor="end">PF → 0.005 (ep 209)</text>
 
   <line x1="{sx_ep(110)}" y1="175" x2="{sx_ep(110)}" y2="535" stroke="{ACCENT}" stroke-width="1.1" stroke-dasharray="5,4"/>
-  <rect x="{sx_ep(110)-186}" y="182" width="180" height="20" rx="4" fill="{ACCENT_BG}"/>
-  <text x="{sx_ep(110)-8}" y="196" font-family="{MONO}" font-size="10" font-weight="700" fill="{ACCENT}" text-anchor="end">CoMER LR → 0.02 (ep 110)</text>
+  <rect x="{sx_ep(110)-186}" y="220" width="180" height="20" rx="4" fill="{ACCENT_BG}"/>
+  <text x="{sx_ep(110)-8}" y="234" font-family="{MONO}" font-size="10" font-weight="700" fill="{ACCENT}" text-anchor="end">CoMER LR → 0.02 (ep 110)</text>
 
   <polyline points="{p_val_pts}" fill="none" stroke="{BLUE}" stroke-width="2.0" stroke-linejoin="round"/>
-  <polyline points="{p10_val_pts}" fill="none" stroke="#1D4ED8" stroke-width="2.6" stroke-dasharray="5,3" stroke-linejoin="round"/>
+  <polyline points="{p10_val_pts}" fill="none" stroke="#1D4ED8" stroke-width="2.6" stroke-linejoin="round"/>
   <polyline points="{c_val_pts}" fill="none" stroke="{ACCENT}" stroke-width="2.4" stroke-linejoin="round"/>
-  <polyline points="{c10_val_pts}" fill="none" stroke="#9A3412" stroke-width="2.6" stroke-dasharray="5,3" stroke-linejoin="round"/>
+  <polyline points="{c10_val_pts}" fill="none" stroke="#9A3412" stroke-width="2.6" stroke-linejoin="round"/>
 
   <circle cx="{sx_ep(121)}" cy="{sy_pct(61.46)}" r="5" fill="{ACCENT}" stroke="#FFFFFF" stroke-width="2"/>
   <rect x="{sx_ep(121)-68}" y="{sy_pct(61.46)-30}" width="136" height="20" rx="4" fill="{ACCENT}"/>
@@ -855,9 +855,9 @@ p_total = mini_panel(
     5.2, [1.0, 2.0, 3.0, 4.0, 5.0],
     [
         (data["pf8_loss"], BLUE, 2.0, "", False),
-        ([data["pf8_loss"][-1]] + data["pf10_loss"], "#1D4ED8", 2.2, "4,2", True),
+        ([data["pf8_loss"][-1]] + data["pf10_loss"], "#1D4ED8", 2.2, "", True),
         (data["comer_loss"], ACCENT, 2.0, "", False),
-        ([data["comer_loss"][-1]] + data["comer10_loss"], "#9A3412", 2.2, "4,2", True),
+        ([data["comer_loss"][-1]] + data["comer10_loss"], "#9A3412", 2.2, "", True),
     ],
     [(161.5, 176, ACCENT_BG, ACCENT), (240.5, 265, BLUE_BG, BLUE)],
     "CoMER: 0,015 → 0,103 (10k) | PF: 0,054 → 0,215 (10k)"
@@ -869,9 +869,9 @@ p_rec = mini_panel(
     3.8, [1.0, 2.0, 3.0],
     [
         (data["pf8_rec"], SAGE, 2.0, "", False),
-        ([data["pf8_rec"][-1]] + data["pf10_rec"], "#3F6212", 2.2, "4,2", True),
+        ([data["pf8_rec"][-1]] + data["pf10_rec"], "#3F6212", 2.2, "", True),
         (data["comer_loss"], ACCENT, 1.8, "", False),
-        ([data["comer_loss"][-1]] + data["comer10_loss"], "#9A3412", 2.0, "4,2", True),
+        ([data["comer_loss"][-1]] + data["comer10_loss"], "#9A3412", 2.0, "", True),
     ],
     [(161.5, 176, ACCENT_BG, ACCENT), (240.5, 265, BLUE_BG, BLUE)],
     "PF loss_rec: 3,63 → 0,023 (ep 240) → 0,137 (ep 265)"
@@ -883,7 +883,7 @@ p_pos = mini_panel(
     1.8, [0.5, 1.0, 1.5],
     [
         (data["pf8_pos"], MUSTARD, 2.2, "", False),
-        ([data["pf8_pos"][-1]] + data["pf10_pos"], "#92400E", 2.4, "4,2", True),
+        ([data["pf8_pos"][-1]] + data["pf10_pos"], "#92400E", 2.4, "", True),
     ],
     [(240.5, 265, BLUE_BG, BLUE)],
     "PF loss_pos: 1,61 → 0,031 (ep 240) → 0,077 (ep 265)"
@@ -896,7 +896,7 @@ s09_body = f"""
 
   <rect x="56" y="572" width="1168" height="28" rx="6" fill="{CARD}" stroke="{RULE_LIGHT}" stroke-width="1"/>
   <rect x="76" y="582" width="14" height="8" rx="2" fill="{ACCENT}"/>
-  <text x="96" y="590" font-family="{FONT}" font-size="11" font-weight="700" fill="{INK}">CoMER 8k → 10k FT (nét đứt)</text>
+  <text x="96" y="590" font-family="{FONT}" font-size="11" font-weight="700" fill="{INK}">CoMER 8k → 10k FT (liền mạch)</text>
   <rect x="290" y="582" width="14" height="8" rx="2" fill="{BLUE}"/>
   <text x="310" y="590" font-family="{FONT}" font-size="11" font-weight="700" fill="{INK}">PF loss tổng 8k → 10k</text>
   <rect x="490" y="582" width="14" height="8" rx="2" fill="{SAGE}"/>
