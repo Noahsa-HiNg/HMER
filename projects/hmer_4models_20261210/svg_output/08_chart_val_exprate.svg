@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="vi">
+
+  <rect width="1280" height="720" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="1280" height="5" fill="#BF4520"/>
+  <text x="56" y="42" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#BF4520" letter-spacing="1.5">07 · DIỄN BIẾN HUẤN LUYỆN (1/2)</text>
+  <text x="56" y="76" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1E293B">Biểu đồ Validation ExpRate (%) theo Epoch</text>
+  <text x="56" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#475569">So sánh đường cong hội tụ trên CROHME 2014 và tác động của các mốc giảm Learning Rate</text>
+  <line x1="56" y1="118" x2="1224" y2="118" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <rect x="56" y="136" width="1168" height="464" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="120" y="162" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#475569">VAL EXPRATE (%) TRÊN CROHME 2014 THEO EPOCH (COMER 8K vs POSFORMER 8K)</text>
+
+  <line x1="120" y1="483.6" x2="1140" y2="483.6" stroke="#E2E8F0" stroke-width="1"/><text x="108" y="487.6" font-family="Consolas, Courier New, monospace" font-size="11" fill="#475569" text-anchor="end">10%</text><line x1="120" y1="432.1" x2="1140" y2="432.1" stroke="#E2E8F0" stroke-width="1"/><text x="108" y="436.1" font-family="Consolas, Courier New, monospace" font-size="11" fill="#475569" text-anchor="end">20%</text><line x1="120" y1="380.7" x2="1140" y2="380.7" stroke="#E2E8F0" stroke-width="1"/><text x="108" y="384.7" font-family="Consolas, Courier New, monospace" font-size="11" fill="#475569" text-anchor="end">30%</text><line x1="120" y1="329.3" x2="1140" y2="329.3" stroke="#E2E8F0" stroke-width="1"/><text x="108" y="333.3" font-family="Consolas, Courier New, monospace" font-size="11" fill="#475569" text-anchor="end">40%</text><line x1="120" y1="277.9" x2="1140" y2="277.9" stroke="#E2E8F0" stroke-width="1"/><text x="108" y="281.9" font-family="Consolas, Courier New, monospace" font-size="11" fill="#475569" text-anchor="end">50%</text><line x1="120" y1="226.4" x2="1140" y2="226.4" stroke="#E2E8F0" stroke-width="1"/><text x="108" y="230.4" font-family="Consolas, Courier New, monospace" font-size="11" fill="#475569" text-anchor="end">60%</text><line x1="120" y1="175.0" x2="1140" y2="175.0" stroke="#E2E8F0" stroke-width="1"/><text x="108" y="179.0" font-family="Consolas, Courier New, monospace" font-size="11" fill="#475569" text-anchor="end">70%</text>
+  <line x1="120" y1="535" x2="1140" y2="535" stroke="#475569" stroke-width="1.5"/>
+  <line x1="120" y1="175" x2="120" y2="535" stroke="#475569" stroke-width="1.5"/>
+  <text x="108" y="539" font-family="Consolas, Courier New, monospace" font-size="11" fill="#475569" text-anchor="end">0%</text>
+  <line x1="120.0" y1="535" x2="120.0" y2="541" stroke="#475569" stroke-width="1"/><text x="120.0" y="558" font-family="Consolas, Courier New, monospace" font-size="11" fill="#475569" text-anchor="middle">ep 0</text><line x1="286.5" y1="535" x2="286.5" y2="541" stroke="#475569" stroke-width="1"/><text x="286.5" y="558" font-family="Consolas, Courier New, monospace" font-size="11" fill="#475569" text-anchor="middle">ep 40</text><line x1="453.1" y1="535" x2="453.1" y2="541" stroke="#475569" stroke-width="1"/><text x="453.1" y="558" font-family="Consolas, Courier New, monospace" font-size="11" fill="#475569" text-anchor="middle">ep 80</text><line x1="619.6" y1="535" x2="619.6" y2="541" stroke="#475569" stroke-width="1"/><text x="619.6" y="558" font-family="Consolas, Courier New, monospace" font-size="11" fill="#475569" text-anchor="middle">ep 120</text><line x1="786.1" y1="535" x2="786.1" y2="541" stroke="#475569" stroke-width="1"/><text x="786.1" y="558" font-family="Consolas, Courier New, monospace" font-size="11" fill="#475569" text-anchor="middle">ep 160</text><line x1="952.7" y1="535" x2="952.7" y2="541" stroke="#475569" stroke-width="1"/><text x="952.7" y="558" font-family="Consolas, Courier New, monospace" font-size="11" fill="#475569" text-anchor="middle">ep 200</text><line x1="1119.2" y1="535" x2="1119.2" y2="541" stroke="#475569" stroke-width="1"/><text x="1119.2" y="558" font-family="Consolas, Courier New, monospace" font-size="11" fill="#475569" text-anchor="middle">ep 240</text>
+
+  <line x1="865.2" y1="175" x2="865.2" y2="535" stroke="#2E5AA8" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <rect x="697.2" y="182" width="162" height="22" rx="4" fill="#EFF6FF"/>
+  <text x="857.2" y="197" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="700" fill="#2E5AA8" text-anchor="end">PF LR → 0.02 (ep 179)</text>
+
+  <line x1="990.1" y1="175" x2="990.1" y2="535" stroke="#2E5AA8" stroke-width="1.2" stroke-dasharray="3,4" opacity="0.8"/>
+  <rect x="996.1" y="238" width="144" height="22" rx="4" fill="#EFF6FF"/>
+  <text x="1002.1" y="253" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="700" fill="#2E5AA8">PF → 0.005 (ep 209)</text>
+
+  <line x1="578.0" y1="175" x2="578.0" y2="535" stroke="#BF4520" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <rect x="376.0" y="182" width="196" height="22" rx="4" fill="#FEF2EE"/>
+  <text x="568.0" y="197" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="700" fill="#BF4520" text-anchor="end">CoMER LR → 0.02 (ep 110)</text>
+
+  <line x1="719.5" y1="175" x2="719.5" y2="535" stroke="#BF4520" stroke-width="1.2" stroke-dasharray="3,4" opacity="0.75"/>
+  <rect x="725.5" y="210" width="144" height="22" rx="4" fill="#FEF2EE"/>
+  <text x="731.5" y="225" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="700" fill="#BF4520">LR → 0.005 (ep 144)</text>
+
+  <polyline points="128.3,535.0 136.7,534.5 145.0,532.4 153.3,526.7 161.6,502.1 170.0,478.2 178.3,502.7 186.6,455.2 194.9,445.8 203.3,406.2 211.6,405.7 219.9,373.8 228.2,377.5 236.6,367.0 244.9,372.3 253.2,383.7 261.6,361.3 269.9,355.1 278.2,348.8 286.5,331.6 294.9,360.2 303.2,354.5 311.5,360.8 319.8,339.4 328.2,333.7 336.5,330.5 344.8,352.4 353.1,335.3 361.5,330.0 369.8,335.8 378.1,329.0 386.4,332.1 394.8,316.5 403.1,324.3 411.4,325.3 419.8,325.3 428.1,307.1 436.4,356.1 444.7,318.0 453.1,312.3 461.4,302.9 469.7,348.3 478.0,346.2 486.4,317.0 494.7,330.0 503.0,368.6 511.3,325.3 519.7,339.4 528.0,298.2 536.3,317.5 544.7,306.6 553.0,316.5 561.3,332.1 569.6,305.0 578.0,317.0 586.3,295.1 594.6,377.0 602.9,327.9 611.3,309.2 619.6,306.6 627.9,316.5 636.2,298.2 644.6,321.7 652.9,302.4 661.2,296.6 669.6,289.3 677.9,300.8 686.2,300.8 694.5,298.7 702.9,337.3 711.2,338.9 719.5,310.2 727.8,282.0 736.2,291.4 744.5,290.9 752.8,288.3 761.1,289.3 769.5,281.5 777.8,287.8 786.1,309.2 794.4,337.8 802.8,283.1 811.1,291.4 819.4,302.9 827.8,293.0 836.1,308.1 844.4,298.2 852.7,288.3 861.1,288.3 869.4,266.9 877.7,250.2 886.0,259.1 894.4,240.8 902.7,248.6 911.0,248.6 919.3,241.9 927.7,254.4 936.0,254.9 944.3,251.3 952.7,245.5 961.0,246.5 969.3,253.3 977.6,248.6 986.0,248.6 994.3,245.0 1002.6,235.6 1010.9,236.7 1019.3,236.7 1027.6,234.6 1035.9,232.5 1044.2,234.0 1052.6,232.5 1060.9,237.2 1069.2,229.4 1077.6,230.4 1085.9,236.1 1094.2,232.5 1102.5,238.2 1110.9,230.4 1119.2,237.2" fill="none" stroke="#2E5AA8" stroke-width="2.0" stroke-linejoin="round"/>
+  <polyline points="124.2,535.0 132.5,527.2 140.8,491.7 149.1,463.6 157.5,419.2 165.8,380.1 174.1,364.5 182.4,360.2 190.8,333.7 199.1,324.8 207.4,323.2 215.8,343.6 224.1,317.0 232.4,339.4 240.7,293.0 249.1,294.6 257.4,300.3 265.7,299.8 274.0,306.0 282.4,311.2 290.7,280.5 299.0,294.0 307.3,313.3 315.7,290.4 324.0,281.5 332.3,287.3 340.7,313.9 349.0,299.8 357.3,323.2 365.6,286.2 374.0,276.3 382.3,287.3 390.6,284.1 398.9,302.4 407.3,300.3 415.6,284.6 423.9,270.0 432.2,300.8 440.6,275.7 448.9,286.7 457.2,266.4 465.6,273.2 473.9,263.3 482.2,261.1 490.5,320.1 498.9,298.2 507.2,274.2 515.5,274.2 523.8,293.5 532.2,283.6 540.5,361.3 548.8,284.1 557.1,265.9 565.5,271.1 573.8,268.4 582.1,226.2 590.4,232.5 598.8,226.2 607.1,224.7 615.4,226.7 623.8,218.9 632.1,225.7 640.4,225.7 648.7,221.0 657.1,232.0 665.4,232.5 673.7,229.9 682.0,234.0 690.4,234.0 698.7,228.3 707.0,224.1 715.3,225.2 723.7,221.5 732.0,226.7 740.3,219.9 748.7,222.1 757.0,226.2 765.3,222.1 773.6,221.0 782.0,223.6 790.3,222.1" fill="none" stroke="#BF4520" stroke-width="2.6" stroke-linejoin="round"/>
+
+  <circle cx="623.8" cy="218.9" r="5.5" fill="#BF4520" stroke="#FFFFFF" stroke-width="2"/>
+  <rect x="551.8" y="186.9" width="144" height="22" rx="4" fill="#BF4520"/>
+  <text x="623.8" y="201.9" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">61,46% (ep 121)</text>
+
+  <circle cx="1069.2" cy="229.4" r="5.5" fill="#2E5AA8" stroke="#FFFFFF" stroke-width="2"/>
+  <rect x="997.2" y="197.4" width="144" height="22" rx="4" fill="#2E5AA8"/>
+  <text x="1069.2" y="212.4" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">59,43% (ep 228)</text>
+
+  <line x1="120" y1="572" x2="1140" y2="572" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="120" y="580" width="18" height="9" rx="2" fill="#BF4520"/>
+  <text x="146" y="589" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E293B">CoMER 8k (AJS beam=10, 161 epoch)</text>
+  <rect x="460" y="580" width="18" height="9" rx="2" fill="#2E5AA8"/>
+  <text x="486" y="589" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E293B">PosFormer 8k (Greedy val, 240 epoch → Test AJS 59,94% / 63,39%)</text>
+
+  <rect x="56" y="612" width="572" height="54" rx="8" fill="#FEF2EE" stroke="#BF4520" stroke-width="1"/>
+  <text x="76" y="635" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#BF4520">Bước ngoặt giảm LR ở CoMER (ep 110):</text>
+  <text x="76" y="654" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1E293B">ExpRate nhảy +8,2% (51,83% → 60,04% ở ep 111) và dao động thu hẹp từ ±5% còn ±1%.</text>
+
+  <rect x="652" y="612" width="572" height="54" rx="8" fill="#EFF6FF" stroke="#2E5AA8" stroke-width="1"/>
+  <text x="672" y="635" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#2E5AA8">PosFormer 8k bứt phá sau 2 nhịp LR (ep 179 &amp; 209):</text>
+  <text x="672" y="654" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1E293B">Val greedy vọt từ 47,97% → 52,13% → 59,43% tại ep 228 (tăng +3,85% so với v2).</text>
+
+  <line x1="56" y1="680" x2="1224" y2="680" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="56" y="702" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748B">HMER trên CROHME · So sánh thực nghiệm CoMER Fusion vs PosFormer</text>
+  <text x="1224" y="702" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#475569" text-anchor="end">8 / 14</text>
+</svg>
