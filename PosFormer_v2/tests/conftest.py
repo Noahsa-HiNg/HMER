@@ -6,6 +6,7 @@ Không nạp bất kỳ trọng số nào của mã gốc (mọi so sánh dùng 
 """
 from __future__ import annotations
 
+import os
 import sys
 import types
 from pathlib import Path
@@ -19,6 +20,9 @@ ROOT = Path(__file__).resolve().parents[1]          # PosFormer_v2/
 HMER = ROOT.parent                                  # thư mục dự án
 REF = HMER / "reference" / "PosFormer"
 CROHME = HMER / "data" / "crohme"
+
+# tiến trình con của test DDP (mp.spawn) in tiếng Việt: console Windows (cp1258) không mã hoá được → bật UTF-8
+os.environ.setdefault("PYTHONUTF8", "1")
 
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))

@@ -330,3 +330,173 @@ So cùng một đại lượng: train CE (`train_rec`, đo khi train, có dropou
 | 2019 | 79,8 (431) | 75,0 (404) | 54,1 (342) | 18,2 (22) |
 
 - File: `outputs/modal/m1_mw4k/` (`best.pt`, `last.pt`, `log.csv`, `final_eval/summary.json`, `final_eval/pred_{2014,2016,2019}.csv` dự đoán từng mẫu).
+
+## Run M1-FT – `m1_mw6k`: fine-tune từ `best.pt` của M1 với 6K MathWriting
+
+### Chọn thêm 2.000 mẫu MathWriting theo lỗi val 2014 (10/12, 15:40–16:10)
+
+- Phân tích lỗi của M1 (`best.pt` epoch 80) trên **CROHME 2014** (295/986 mẫu sai). Không dùng dự đoán trên 2016/2019.
+  - Lỗi chủ yếu là cấu trúc: thiếu hoặc thừa `{ } _ ^`.
+  - Tỉ lệ sai theo số chỉ số trên/dưới: ≥ 3 → 50 %, không có → 22 %. Có `\frac` → khoảng 35 %, không có → 28 %.
+  - Nhầm chữ hoa/thường và hình dạng: x→X (25 lần), c→C, V→v, S→s, o→0, 2→z, `\sigma`→`\theta`, `\ldots`→`\cdots`.
+- `scripts/mathwriting/mw_select_more.py` chọn từ 101.356 ứng viên cũ, loại id/nhãn đã có trong 4K, nhãn trùng test, độ dài
+  ngoài 11–70 token → còn 48.200 ứng viên. Trọng số ưu tiên công thức dài, nhiều chỉ số, có `\frac`, và chứa token có tỉ lệ
+  lỗi val ≥ 15 %. Chi tiết công thức ở `data/mathwriting_2k/README.md`.
+- Render cùng tham số bộ 4K: bỏ 168 mẫu quá khổ (162 quá cao, 6 quá rộng), lấy bù từ danh sách dự phòng.
+  `mw_check`: **0 lỗi** trên 2.000 ảnh.
+
+| | 2K mới | Kho ứng viên |
+|---|---|---|
+| 11–20 / 21–50 / > 50 token | 745 / 1.241 / 14 | 27.275 / 20.574 / 351 |
+| Độ dài trung bình | 23,2 | 20,8 |
+| ≥ 3 chỉ số trên/dưới | 39,5 % | 24,3 % |
+| Có `\frac` | 66,2 % | 65 % |
+
+- **Kiểm tra trùng cả 6.000 mẫu MathWriting** (`scripts/mathwriting/mw_overlap.py`, kết quả `data/mathwriting_2k/overlap.json`):
+  0 nhãn trùng với CROHME 2014/2016/2019, kể cả khi so lỏng (bỏ dấu cách và `\limits`); 0 id trùng và 0 nhãn dùng chung
+  giữa 4K và 2K; mọi mẫu thuộc tập train của MathWriting.
+- Giới hạn: kho ứng viên gần như không có `\cdots` (1 mẫu), nên vòng này không bù được lỗi `\cdots`.
+
+### Cấu hình fine-tune (chốt với người dùng)
+
+- Khởi tạo: **chỉ nạp trọng số** `m1_mw4k/best.pt` (epoch 80, checkpoint của chính ta). Optimizer và lịch LR mới.
+- Dữ liệu: toàn bộ **14.834 mẫu** = 8.834 CROHME + 4.000 MW (4K) + 2.000 MW (2K).
+- LR: **0,02 ở epoch 1–8, 0,005 ở epoch 9–14** (SGD momentum 0,9, wd 1e-4). Giai đoạn LR thấp cố ý ngắn vì dấu hiệu
+  overfit của M1.
+- Augmentation: scale 0,7–1,4 + xoay/làm mờ **p = 0,3** (không tăng thêm, để dữ liệu mới là thay đổi chính).
+- Đánh giá: AJS beam 10 trên CROHME 2014 **mỗi epoch**, `best.pt` theo val 2014; cuối cùng đánh giá 2014/2016/2019.
+- Không chạy run đối chứng (người dùng chọn).
+- Output: `posformer-v2-runs/m1_mw6k` trên Modal, `outputs/modal/m1_mw6k` ở máy. **Toàn bộ `m1_mw4k` giữ nguyên.**
+- Nơi chạy: Modal A100 (tf32) với $3,78 credit còn lại. Ước tính epoch ≈ 6 phút train + 1,3 phút val → đủ khoảng
+  11–12 epoch; hết credit thì watcher chuyển sang Kaggle 2×T4 (run và dataset checkpoint riêng của `m1_mw6k`).
+
+Thay đổi mã cho run này:
+- `engine.load_train_samples`: tên tập bổ sung không có đường dẫn (vd `mathwriting_2k`) được tìm cạnh thư mục `crohme/`,
+  nên `--extra mathwriting_4k mathwriting_2k` dùng được trên Modal, Kaggle và máy local. Test mới:
+  `tests/test_data.py::test_extra_sets_resolve_next_to_crohme`.
+- `modal_app.py`: đóng gói thêm `mathwriting_2k` (`PACK_SETS`); mặc định train vẫn chỉ thêm `mathwriting_4k`.
+  `scripts/pack_data.py`: mặc định đóng gói cả hai tập.
+- Dữ liệu trên Modal Volume và dataset Kaggle `duytr27/posformer-v2-data` (version mới) đều đã có `mathwriting_2k`
+  (gói 28,6 MiB, manifest kiểm tra đủ 2.000 mẫu).
+
+Lệnh:
+```
+modal run --detach PosFormer_v2/modal_app.py --mode train --run m1_mw6k --args="--precision tf32 \
+    --init-from /vol_runs/m1_mw4k/best.pt --extra mathwriting_4k mathwriting_2k --epochs 14 --lr 0.02 \
+    --milestones 8 --set aug.rotate_blur.p=0.3 --set eval.every_n_epochs=1 --set eval.ajs_start_epoch=0"
+```
+
+Kiểm thử: **68/68 test đạt** (thêm `test_extra_sets_resolve_next_to_crohme`).
+- Lần chạy đầu, `test_ddp_train_loop_and_sharded_eval` treo 30 phút rồi lỗi. Nguyên nhân: chạy pytest trên Windows mà không bật
+  UTF-8, nên tiến trình DDP con in dòng tiếng Việt bị `UnicodeEncodeError` (cp1258); tiến trình còn lại chờ ở barrier tới hết
+  timeout 30 phút của gloo. Cảnh báo socket `kubernetes.docker.internal` trong log chỉ là nhiễu, không phải nguyên nhân.
+- Đã thêm `os.environ.setdefault("PYTHONUTF8", "1")` vào `tests/conftest.py`; 4 test DDP đạt trong 35 giây với lệnh `pytest -q` thường.
+
+### Tiến trình trên Modal (A100-40GB tf32, app `ap-Hl6rUqSGnBniwlt0GUpLJs`, bắt đầu 16:43 ngày 10/12)
+
+- Container nạp đúng dữ liệu: 14.834 mẫu → 2.535 batch/epoch (bỏ 2 ảnh CROHME quá khổ như mọi run), val 986 mẫu.
+  Log ghi `[init] nạp trọng số từ /vol_runs/m1_mw4k/best.pt`.
+- Mỗi epoch ≈ 6,3–6,6 phút (≈ 5,1–5,3 phút train + 1,2–1,3 phút val AJS).
+- Watcher (`--epochs 14 --ddp --max-session-h 2.5`, cùng `--args`) tải mỗi epoch về `outputs/modal/m1_mw6k/`.
+- Giai đoạn LR 0,02 (epoch 1–8): ExpRate tụt từ 70,08 % xuống 61–64 %, đúng như dự kiến khi LR tăng lại từ 0,005 lên 0,02
+  (ở M1, các epoch LR 0,02 cũng chỉ đạt 59–66 %). Train CE và val loss lại gần nhau (≈ 0,20 / 0,21), khác với khoảng cách
+  0,09 / 0,18 ở cuối M1. Bảng đầy đủ ở mục sau.
+
+### Hết credit Modal ở epoch 14, chuyển sang Kaggle 2×T4 (10/12, 18:14–18:19)
+
+Kết quả 13 epoch trên Modal (val CROHME 2014, 986 mẫu; Train CE = `train_rec`):
+
+| Epoch | LR | Train CE | Val loss | ExpRate val | ≤1 lỗi |
+|---|---|---|---|---|---|
+| 1 | 0,02 | 0,216 | 0,229 | 61,97 | 77,48 |
+| 2 | 0,02 | 0,210 | 0,224 | 63,29 | 78,40 |
+| 3 | 0,02 | 0,201 | 0,211 | 63,79 | 79,41 |
+| 4 | 0,02 | 0,201 | 0,210 | 63,08 | 80,43 |
+| 5 | 0,02 | 0,204 | 0,235 | 61,05 | 75,86 |
+| 6 | 0,02 | 0,204 | 0,241 | 60,95 | 77,38 |
+| 7 | 0,02 | 0,201 | 0,224 | 60,85 | 77,69 |
+| 8 | 0,02 | 0,195 | 0,216 | 62,88 | 78,50 |
+| 9 | 0,005 | 0,132 | 0,172 | 67,04 | 83,47 |
+| 10 | 0,005 | 0,115 | 0,173 | 66,53 | 82,35 |
+| 11 | 0,005 | 0,111 | 0,180 | 67,44 | 81,74 |
+| 12 | 0,005 | 0,108 | **0,165** | **69,37** | **84,18** |
+| 13 | 0,005 | 0,105 | 0,169 | 69,27 | 82,86 |
+
+- Best tới epoch 13 là epoch 12: ExpRate 69,37 % (M1: 70,08 %), nhưng val loss 0,165 và ≤1 lỗi 84,18 % là tốt nhất từ
+  trước tới giờ (M1 ở LR 0,005: val loss thấp nhất 0,173, ≤1 lỗi cao nhất 83,36 %).
+- Ở LR 0,005 khoảng cách train CE / val loss vẫn xuất hiện lại (0,105 so với 0,169), nhưng nhỏ hơn M1 (0,09 so với 0,18).
+- 18:14:14, workspace Modal `noobita-vn` bị khoá vì hết credit (`ConflictError: workspace ... is disabled`), khi epoch 14
+  đã train khoảng 2.400/2.535 bước. Phần epoch 14 này mất; Kaggle chạy lại epoch 14 từ `last.pt` epoch 13.
+  Chặng Modal 16:43–18:14 (≈ 91 phút) dùng hết $3,78.
+- Sự cố watcher: tôi khởi động watcher bằng Python hệ thống 3.11, vốn không có gói `kaggle`, nên bước chuyển giao báo
+  `No module named 'kaggle.api'` (18:15). Khởi động lại bằng `.venv\Scripts\python.exe` lúc 18:16 thì chuyển giao chạy bình thường.
+- 18:18: tạo dataset private `duytr27/posformer-v2-ckpt-m1-mw6k` (checkpoint epoch 13), đẩy kernel
+  `duytr27/posformer-v2-m1-mw6k-cont` (2×T4 DDP chia batch, giới hạn 2,5 h, tự đánh giá cuối 2014/2016/2019 khi xong epoch 14).
+  Quota GPU Kaggle trước phiên: 3,04 h.
+
+### Kết quả cuối run `m1_mw6k` (xong 14 epoch, 10/12 18:44)
+
+- Epoch 14 chạy trên Kaggle 2×T4: ExpRate val 69,37 % (bằng đúng epoch 12), ≤1 lỗi 84,07 %, val loss 0,1644.
+  Hoà ExpRate thì không thay best → `best.pt` = **epoch 12**.
+- 2×T4 DDP (chia batch 8 thành 4 + 4, SyncBatchNorm) chạy thật lần đầu, không lỗi. Nhưng mỗi bước mất ≈ 0,36 s (epoch 921 s),
+  **chậm hơn 1×T4 của M1** (0,30–0,31 s/bước): mỗi GPU chỉ có 4 ảnh, chi phí đồng bộ lấn hết phần tăng tốc.
+- Đánh giá cuối `best.pt` (epoch 12) bằng AJS beam 10, so với M1 (`m1_mw4k/best.pt`, epoch 80):
+
+| Tập | n | ExpRate | ≤1 | ≤2 | ≤3 | Token error rate | Ngoặc `{}` lệch | ExpRate M1 | Δ |
+|---|---|---|---|---|---|---|---|---|---|
+| CROHME 2014 (val) | 986 | 69,37 | 84,18 | 89,25 | 92,80 | 6,15 | 1,62 | 70,08 | −0,71 |
+| CROHME 2016 | 1.147 | 68,53 | 82,13 | 88,93 | 92,68 | 5,24 | 1,74 | 68,70 | −0,17 |
+| CROHME 2019 | 1.199 | 68,31 | 84,74 | 89,32 | 92,24 | 5,25 | 1,17 | 69,72 | −1,41 |
+
+- Kiểm định McNemar trên từng mẫu (M1 so với fine-tune):
+
+| Tập | Cả hai đúng | Chỉ M1 đúng | Chỉ fine-tune đúng | p |
+|---|---|---|---|---|
+| 2014 | 631 | 60 | 53 | 0,57 |
+| 2016 | 728 | 60 | 58 | 0,93 |
+| 2019 | 770 | 66 | 49 | 0,14 |
+| Gộp | – | 186 | 160 | 0,18 |
+
+- ExpRate theo độ dài, M1 → fine-tune (số mẫu):
+
+| Tập | ≤10 | 11–20 | 21–50 | >50 | ≥ 3 chỉ số trên/dưới |
+|---|---|---|---|---|---|
+| 2014 | 80,8 → 81,2 (400) | 70,7 → 70,4 (287) | 58,4 → 55,1 (274) | 20,0 → 24,0 (25) | 50,0 → 46,8 (188) |
+| 2016 | 83,1 → 81,5 (421) | 67,2 → 68,7 (335) | 58,8 → 59,1 (352) | 15,4 → 12,8 (39) | 50,9 → 52,9 (291) |
+| 2019 | 79,8 → 80,3 (431) | 75,0 → 72,3 (404) | 54,1 → 52,0 (342) | 18,2 → 13,6 (22) | 54,7 → 52,0 (254) |
+
+Nhận xét:
+- **Fine-tune với 6K MathWriting không cải thiện được M1.** ExpRate thấp hơn một chút ở cả ba tập, nhưng không tập nào khác
+  biệt có ý nghĩa thống kê (p ≥ 0,14). Kết luận đúng là: "không thấy cải thiện", không phải "kém hơn".
+- Mục tiêu của bộ 2K (công thức dài, nhiều chỉ số) **không đạt**: nhóm 21–50 token và nhóm ≥ 3 chỉ số không tăng đều trên
+  2016/2019.
+- Hai mô hình sai ở những mẫu khác nhau (mỗi bên đúng riêng 50–66 mẫu mỗi tập).
+- Cải thiện thấy được chỉ ở val 2014 (≤1/≤2/≤3 lỗi, val loss), đúng tập dùng để chọn 2K mẫu và chọn checkpoint, nên không
+  khái quát sang 2016/2019. Nhiều khả năng đây là thiên lệch do chọn dữ liệu theo val.
+- Các nguyên nhân có thể (chưa tách được vì không có run đối chứng):
+  1. 8 epoch LR 0,02 kéo ExpRate từ 70 % xuống 61–64 %, và 6 epoch LR 0,005 chỉ vừa đủ để hồi lại;
+  2. 2K mẫu dài, ảnh cao hơn và nét mượt hơn CROHME, nhãn MathWriting có nhiễu đúng ở các cặp dễ nhầm (x/X, c/C, v/V);
+  3. đỉnh 70,08 % của M1 là giá trị cao nhất trong một chuỗi dao động 66,5–70,1 %, vốn đã hơi lạc quan.
+- **Mô hình chính vẫn là `m1_mw4k/best.pt` (epoch 80).** Run này là một thí nghiệm "thêm 2K dữ liệu chọn theo lỗi + khởi động
+  lại LR" cho kết quả âm tính.
+- File: `outputs/modal/m1_mw6k/` (`best.pt` epoch 12, `last.pt` epoch 14, `log.csv`, `final_eval/`, `kaggle_session_ep14.log`);
+  output gốc của phiên Kaggle ở `outputs/kaggle/m1_mw6k/m1_mw6k/`.
+
+## Đối chiếu cấu hình huấn luyện với repo PosFormer gốc (trả lời câu hỏi của người dùng, 10/12)
+
+| Mục | Repo gốc (`reference/PosFormer`) | PosFormer_v2 |
+|---|---|---|
+| GPU, batch | 1 GPU, 8 ảnh/batch (`config.yaml`: `gpus: 1`; README: 1 A800, ~25 giờ) | 1 GPU (A100), 8 ảnh/batch; Kaggle 2×T4 chia một batch 8 thành 4 + 4 (cùng phép toán) |
+| Optimizer | SGD, lr 0,08, momentum 0,9, weight decay 1e-4 | Giống hệt |
+| Lịch LR | ReduceLROnPlateau theo val ExpRate 2014: không tăng trong `patience` epoch thì ×0,25 (`config.yaml` 20, `hparams.yaml` của checkpoint công bố 40); tối đa 300 epoch | Mốc cố định ×0,25: M1 0,08 (epoch 1–55) → 0,02 (56–75) → 0,005 (76–90); fine-tune `m1_mw6k` 0,02 (1–8) → 0,005 (9–14) |
+| Augmentation | Scale ngẫu nhiên [0,7; 1,4], online | Scale [0,7; 1,4] + [v2] xoay ±10° và làm mờ Gaussian σ ∈ [0,3; 1,0] với xác suất p, online |
+
+- Cấu hình 8 ảnh/GPU × 4 GPU là của repo **CoMER**, không phải PosFormer. Tốc độ của ta không chậm hơn bản gốc:
+  repo ≈ 5 phút/epoch cho 8.834 mẫu (25 giờ / 300 epoch), ta ≈ 5,2 phút train cho 14.834 mẫu trên A100.
+- Mỗi epoch mất vài phút vì batch 8 ảnh nhỏ không lấp đầy GPU (2.535 bước nhỏ/epoch, chi phí gọi kernel chiếm phần lớn),
+  và val AJS sinh từng token (~72 giây/lần).
+- Augmentation online: ảnh gốc nạp vào RAM một lần, batch gom cố định (mỗi epoch chỉ xáo thứ tự). 4 worker CPU biến đổi ảnh
+  ngay khi lấy batch, song song với GPU; không lưu file nào. Seed ngẫu nhiên = (seed, epoch, số thứ tự batch), nên mỗi epoch
+  mỗi ảnh có phiên bản khác và resume tái lập đúng.
+- Lý do đổi sang mốc LR cố định: ngân sách GPU (90 epoch thay vì tới 300), biết trước thời điểm đổi LR khi chia phiên
+  Modal / Kaggle, và val ExpRate dao động 2–3 điểm giữa các epoch khiến thời điểm giảm theo plateau khá ngẫu nhiên.

@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập PosFormer_v2</title>
+<meta name="claude:search" content="Đề cương ôn tập để trình bày và vấn đáp về PosFormer_v2, mô hình nhận dạng biểu thức toán viết tay (HMER) dựa trên PosFormer và CoMER. Trang gồm sơ đồ kiến trúc, giải thích ARM, IAC, Position Forest, huấn luyện hai chiều, approximate joint search, dữ liệu MathWriting, biểu đồ kết quả theo epoch và bộ câu hỏi vấn đáp có đáp án gập mở. Giống một tờ handout ôn thi in trên giấy trắng với tab đỏ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: một tờ handout ôn thi, chắc chắn, dễ quét
+   IDEA đề cương ôn tập in trên giấy trắng, tab đỏ góc trái, các khung tóm tắt bằng nền xám xanh
+   PICTURE sơ đồ kiến trúc PosFormer lớn ở màn hình đầu; sau đó biểu đồ ExpRate theo epoch có vùng LR
+   COLOUR trắng, mực #121212, đỏ #e3120b cho điểm nhấn (ARM/IAC, best), slate #2e6f8e cho nhánh PosDecoder
+   TYPE Source Serif 4 600 cho tiêu đề + Inter cho chữ thường
+   LAYOUT tiêu đề ngang trang, câu kết luận + 4 con số, sơ đồ full width; điện thoại xếp dọc, sơ đồ cuộn ngang */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e7edf0);--mute:light-dark(#4d5358,#a7b4bb);--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#72b4d4);--panel:light-dark(#e3ecf0,#172630);--rule:light-dark(#c9d3d8,#2b3b45);--code:light-dark(#f2f5f7,#1b2a33)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:6px 12px;margin-bottom:18px}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif","Times New Roman",serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5vw,52px);text-wrap:balance;max-width:20ch}
+h2{font-size:clamp(26px,3vw,34px);margin-bottom:14px}
+h3{font-size:21px;margin:22px 0 8px}
+.lead{font-size:18px;max-width:70ch;margin:16px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:0;margin:26px 0 8px;border-top:2px solid var(--ink)}
+.figs div{padding:12px 16px 12px 0;border-right:1px solid var(--rule)}
+.figs div:last-child{border-right:0}
+.figs b{display:block;font-family:"Source Serif 4","Noto Serif","Times New Roman",serif;font-size:clamp(30px,4vw,40px);line-height:1.1;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.up{color:var(--red);font-weight:600}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--rule);background:var(--bg)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:4px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--panel);outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+section{border-top:1px solid var(--rule)}
+p{margin:0 0 12px;max-width:72ch}
+ul,ol{margin:0 0 12px;padding-left:22px;max-width:72ch}
+li{margin-bottom:5px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:var(--code);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--code);padding:14px 16px;border-radius:4px;font-size:13.5px;line-height:1.5;margin:0 0 14px}
+pre code{background:none;padding:0}
+.panel{background:var(--panel);padding:18px 20px;border-radius:4px;margin:0 0 16px}
+.panel p:last-child,.panel ul:last-child,.panel ol:last-child{margin-bottom:0}
+.warn{border-left:4px solid var(--red)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:0 0 16px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hl{color:var(--red);font-weight:700}
+figure{margin:0 0 18px}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:80ch}
+.diagram{overflow-x:auto;margin-top:22px}
+.diagram svg{display:block;width:100%;min-width:760px;height:auto;color:var(--ink)}
+.fig{position:relative;min-height:320px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Inter,system-ui,sans-serif}
+.tree{font-family:ui-monospace,Consolas,monospace;font-size:13.5px;line-height:1.65}
+.tree .d{color:var(--mute)}
+details{border-bottom:1px solid var(--rule);padding:4px 0}
+summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px;list-style-position:outside}
+summary:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+details>div{padding:0 0 12px 4px}
+button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}
+button:hover{background:var(--panel)}
+button:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.qhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;color:var(--mute);margin:6px 0}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+footer{font-size:13.5px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:500}.stack td.n{text-align:right}}
+@media(prefers-reduced-motion:no-preference){details[open]>div{animation:fade .25s ease}@keyframes fade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+  <span class="tab">Đề cương vấn đáp · PBL6 HMER</span>
+  <h1>PosFormer_v2: tái dựng đúng mã gốc, thêm dữ liệu, vượt bài báo</h1>
+  <p class="lead">PosFormer_v2 là bản viết lại PosFormer (ECCV 2024) bằng PyTorch thuần, <b>khớp số học với mã chính thức</b>, train từ đầu (không pretrained), cộng thêm <b>4.000 ảnh MathWriting</b> render theo phong cách CROHME và augmentation <b>xoay ±10° + làm mờ</b>. Checkpoint tốt nhất (epoch 80/90) đạt:</p>
+  <div class="figs">
+    <div><b>70,08 %</b><span>CROHME 2014 (val) · paper 62,68 <span class="up">+7,40</span></span></div>
+    <div><b>68,70 %</b><span>CROHME 2016 (test) · paper 61,03 <span class="up">+7,67</span></span></div>
+    <div><b>69,72 %</b><span>CROHME 2019 (test) · paper 64,97 <span class="up">+4,75</span></span></div>
+    <div><b>9,63 M</b><span>tham số khi train · 6,39 M khi suy luận</span></div>
+  </div>
+  <figure class="diagram">
+    <svg viewBox="0 0 1080 400" role="img" aria-label="Sơ đồ PosFormer: ảnh qua DenseNet và chiếu 256 chiều thành bộ nhớ ảnh; bộ nhớ đi vào decoder ký hiệu có ARM và IAC để sinh LaTeX, và vào PosDecoder chỉ dùng khi train để dự đoán độ sâu và vị trí.">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+        <marker id="ars" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--slate)"/></marker>
+      </defs>
+      <!-- ảnh đầu vào -->
+      <rect x="10" y="150" width="130" height="90" rx="4" fill="#121212" stroke="currentColor"/>
+      <text x="75" y="205" text-anchor="middle" fill="#fff" font-size="34" font-style="italic" font-family="Georgia,serif">√48</text>
+      <text x="75" y="262" text-anchor="middle" font-size="13" fill="currentColor">ảnh xám [b,1,H,W]</text>
+      <text x="75" y="279" text-anchor="middle" font-size="12" fill="var(--mute)">nét trắng, nền đen</text>
+      <line x1="142" y1="195" x2="172" y2="195" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)"/>
+      <!-- DenseNet -->
+      <rect x="175" y="135" width="175" height="120" rx="4" fill="var(--panel)" stroke="currentColor"/>
+      <text x="262" y="165" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">DenseNet-B</text>
+      <text x="262" y="190" text-anchor="middle" font-size="12.5" fill="currentColor">3 block × 16 lớp, k = 24</text>
+      <text x="262" y="210" text-anchor="middle" font-size="12.5" fill="currentColor">θ = 0,5 · dropout 0,2</text>
+      <text x="262" y="232" text-anchor="middle" font-size="12.5" fill="currentColor">→ 684 kênh, H/16 × W/16</text>
+      <line x1="352" y1="195" x2="382" y2="195" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)"/>
+      <!-- chiếu + PE -->
+      <rect x="385" y="135" width="155" height="120" rx="4" fill="var(--panel)" stroke="currentColor"/>
+      <text x="462" y="165" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">Chiếu + PE 2D</text>
+      <text x="462" y="190" text-anchor="middle" font-size="12.5" fill="currentColor">Conv1×1 684 → 256</text>
+      <text x="462" y="210" text-anchor="middle" font-size="12.5" fill="currentColor">+ sin/cos theo kích</text>
+      <text x="462" y="228" text-anchor="middle" font-size="12.5" fill="currentColor">thước thật · LayerNorm</text>
+      <line x1="542" y1="195" x2="568" y2="195" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)"/>
+      <!-- bộ nhớ ảnh -->
+      <g fill="var(--slate)" opacity=".85">
+        <rect x="572" y="168" width="14" height="14"/><rect x="589" y="168" width="14" height="14"/><rect x="606" y="168" width="14" height="14"/><rect x="623" y="168" width="14" height="14"/>
+        <rect x="572" y="185" width="14" height="14"/><rect x="589" y="185" width="14" height="14"/><rect x="606" y="185" width="14" height="14"/><rect x="623" y="185" width="14" height="14"/>
+        <rect x="572" y="202" width="14" height="14"/><rect x="589" y="202" width="14" height="14"/><rect x="606" y="202" width="14" height="14" opacity=".3"/><rect x="623" y="202" width="14" height="14" opacity=".3"/>
+      </g>
+      <text x="604" y="160" text-anchor="middle" font-size="12.5" fill="currentColor">bộ nhớ ảnh</text>
+      <text x="604" y="236" text-anchor="middle" font-size="12" fill="var(--mute)">L = h·w vector 256</text>
+      <text x="604" y="252" text-anchor="middle" font-size="12" fill="var(--mute)">+ mask vùng pad</text>
+      <!-- tới decoder -->
+      <path d="M640 180 C665 180 660 95 686 95" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)"/>
+      <text x="652" y="128" font-size="11.5" fill="currentColor" transform="rotate(-62 652 128)">key/value</text>
+      <path d="M640 210 C665 210 660 305 686 305" fill="none" stroke="var(--slate)" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ars)"/>
+      <!-- Decoder ký hiệu -->
+      <rect x="690" y="22" width="250" height="150" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.6"/>
+      <text x="815" y="46" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">Decoder ký hiệu × 3 lớp</text>
+      <rect x="705" y="58" width="220" height="28" rx="3" fill="var(--panel)"/>
+      <text x="815" y="77" text-anchor="middle" font-size="12.5" fill="currentColor">self-attention (causal mask)</text>
+      <rect x="705" y="92" width="220" height="28" rx="3" fill="var(--red)"/>
+      <text x="815" y="111" text-anchor="middle" font-size="12.5" font-weight="600" fill="#fff">cross-attention + ARM + IAC</text>
+      <rect x="705" y="126" width="220" height="28" rx="3" fill="var(--panel)"/>
+      <text x="815" y="145" text-anchor="middle" font-size="12.5" fill="currentColor">FFN 256 → 1024 → 256</text>
+      <text x="815" y="14" text-anchor="middle" font-size="11.5" fill="var(--mute)">token dịch phải, L2R và R2L trong cùng batch</text>
+      <line x1="942" y1="97" x2="966" y2="97" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)"/>
+      <text x="972" y="88" font-size="12.5" fill="currentColor">Linear → 113</text>
+      <text x="972" y="110" font-size="13" font-weight="700" fill="currentColor" font-family="ui-monospace,Consolas,monospace">\sqrt { 4 8 }</text>
+      <!-- PosDecoder -->
+      <rect x="690" y="232" width="250" height="150" rx="4" fill="var(--bg)" stroke="var(--slate)" stroke-width="1.6" stroke-dasharray="6 4"/>
+      <text x="815" y="256" text-anchor="middle" font-size="16" font-weight="700" fill="var(--slate)">PosDecoder × 3 lớp</text>
+      <text x="815" y="276" text-anchor="middle" font-size="12" fill="var(--slate)">chỉ dùng khi train, ARM riêng</text>
+      <rect x="705" y="286" width="220" height="28" rx="3" fill="var(--panel)"/>
+      <text x="815" y="305" text-anchor="middle" font-size="12.5" fill="currentColor">vào: cờ Position Forest 5 chiều</text>
+      <rect x="705" y="320" width="220" height="28" rx="3" fill="var(--panel)"/>
+      <text x="815" y="339" text-anchor="middle" font-size="12.5" fill="currentColor">MLP → độ sâu (5) · vị trí (6)</text>
+      <text x="815" y="368" text-anchor="middle" font-size="11.5" fill="var(--mute)">dự đoán cho token KẾ TIẾP</text>
+      <line x1="942" y1="317" x2="966" y2="317" stroke="var(--slate)" stroke-width="1.6" marker-end="url(#ars)"/>
+      <text x="972" y="310" font-size="12.5" fill="currentColor">loss phụ</text>
+      <text x="972" y="328" font-size="12.5" fill="currentColor">×0,25 + ×0,25</text>
+      <text x="972" y="346" font-size="12" fill="var(--mute)">bỏ khi suy luận</text>
+    </svg>
+    <figcaption>Encoder dùng chung. Decoder ký hiệu sinh LaTeX; PosDecoder học "ký hiệu kế tiếp nằm ở tầng nào, trên hay dưới" và chỉ tồn tại lúc train, nên không làm chậm suy luận. Đỏ = phần CoMER/PosFormer thêm vào Transformer thường.</figcaption>
+  </figure>
+</div></header>
+
+<nav class="scroll" aria-label="Mục lục">
+  <a href="#pitch">1 phút đầu</a><a href="#thu-muc">Thư mục</a><a href="#du-lieu">Bài toán, dữ liệu</a><a href="#kien-truc">Kiến trúc</a><a href="#arm">ARM, IAC</a><a href="#pf">Position Forest</a><a href="#train">Huấn luyện</a><a href="#ajs">Suy luận AJS</a><a href="#mw">MathWriting 4K</a><a href="#ha-tang">Hạ tầng</a><a href="#ket-qua">Kết quả</a><a href="#kiem-thu">Kiểm thử</a><a href="#hoi-dap">Vấn đáp</a><a href="#han-che">Hạn chế</a>
+</nav>
+
+<section id="pitch" class="band"><div class="wrap two">
+  <div>
+    <h2>Mở đầu bằng 1 phút này</h2>
+    <div class="panel">
+      <p>"Bài toán của nhóm là nhận dạng biểu thức toán viết tay: vào là ảnh, ra là chuỗi token LaTeX. Nhóm chọn PosFormer (ECCV 2024), mô hình mạnh nhất họ CoMER, và <b>viết lại từ đầu bằng PyTorch thuần</b>."</p>
+      <p>"Khi đọc mã chính thức, nhóm thấy <b>mã khác bài báo ở 6 điểm</b> (PosDecoder riêng, trọng số loss, tập ký hiệu IAC...). Vì mã mới là thứ sinh ra kết quả, nhóm tái dựng theo mã và viết test chứng minh <b>forward khớp tuyệt đối</b> với mã gốc."</p>
+      <p>"Trên nền đó nhóm thêm hai thay đổi: <b>4.000 ảnh MathWriting</b> render lại cho giống phong cách CROHME, và <b>augmentation xoay ±10° kèm làm mờ</b>. Train từ đầu 90 epoch, đạt <b>70,08 / 68,70 / 69,72 %</b> ExpRate trên CROHME 2014 / 2016 / 2019, cao hơn bài báo 4,8 đến 7,7 điểm."</p>
+      <p>"Hạn chế: chưa có run đối chứng chỉ CROHME, nên chưa tách được phần đóng góp riêng của dữ liệu thêm."</p>
+    </div>
+  </div>
+  <div>
+    <h2>Nếu chỉ nhớ 6 câu</h2>
+    <ol>
+      <li><b>CoMER</b> = DenseNet + Transformer decoder + <b>ARM</b>: coverage (tổng attention các bước trước) được trừ vào logit để không đọc lặp hay bỏ sót.</li>
+      <li><b>PosFormer</b> = CoMER + <b>Position Forest</b> (nhánh PosDecoder học vị trí cấu trúc, loss phụ) + <b>IAC</b> (bỏ attention của token cấu trúc <code>{ ^ _</code> khỏi coverage).</li>
+      <li>Train <b>hai chiều</b>: mỗi ảnh có chuỗi trái→phải và phải→trái, cùng một decoder.</li>
+      <li>Suy luận bằng <b>AJS</b>: beam 10 theo cả hai chiều, chấm lại mỗi ứng viên bằng chiều ngược, cộng điểm, chọn tốt nhất.</li>
+      <li>Loss = (CE ký hiệu + 0,25·CE độ sâu + 0,25·CE vị trí) / 1,5; SGD 0,08, giảm ×0,25 ở epoch 55 và 75.</li>
+      <li>Đúng nhờ <b>test</b>: 68 test, gồm forward khớp mã gốc, giải mã từng bước = song song, resume trùng từng bit.</li>
+    </ol>
+  </div>
+</div></section>
+
+<section id="thu-muc" class="band"><div class="wrap">
+  <h2>Cấu trúc thư mục PosFormer_v2</h2>
+  <p>Tên module trong <code>posformer_v2/model</code> trùng mã gốc để test có thể chép <code>state_dict</code> qua lại và so sánh từng con số.</p>
+  <div class="two">
+  <pre class="tree"><code>PosFormer_v2/
+├─ README.md            <span class="d">cài đặt, train, đánh giá, chạy cloud</span>
+├─ modal_app.py         <span class="d">Modal: upload/smoke/bench/train/eval/continue</span>
+├─ configs/
+│  ├─ posformer_v2.yaml <span class="d">cấu hình run M1</span>
+│  ├─ debug_cpu.yaml    <span class="d">chạy thử CPU (kế thừa _base_)</span>
+│  └─ dictionary.txt    <span class="d">110 token LaTeX</span>
+├─ posformer_v2/
+│  ├─ dataio/           <span class="d">dữ liệu (xem bên phải)</span>
+│  ├─ model/            <span class="d">mô hình</span>
+│  ├─ decoding/beam_search.py <span class="d">beam 2 chiều, AJS, greedy</span>
+│  ├─ losses.py  metrics.py
+│  ├─ engine.py         <span class="d">device, precision, loader, đánh giá</span>
+│  ├─ train.py          <span class="d">vòng lặp, lịch LR, checkpoint</span>
+│  ├─ evaluate.py       <span class="d">chấm 2014/16/19 → pred_*.csv</span>
+│  ├─ checkpoint.py     <span class="d">lưu nguyên tử + RNG</span>
+│  ├─ distributed.py    <span class="d">DDP 2×T4 giữ phép toán 1 GPU</span>
+│  ├─ bench.py          <span class="d">đo tốc độ fp32/tf32/bf16</span>
+│  └─ config.py         <span class="d">YAML + --set khoá=giá_trị</span>
+├─ scripts/
+│  ├─ mathwriting/      <span class="d">pipeline tạo 4K (và 2K đợt 2)</span>
+│  ├─ kaggle/make_kernel.py, quota.py
+│  ├─ pack_data.py      <span class="d">đóng gói dữ liệu cho Kaggle</span>
+│  └─ handoff_modal_to_kaggle.py <span class="d">watcher chuyển máy</span>
+├─ tests/               <span class="d">68 test (pytest)</span>
+└─ docs/  nghien_cuu_va_ke_hoach.md, nhat_ky.md</code></pre>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>File</th><th>Vai trò</th></tr></thead>
+    <tbody>
+      <tr><td><code>dataio/vocab.py</code></td><td>PAD=0, SOS=1, EOS=2 + 110 token = 113</td></tr>
+      <tr><td><code>dataio/dataset.py</code></td><td>đọc <code>caption.txt</code> + <code>img/*.bmp</code> vào RAM</td></tr>
+      <tr><td><code>dataio/transforms.py</code></td><td>scale 0,7–1,4; giới hạn 16–256 × 16–1024; xoay + blur</td></tr>
+      <tr><td><code>dataio/batching.py</code></td><td>gom batch theo diện tích; xáo thứ tự batch mỗi epoch</td></tr>
+      <tr><td><code>dataio/targets.py</code></td><td>chuỗi L2R/R2L; nhãn PF cho cả batch</td></tr>
+      <tr><td><code>dataio/pos_forest.py</code></td><td>sinh đường đi Position Forest cho từng token</td></tr>
+      <tr><td><code>model/densenet.py</code></td><td>DenseNet-B (Conv → BN → ReLU như mã gốc)</td></tr>
+      <tr><td><code>model/encoder.py</code>, <code>pos_enc.py</code></td><td>chiếu 256, PE 2D/1D, LayerNorm</td></tr>
+      <tr><td><code>model/attention.py</code></td><td>multi-head attention viết tay, có móc ARM giữa logit và softmax</td></tr>
+      <tr><td><code>model/arm.py</code></td><td>ARM, IAC, MaskBatchNorm</td></tr>
+      <tr><td><code>model/transformer.py</code></td><td>lớp decoder; chế độ song song và từng bước (KV cache)</td></tr>
+      <tr><td><code>model/decoder.py</code></td><td>Decoder ký hiệu + PosDecoder</td></tr>
+      <tr><td><code>model/posformer.py</code></td><td>ghép encoder + 2 decoder, <code>build_model</code></td></tr>
+    </tbody>
+  </table></div>
+  </div>
+</div></section>
+
+<section id="du-lieu" class="band"><div class="wrap two">
+  <div>
+    <h2>Bài toán và dữ liệu</h2>
+    <p><b>HMER</b>: ảnh một công thức viết tay → chuỗi token LaTeX cách nhau bởi dấu cách, ví dụ <code>\frac { a } { b }</code>. Khó vì cấu trúc 2D (mũ, chỉ số, phân số, căn) phải được "duỗi" thành chuỗi 1D, và nhiều ký hiệu giống nhau (x/X, z/2, o/0).</p>
+    <ul>
+      <li><b>Ảnh CROHME</b>: BMP xám, chỉ có 0/255, <b>nét trắng trên nền đen</b>, lề 12/11/12/11 px. Chuẩn hoá /255 → [0, 1], 1 = nét.</li>
+      <li><b>Từ điển</b>: 113 = 3 token đặc biệt + 110 token LaTeX.</li>
+      <li><b>Lọc như mã gốc</b>: bỏ ảnh &gt; 320.000 px hoặc nhãn &gt; 200 token (train mất 2 ảnh). Tập đánh giá giữ đủ.</li>
+      <li><b>Gom batch</b>: sắp ảnh theo diện tích, nhét tới khi đủ 8 ảnh hoặc (diện tích lớn nhất × số ảnh) &gt; 320.000. Batch cố định suốt quá trình, mỗi epoch chỉ xáo thứ tự. Pad về ảnh lớn nhất trong batch, mask <code>True</code> = pad.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Các tập</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Tập</th><th class="n">Số mẫu</th><th>Vai trò</th></tr></thead>
+      <tbody>
+        <tr><td>CROHME train</td><td class="n">8.834</td><td>train</td></tr>
+        <tr><td>MathWriting 4K</td><td class="n">4.000</td><td>train bổ sung</td></tr>
+        <tr><td>Tổng train</td><td class="n">12.834</td><td>2.168 batch/epoch</td></tr>
+        <tr><td>CROHME 2014</td><td class="n">986</td><td>validation, chọn <code>best.pt</code></td></tr>
+        <tr><td>CROHME 2016</td><td class="n">1.147</td><td>test độc lập</td></tr>
+        <tr><td>CROHME 2019</td><td class="n">1.199</td><td>test độc lập</td></tr>
+      </tbody>
+    </table></div>
+    <div class="panel"><p><b>Vì sao mask quan trọng?</b> Ảnh trong batch có kích thước khác nhau. Vùng pad không được nhận attention, không được tính vào positional encoding 2D, và không được làm sai BatchNorm của ARM. Mask được thu nhỏ theo encoder bằng cách lấy mẫu cách 1 điểm (<code>mask[:, 0::2, 0::2]</code>) bốn lần, đúng như mã gốc.</p></div>
+  </div>
+</div></section>
+
+<section id="kien-truc" class="band"><div class="wrap">
+  <h2>Kiến trúc, từng khối một</h2>
+  <div class="two">
+  <div>
+    <h3>Encoder: DenseNet-B</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Khối</th><th>Phép toán</th><th class="n">Kênh</th><th class="n">Giảm</th></tr></thead>
+      <tbody>
+        <tr><td>Stem</td><td>Conv7×7 stride 2, BN, ReLU, MaxPool 2</td><td class="n">48</td><td class="n">/4</td></tr>
+        <tr><td>Dense 1</td><td>16 bottleneck: Conv1×1 → 96, BN, ReLU, Conv3×3 → 24, BN, ReLU; nối kênh</td><td class="n">432</td><td class="n"></td></tr>
+        <tr><td>Transition 1</td><td>Conv1×1 (θ = 0,5), BN, ReLU, AvgPool 2</td><td class="n">216</td><td class="n">/8</td></tr>
+        <tr><td>Dense 2</td><td>16 bottleneck</td><td class="n">600</td><td class="n"></td></tr>
+        <tr><td>Transition 2</td><td>Conv1×1, BN, ReLU, AvgPool 2</td><td class="n">300</td><td class="n">/16</td></tr>
+        <tr><td>Dense 3</td><td>16 bottleneck + BN</td><td class="n">684</td><td class="n"></td></tr>
+        <tr><td>Chiếu</td><td>Conv1×1 → d_model, + PE 2D, LayerNorm</td><td class="n">256</td><td class="n"></td></tr>
+      </tbody>
+    </table></div>
+    <p><b>Dense connection</b>: mỗi lớp nhận nối (concat) của mọi lớp trước trong block, thêm k = 24 kênh. Ưu điểm: tái sử dụng đặc trưng, ít tham số, gradient đi thẳng về lớp đầu. Dropout 0,2 sau mỗi conv.</p>
+    <p><b>Chi tiết mã gốc khác bài báo</b>: bottleneck dùng thứ tự Conv → BN → ReLU (bài báo DenseNet mô tả BN → ReLU → Conv). v2 giữ đúng mã gốc.</p>
+    <h3>Positional encoding 2D</h3>
+    <p>Với mỗi ô (y, x) của feature map: toạ độ = số ô không pad tính tới ô đó (cumsum), chia cho <b>kích thước thật</b> của ảnh rồi nhân 2π. Mã hoá sin/cos 128 chiều cho x, 128 chiều cho y, nối thành 256. Nhờ chuẩn hoá theo kích thước thật, cùng một vị trí tương đối trong ảnh lớn hay nhỏ có cùng mã.</p>
+  </div>
+  <div>
+    <h3>Decoder ký hiệu (3 lớp, post-LN)</h3>
+    <ul>
+      <li>Embedding 113 → 256 + LayerNorm, cộng PE 1D sin/cos, LayerNorm.</li>
+      <li>Mỗi lớp: <b>self-attention</b> 8 head có causal mask (token t chỉ nhìn ≤ t) → Add &amp; LN → <b>cross-attention</b> lên bộ nhớ ảnh (có ARM từ lớp 2) → Add &amp; LN → <b>FFN</b> 256 → 1024 → 256 → Add &amp; LN. Dropout 0,3.</li>
+      <li>Linear 256 → 113 → softmax.</li>
+      <li>Cross-attention <b>viết tay</b> (không dùng <code>nn.MultiheadAttention</code>) vì cần can thiệp vào logit trước softmax để trừ R của ARM.</li>
+      <li>Hai chế độ: <b>song song</b> (train, teacher forcing) và <b>từng bước</b> có cache K/V và tổng coverage (suy luận). Test chứng minh hai chế độ cho cùng logit.</li>
+    </ul>
+    <h3>Số tham số (đếm trên mô hình thật)</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Phần</th><th class="n">Tham số</th></tr></thead>
+      <tbody>
+        <tr><td>Encoder (DenseNet 2.980.752)</td><td class="n">3.156.624</td></tr>
+        <tr><td>Decoder ký hiệu (ARM 13.104)</td><td class="n">3.232.417</td></tr>
+        <tr><td>PosDecoder (chỉ train)</td><td class="n">3.243.195</td></tr>
+        <tr><td><b>Tổng khi train</b></td><td class="n"><b>9.632.236</b></td></tr>
+        <tr><td><b>Khi suy luận</b> (bỏ PosDecoder)</td><td class="n"><b>6.389.041</b></td></tr>
+      </tbody>
+    </table></div>
+    <p>ARM rất nhẹ (13 nghìn tham số) nhưng là đóng góp chính của CoMER. PosDecoder nặng ngang decoder chính nhưng bị bỏ khi suy luận.</p>
+  </div>
+  </div>
+</div></section>
+
+<section id="arm" class="band"><div class="wrap two">
+  <div>
+    <h2>ARM: trừ "phần đã đọc" vào attention</h2>
+    <p><b>Vấn đề</b>: Transformer decoder không nhớ vùng ảnh nào đã được dịch, nên hay <b>đọc lặp</b> (over-parsing) hoặc <b>bỏ sót</b> (under-parsing) ký hiệu. <b>Coverage</b> = tổng attention của các bước trước = bản đồ "vùng này đã nhìn bao nhiêu".</p>
+    <ol>
+      <li>Logit thô <code>E = Q·Kᵀ/√d</code>, shape <code>[b, 8, T, L]</code>, L = h·w.</li>
+      <li><code>A = softmax(E)</code> có áp mask vùng pad.</li>
+      <li>Đầu vào coverage (biến thể <b>Fusion</b>): nối theo trục head <code>[Â(j−1) ; A(j)]</code> → 16 kênh. <code>Â(j−1)</code> là attention đã tinh chỉnh của lớp trước (cross), <code>A(j)</code> là attention chưa tinh chỉnh của chính lớp này (self).</li>
+      <li><b>IAC</b>: nhân 0 các bước có token đầu vào là <code>{ ^ _</code>.</li>
+      <li><b>Exclusive cumsum</b> theo thời gian: <code>C = cumsum(x, t) − x</code>. Bước t chỉ cộng các bước &lt; t; bước đầu = 0. Tính một lần cho cả chuỗi nên train vẫn song song.</li>
+      <li>Reshape <code>[b·T, 16, h, w]</code> → Conv5×5 (16 → 32) → ReLU → đặt 0 ở vùng pad → Conv1×1 (32 → 8) → MaskBatchNorm (chỉ thống kê trên ô không pad) = <b>R</b>.</li>
+      <li><code>Ê = E − R</code>, <code>Â = softmax(Ê)</code> (áp mask lần nữa), output <code>Â·V</code>.</li>
+    </ol>
+    <p>Lớp 1 không có ARM (chưa có lớp trước). Lớp 2 và 3 <b>dùng chung một ARM</b>. Tắt cả self lẫn cross coverage thì mô hình trở về BTTR.</p>
+  </div>
+  <div>
+    <div class="panel">
+      <h3 style="margin-top:0">Vì sao trừ vào logit?</h3>
+      <p>R lớn ở vùng đã được nhìn nhiều → logit vùng đó giảm → softmax dồn attention sang vùng chưa đọc. Conv 5×5 cho R "nhìn" láng giềng, nên một ký hiệu đã đọc thì cả vùng quanh nó bị giảm. Vì R học được (conv + BN), mô hình tự quyết định trừ bao nhiêu.</p>
+    </div>
+    <h3>IAC: Implicit Attention Correction</h3>
+    <p><code>{</code>, <code>^</code>, <code>_</code> là ký hiệu <b>ngầm</b>: không có nét mực nào trên ảnh. Attention ở các bước liên quan tới chúng không trỏ vào ký hiệu thật, nên nếu cộng vào coverage sẽ làm bẩn bản đồ "đã đọc". IAC loại các bước đó khỏi tổng coverage.</p>
+    <div class="panel warn">
+      <p><b>Điểm dễ bị hỏi</b>: bài báo ghi tập <code>^ _ { }</code> và xét token <b>đầu ra</b>; mã gốc chỉ che <code>{ ^ _</code> (id 110, 82, 83) và xét token <b>đầu vào</b> của bước, áp cho cả decoder chính lẫn PosDecoder. v2 theo mã gốc vì mã gốc tạo ra con số trong bài báo (checkpoint công bố chứa đủ PosDecoder, mã không bị sửa sau ngày công bố).</p>
+    </div>
+    <h3>Suy luận từng bước</h3>
+    <p>Mỗi lớp giữ <code>cov_prev</code> và <code>cov_self</code> = tổng attention (đã che IAC) của các bước trước. Sau mỗi bước cộng attention mới vào. Test <code>test_step_equals_parallel</code> chứng minh kết quả trùng chế độ song song.</p>
+  </div>
+</div></section>
+
+<section id="pf" class="band"><div class="wrap two">
+  <div>
+    <h2>Position Forest: dạy mô hình "đang ở tầng nào"</h2>
+    <p>Mỗi cấu trúc LaTeX được xem như một cây nhỏ: nút giữa <b>M</b>, nhánh trên/trái <b>L</b>, nhánh dưới/phải <b>R</b>. Cả công thức là một "rừng" cây như vậy. Mỗi token nhận một <b>đường đi</b> từ gốc tới nó.</p>
+    <ul>
+      <li>Cờ: 0 pad, 1 sos, 2 eos, <b>3 M</b> (cùng mức, cả token cấu trúc), <b>4 L</b> (số mũ, tử số, chỉ số căn), <b>5 R</b> (chỉ số dưới, mẫu số, lõi căn).</li>
+      <li><b>Độ sâu</b> = độ dài đường đi − 1 (cắt ở 4) → 5 lớp.</li>
+      <li><b>Vị trí tương đối</b> = phần tử áp chót của đường đi → 6 lớp.</li>
+    </ul>
+    <h3>PosDecoder dùng nhãn thế nào</h3>
+    <ul>
+      <li><b>Đầu vào</b>: đường đi của token đầu vào, đệm/cắt về 5 số → Linear(5, 256) + GELU + LN. Không có embedding ký hiệu.</li>
+      <li><b>Đầu ra</b>: hai MLP 256 → 128 → 5 (độ sâu) và 256 → 128 → 6 (vị trí) của <b>token kế tiếp</b>.</li>
+      <li>Kiến trúc như decoder chính (3 lớp, ARM riêng), chỉ dùng chung <b>encoder</b>.</li>
+    </ul>
+    <div class="panel"><p><b>Bỏ khi suy luận thì giúp gì?</b> Đây là học đa nhiệm. PosDecoder không biết ký hiệu là gì, nên muốn đoán đúng "ký hiệu tiếp theo nằm trên hay dưới, sâu mấy tầng" nó phải nhìn vào ảnh. Gradient của loss phụ chảy về <b>encoder dùng chung</b>, ép đặc trưng ảnh mã hoá cấu trúc không gian. Decoder chính hưởng lợi qua encoder đó. Lúc suy luận chi phí bằng 0.</p></div>
+  </div>
+  <div>
+    <h3>Ví dụ thật (chạy <code>PosForest</code> trong repo)</h3>
+    <p><code>x ^ { 2 } + \frac { a _ { i } } { b }</code></p>
+    <div class="scroll"><table>
+      <thead><tr><th>Token</th><th>Đường đi</th><th class="n">Độ sâu</th><th>Vị trí</th></tr></thead>
+      <tbody>
+        <tr><td><code>x</code> <code>^</code> <code>{</code></td><td>[3]</td><td class="n">0</td><td>M</td></tr>
+        <tr><td><code>2</code></td><td>[4, 3]</td><td class="n">1</td><td>L (mũ)</td></tr>
+        <tr><td><code>}</code> <code>+</code> <code>\frac</code> <code>{</code></td><td>[3]</td><td class="n">0</td><td>M</td></tr>
+        <tr><td><code>a</code> <code>_</code> <code>{</code></td><td>[4, 3]</td><td class="n">1</td><td>L (tử số)</td></tr>
+        <tr><td><code>i</code></td><td>[4, 5, 3]</td><td class="n">2</td><td>R (chỉ số dưới, trong tử)</td></tr>
+        <tr><td><code>}</code></td><td>[4, 3]</td><td class="n">1</td><td>L</td></tr>
+        <tr><td><code>}</code> <code>{</code></td><td>[3]</td><td class="n">0</td><td>M</td></tr>
+        <tr><td><code>b</code></td><td>[5, 3]</td><td class="n">1</td><td>R (mẫu số)</td></tr>
+        <tr><td><code>}</code></td><td>[3]</td><td class="n">0</td><td>M</td></tr>
+      </tbody>
+    </table></div>
+    <p>Với chuỗi R2L, nhãn được tính trên chuỗi đảo về L2R rồi đảo lại. Nhãn đầu ra được xoay trái 1 bước để thẳng hàng với "token kế tiếp", giữ cả chi tiết nhỏ này của mã gốc (<code>label_make_muti.py</code>). Test khớp mã gốc trên <b>toàn bộ 12.166 caption, cả hai chiều</b>.</p>
+  </div>
+</div></section>
+
+<section id="train" class="band"><div class="wrap two">
+  <div>
+    <h2>Huấn luyện</h2>
+    <h3>Hai chiều (từ BTTR)</h3>
+    <pre><code>L2R: tgt = &lt;sos&gt; y1 … yn     out = y1 … yn &lt;eos&gt;
+R2L: tgt = &lt;eos&gt; yn … y1     out = yn … y1 &lt;sos&gt;</code></pre>
+    <p>Đặc trưng ảnh được nhân đôi (<code>cat(feature, feature)</code>) → batch giải mã 2b. Cùng decoder, cùng trọng số. Lợi ích: gấp đôi tín hiệu giám sát, decoder học cả ngữ cảnh hai phía, và cần cho AJS.</p>
+    <h3>Loss (theo mã gốc)</h3>
+    <pre><code>L = (L_rec + 0,25·L_layer + 0,25·L_pos) / 1,5</code></pre>
+    <p>Cả ba là cross-entropy <b>trung bình trên mọi vị trí không phải pad</b> của cả hai chiều. Bài báo ghi λ1 = λ2 = 1, mã gốc dùng 0,25.</p>
+    <h3>Tối ưu</h3>
+    <ul>
+      <li>SGD lr 0,08, momentum 0,9, weight decay 1e-4; không clip gradient (như mã gốc).</li>
+      <li><b>Lịch LR [v2]</b>: multistep, ×0,25 ở epoch 55 và 75 → 0,08 → 0,02 → 0,005, tổng 90 epoch. Mã gốc dùng ReduceLROnPlateau (patience 20) trong 300 epoch.</li>
+      <li>Lý do: log CoMER của nhóm cho thấy lần giảm LR đầu +8 điểm, lần hai gần như 0. 90 epoch trên 12,8K mẫu ≈ số bước của 130 epoch CROHME. Lịch tính từ số epoch nên đổi máy không lệch.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Augmentation</h3>
+    <ul>
+      <li><b>Scale</b> ngẫu nhiên 0,7–1,4 (mã gốc).</li>
+      <li><b>Xoay ±10° + Gaussian blur σ 0,3–1,0 [v2]</b>, mỗi ảnh xác suất 0,3 mỗi epoch (từ epoch 40 giảm còn 0,2). Khung được nới rộng để không mất nét, rồi cắt sát và đặt lại đúng lề cũ.</li>
+      <li>Số ngẫu nhiên lấy từ <code>default_rng([seed, epoch, batch])</code>, luôn rút đủ 3 số cho mọi ảnh → resume ra đúng cùng ảnh.</li>
+    </ul>
+    <h3>Validation và chọn checkpoint</h3>
+    <ul>
+      <li>Mỗi 2 epoch trên CROHME 2014. Trước epoch 20 dùng greedy (rẻ, chỉ theo dõi); từ epoch 20 dùng <b>AJS beam 10</b>.</li>
+      <li><code>best.pt</code> = ExpRate AJS cao nhất trên 2014. 2016/2019 không bao giờ dùng để chọn.</li>
+    </ul>
+    <h3>Độ chính xác số</h3>
+    <ul>
+      <li>Mặc định fp32 như mã gốc; trên A100 dùng <b>tf32</b> (matmul nhanh hơn, vẫn fp32 ở bộ nhớ).</li>
+      <li><code>cudnn.benchmark</code> tắt: kích thước ảnh đổi mỗi batch, benchmark làm chậm (đo ở dự án CoMER: 48 so với 12 phút/epoch).</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="ajs" class="band"><div class="wrap two">
+  <div>
+    <h2>Suy luận: Approximate Joint Search</h2>
+    <ol>
+      <li>Encoder chạy 1 lần; bộ nhớ ảnh nhân đôi cho hai chiều.</li>
+      <li><b>Beam search đồng thời</b> L2R (bắt đầu <code>&lt;sos&gt;</code>, dừng ở <code>&lt;eos&gt;</code>) và R2L (bắt đầu <code>&lt;eos&gt;</code>, dừng ở <code>&lt;sos&gt;</code>), beam 10, tối đa 200 bước.</li>
+      <li>Điểm ứng viên = Σ log p / (độ dài + 1)<sup>α</sup>, α = 1.</li>
+      <li>Lật ứng viên R2L về thứ tự L2R.</li>
+      <li>Chấm mỗi ứng viên theo <b>chiều còn lại</b> bằng teacher forcing (một lần forward song song), cùng cách chuẩn hoá.</li>
+      <li>Điểm cuối = điểm chiều tìm + điểm chiều ngược; chọn tốt nhất trong <b>2 × 10 = 20</b> ứng viên.</li>
+    </ol>
+  </div>
+  <div>
+    <div class="panel">
+      <p><b>Vì sao tốt hơn beam một chiều?</b> Beam L2R hay sai dồn về cuối chuỗi (lỗi tích luỹ), R2L thì ngược lại. Ứng viên tốt phải được <b>cả hai chiều</b> đồng ý. "Approximate" vì không tìm trên toàn bộ không gian chung, chỉ chấm lại tập ứng viên của hai beam.</p>
+      <p><b>Vì sao chia độ dài?</b> Tổng log p luôn âm và càng dài càng nhỏ, nên không chuẩn hoá thì beam thiên về chuỗi ngắn.</p>
+    </div>
+    <p><b>Khác mã gốc duy nhất</b>: v2 giải mã từng bước có cache (K/V self-attention, K/V ảnh, tổng coverage) thay vì chạy lại toàn bộ tiền tố mỗi bước. Test <code>test_ajs_matches_official</code> chứng minh: AJS có cache = không cache = <code>beam_search</code> của mã gốc.</p>
+    <p>Greedy L2R chỉ dùng để theo dõi nhanh giai đoạn đầu. Ví dụ epoch 18 greedy 38,0 %, epoch 20 AJS 45,1 %.</p>
+  </div>
+</div></section>
+
+<section id="mw" class="band"><div class="wrap two">
+  <div>
+    <h2>Dữ liệu thêm: MathWriting 4K</h2>
+    <p>MathWriting (Google, 2024) có ~230K mẫu viết tay thật dạng <b>nét bút InkML</b>. Ảnh CROHME offline cũng được render từ nét bút, nên render lại MathWriting đúng thông số sẽ cho cùng phong cách. Không dùng ảnh PNG render sẵn, không dùng HME100K (ảnh chụp, khác phân phối).</p>
+    <ol>
+      <li><code>mw_extract.py</code>: đọc thẳng file .tgz, lấy nhãn 229.864 mẫu train.</li>
+      <li><code>mw_normalize.py</code> + <code>mw_candidates.py</code>: chuyển nhãn về quy ước CROHME bằng luật chặt ("thà bỏ mẫu còn hơn nhãn sai"): <code>\le</code> → <code>\leq</code>, chữ <code>s i n</code> → <code>\sin</code> chỉ khi khớp số lần với nhãn gốc, thêm <code>\limits</code>, bỏ ma trận và token ngoài từ điển, kiểm tra cấu trúc ngoặc. Còn <b>101.356 ứng viên</b>. Cả 12.166 caption CROHME đều qua luật cấu trúc (có test).</li>
+      <li><code>mw_select.py</code>: chọn 4.000 theo <b>thống kê tập train</b>: 2.129 mẫu bù token hiếm (ví dụ <code>\Pi</code> 0 → 47 mẫu, <code>\forall</code> 8 → 108), 6 mẫu cặp dễ nhầm, 2.865 mẫu lấp đầy có trọng số; ưu tiên độ dài 11–50 token.</li>
+      <li><code>mw_render.py</code>: vẽ nét ở độ phân giải ×4, nét 3,0 px, thu nhỏ rồi nhị phân hoá; cỡ chữ ánh xạ theo phân vị về phân phối CROHME; lề 12/11/12/11.</li>
+      <li><code>mw_check.py</code>, <code>mw_overlap.py</code>: 0 lỗi trên 4.000 ảnh; <b>0 nhãn trùng</b> với 2014/2016/2019 (cả so khớp chính xác lẫn so lỏng).</li>
+    </ol>
+  </div>
+  <div>
+    <h3>Phong cách sau render khớp CROHME</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Chỉ số (p05 / p50 / p95)</th><th>MathWriting 4K</th><th>CROHME train</th></tr></thead>
+      <tbody>
+        <tr><td>Độ dày nét (px)</td><td>3,53 / 3,67 / 3,89</td><td>3,40 / 3,68 / 4,02</td></tr>
+        <tr><td>Cỡ ký hiệu (px)</td><td>17 / 28 / 38</td><td>17 / 28 / 38,5</td></tr>
+        <tr><td>Chiều cao ảnh (px)</td><td>71 / 119 / 216</td><td>57 / 93 / 177</td></tr>
+        <tr><td>Lề T/D/T/P</td><td>12/11/12/11</td><td>12/11/12/11</td></tr>
+      </tbody>
+    </table></div>
+    <p>Ảnh MathWriting cao hơn vì công thức được chọn phức tạp hơn (nhiều phân số, chỉ số chồng). Nét từ bảng vẽ điện tử mượt hơn nét CROHME.</p>
+    <div class="panel"><p><b>Vì sao chỉ 4K?</b> Thêm dữ liệu thì mỗi epoch dài thêm tỉ lệ thuận, ngân sách GPU chỉ đủ một lần train từ đầu. Bằng chứng cũ của nhóm: thêm dữ liệu khác phong cách giúp 2019 (+1,4) nhưng làm hại 2014 (−1,1), nên trộn ít và render đúng phong cách.</p>
+    <p><b>Đợt 2 (2K)</b>: đã chuẩn bị <code>mathwriting_2k</code>, chọn theo lỗi của M1 trên val 2014 (không dùng 2016/2019). Chưa có kết quả fine-tune trong <code>outputs/</code>.</p></div>
+  </div>
+</div></section>
+
+<section id="ha-tang" class="band"><div class="wrap two">
+  <div>
+    <h2>Hạ tầng: train qua 3 phiên, 2 nền tảng</h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Chặng</th><th>Epoch</th><th>Máy</th><th>Tốc độ</th></tr></thead>
+      <tbody>
+        <tr><td>Modal tài khoản 1</td><td>1–26</td><td>A100-40GB, tf32</td><td>~5,2 phút/epoch</td></tr>
+        <tr><td>Kaggle (tự chuyển khi hết credit)</td><td>27–39</td><td>T4, fp32</td><td>~12,2 phút/epoch</td></tr>
+        <tr><td>Modal tài khoản 2</td><td>40–90</td><td>A100-40GB, tf32</td><td>~4,5 phút + val</td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li><code>last.pt</code> mỗi epoch: model, optimizer, lịch LR, epoch, best, lịch sử, <b>RNG</b> (python, numpy, torch, cuda), cấu hình, danh sách mẫu train. <code>best.pt</code> theo AJS; bản chụp mỗi 20 epoch.</li>
+      <li>Ghi <b>nguyên tử</b>: ghi file tạm rồi <code>os.replace</code>, bị ngắt giữa chừng không hỏng checkpoint.</li>
+      <li>Test: 2 epoch liên tục = 1 epoch + resume, trọng số <b>trùng từng bit</b>.</li>
+      <li>Resume nối liền: loss 0,373 (epoch 26, Modal) → 0,370 (epoch 27, Kaggle).</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Sự cố đã gặp và cách sửa</h3>
+    <ul>
+      <li>Checkpoint từ Kaggle (2 GPU) có 2 trạng thái RNG CUDA, Modal chỉ có 1 A100 → <code>IndexError</code>. Sửa: <code>restore_cuda_rng</code> chỉ nạp cho số GPU đang có, có test.</li>
+      <li>RNG numpy lưu bằng kiểu Python thuần để checkpoint numpy 2.x nạp được ở numpy 1.x.</li>
+      <li>Đọc 14K file nhỏ trên Kaggle mất 11–30 phút → đóng gói 1 file, giải nén ra <code>/tmp</code> trong 9 giây.</li>
+    </ul>
+    <h3>DDP 2 × T4 giữ đúng phép toán 1 GPU</h3>
+    <p>Chia <b>mỗi</b> batch 8 ảnh cho 2 GPU (xen kẽ 4 + 4) thay vì mỗi GPU một batch (batch hiệu dụng sẽ thành 16). Pad theo cả batch, SyncBatchNorm, loss GPU r nhân n_r·2/N (n_r token của GPU r, N token cả batch). Test: gradient 2 tiến trình = 1 tiến trình, sai số tương đối &lt; 1e-4. Đã viết và kiểm thử, nhưng run M1 cuối cùng chuyển về Modal nên không cần dùng.</p>
+    <p><b>Watcher</b> (<code>handoff_modal_to_kaggle.py</code>): tải checkpoint sau mỗi epoch; Modal dừng thì đẩy kernel Kaggle nối tiếp; không bao giờ train trùng hai nơi.</p>
+  </div>
+</div></section>
+
+<section id="ket-qua" class="band"><div class="wrap">
+  <h2>Kết quả: mỗi lần giảm LR là một bậc nhảy</h2>
+  <div class="two">
+    <figure>
+      <div class="legend"><span><i class="sw" style="background:var(--red)"></i>ExpRate AJS beam 10</span><span><i class="sw" style="border:2px solid var(--red);background:none"></i>greedy (epoch &lt; 20)</span><span><i class="sw" style="background:var(--panel)"></i>vùng LR</span></div>
+      <div class="fig" id="fig1"><svg aria-label="ExpRate validation CROHME 2014 theo epoch"></svg></div>
+      <figcaption>ExpRate trên CROHME 2014 (val) theo epoch. LR 0,08 đi ngang ~41–54 %; giảm còn 0,02 ở epoch 56 nhảy lên ~61 %; còn 0,005 ở epoch 76 lên 68,5 %, đỉnh 70,08 % ở epoch 80. Số đọc từ <code>outputs/modal/m1_mw4k/log.csv</code>.</figcaption>
+    </figure>
+    <figure>
+      <div class="legend"><span><i class="sw" style="background:var(--slate)"></i>train CE (có dropout + aug)</span><span><i class="sw" style="background:var(--red)"></i>val loss (CE, 2014)</span></div>
+      <div class="fig" id="fig2"><svg aria-label="Train CE và val loss theo epoch"></svg></div>
+      <figcaption>Từ epoch 10. Ở LR 0,08 train CE còn cao hơn val loss (dropout và augmentation chỉ bật khi train). Ở LR 0,005 train CE tiếp tục giảm (0,12 → 0,085) còn val loss đi ngang ~0,18 rồi tăng ở epoch 90: dấu hiệu bắt đầu học thuộc, nên chọn <code>best.pt</code> theo val là cần thiết.</figcaption>
+    </figure>
+  </div>
+  <h3>Đánh giá cuối (best.pt epoch 80, AJS beam 10)</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Tập</th><th class="n">n</th><th class="n">ExpRate</th><th class="n">≤1</th><th class="n">≤2</th><th class="n">≤3</th><th class="n">TER</th><th class="n">{} lệch</th><th class="n">Paper</th><th class="n">CoMER nhóm</th></tr></thead>
+    <tbody>
+      <tr><td>2014 (val)</td><td class="n">986</td><td class="n hl">70,08</td><td class="n">82,45</td><td class="n">88,13</td><td class="n">92,19</td><td class="n">6,39</td><td class="n">1,22</td><td class="n">62,68</td><td class="n">61,46</td></tr>
+      <tr><td>2016</td><td class="n">1.147</td><td class="n hl">68,70</td><td class="n">82,30</td><td class="n">88,93</td><td class="n">92,50</td><td class="n">5,05</td><td class="n">1,83</td><td class="n">61,03</td><td class="n">59,37</td></tr>
+      <tr><td>2019</td><td class="n">1.199</td><td class="n hl">69,72</td><td class="n">85,40</td><td class="n">89,57</td><td class="n">92,91</td><td class="n">4,92</td><td class="n">0,92</td><td class="n">64,97</td><td class="n">61,38</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>ExpRate</b> = % biểu thức khớp hoàn toàn chuỗi token. <b>≤k</b> = % mẫu có edit distance theo token ≤ k. <b>TER</b> = tổng edit distance / tổng token nhãn. <b>{} lệch</b> = % dự đoán có ngoặc nhọn không cân.</p>
+  <div class="two">
+  <div>
+    <h3>ExpRate theo độ dài nhãn (số token)</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Tập</th><th class="n">≤ 10</th><th class="n">11–20</th><th class="n">21–50</th><th class="n">&gt; 50</th></tr></thead>
+      <tbody>
+        <tr><td>2014</td><td class="n">80,8</td><td class="n">70,7</td><td class="n">58,4</td><td class="n">20,0</td></tr>
+        <tr><td>2016</td><td class="n">83,1</td><td class="n">67,2</td><td class="n">58,8</td><td class="n">15,4</td></tr>
+        <tr><td>2019</td><td class="n">79,8</td><td class="n">75,0</td><td class="n">54,1</td><td class="n">18,2</td></tr>
+      </tbody>
+    </table></div>
+    <p>Công thức càng dài càng khó: chỉ cần 1 token sai là cả biểu thức tính sai. Nhóm &gt; 50 token chỉ có 22–39 mẫu mỗi tập.</p>
+  </div>
+  <div>
+    <h3>Mô hình còn sai ở đâu (1.017 mẫu sai trên 3 tập)</h3>
+    <ul>
+      <li><b>466 mẫu (46 %) chỉ sai đúng 1 token</b>: 400 thay thế, 54 thiếu, 12 thừa.</li>
+      <li>Cặp thay thế hay gặp: <code>\ldots</code> → <code>\cdots</code> 22, <code>\alpha</code> → <code>a</code> 12, <code>z</code> ↔ <code>2</code> 16, <code>x</code> ↔ <code>X</code> 12, <code>n</code> → <code>m</code> 10, <code>c</code> → <code>C</code> 9, <code>o</code> → <code>0</code> 7, <code>r</code> → <code>\gamma</code> 6.</li>
+      <li>→ Phần lớn là <b>ký hiệu giống hình / hoa-thường</b>, không phải lỗi cấu trúc. Chỉ 0,9–1,8 % dự đoán lệch ngoặc.</li>
+      <li><code>\ldots</code>/<code>\cdots</code>: train có 148 <code>\cdots</code> và 92 <code>\ldots</code>, nhưng mỗi tập test có 34 <code>\ldots</code> và gần như không có <code>\cdots</code>.</li>
+      <li>248 mẫu sai &gt; 3 token, chủ yếu công thức dài.</li>
+    </ul>
+  </div>
+  </div>
+</div></section>
+
+<section id="kiem-thu" class="band"><div class="wrap two">
+  <div>
+    <h2>Kiểm thử: bằng chứng code đúng</h2>
+    <p>Mã gốc được nạp như một module tham chiếu, khởi tạo <b>trọng số ngẫu nhiên</b>, chép <code>state_dict</code> sang mô hình v2 rồi so từng con số. Không dùng checkpoint đã train của tác giả.</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Kiểm thử</th><th>Kết quả</th></tr></thead>
+      <tbody>
+        <tr><td>Nhãn Position Forest</td><td>khớp mã gốc trên 12.166 caption, 2 chiều</td></tr>
+        <tr><td>Gom batch, scale aug, giới hạn kích thước</td><td>khớp mã gốc</td></tr>
+        <tr><td>Forward ở eval mode</td><td>sai lệch tối đa 0,0</td></tr>
+        <tr><td>Train mode (tắt dropout)</td><td>output, loss, gradient khớp</td></tr>
+        <tr><td>Số tham số, lớp decoder khởi tạo giống nhau</td><td>khớp</td></tr>
+        <tr><td>Giải mã từng bước so với song song</td><td>trùng</td></tr>
+        <tr><td>AJS có cache / không cache / mã gốc</td><td>trùng</td></tr>
+        <tr><td>Resume</td><td>trùng từng bit</td></tr>
+        <tr><td>DDP 2 tiến trình so với 1</td><td>gradient lệch &lt; 1e-4</td></tr>
+        <tr><td>Bộ chuyển nhãn + render MathWriting</td><td>đúng các ca mẫu</td></tr>
+      </tbody>
+    </table></div>
+    <p id="testline">Chạy: <code>../.venv/Scripts/python.exe -m pytest -q</code> trong <code>PosFormer_v2/</code>. Kết quả ngày 10/12: <b>68/68 test qua</b>. Trên Windows cần đặt <code>PYTHONIOENCODING=utf-8</code>, nếu không thì test DDP treo vì bảng mã console cp1258 không in được dòng log tiếng Việt.</p>
+  </div>
+  <div>
+    <h2>Mã gốc khác bài báo ở đâu</h2>
+    <p>Phát hiện khi đọc <code>reference/PosFormer</code>, thường được hỏi.</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Hạng mục</th><th>Bài báo</th><th>Mã gốc (v2 theo)</th></tr></thead>
+      <tbody>
+        <tr><td>Nhánh PF</td><td>2 head trên decoder chung (~69K tham số)</td><td>PosDecoder riêng 3 lớp + ARM riêng (~3,2M)</td></tr>
+        <tr><td>Đầu vào PF</td><td>identifier embedding có token đặc biệt</td><td>vector cờ 5 chiều, Linear + GELU + LN</td></tr>
+        <tr><td>Head</td><td>Linear</td><td>MLP 256 → 128 → 5 / 6</td></tr>
+        <tr><td>Trọng số loss</td><td>λ1 = λ2 = 1</td><td>(1 + 0,25 + 0,25) / 1,5</td></tr>
+        <tr><td>Tập IAC</td><td><code>^ _ { }</code>, theo token ra</td><td><code>{ ^ _</code>, theo token vào</td></tr>
+        <tr><td>Lịch LR</td><td>"theo CoMER"</td><td>plateau ×0,25, patience 20 (checkpoint: 40), 300 epoch</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div></section>
+
+<section id="hoi-dap" class="band"><div class="wrap">
+  <div class="qhead"><h2 style="margin:0">Câu hỏi vấn đáp dự kiến</h2><button id="toggle" type="button">Mở tất cả đáp án</button></div>
+  <p>Tự trả lời trước, rồi mở đáp án để so.</p>
+  <div id="qa"></div>
+</div></section>
+
+<section id="han-che" class="band"><div class="wrap two">
+  <div>
+    <h2>Hạn chế cần nói thẳng</h2>
+    <div class="panel warn">
+      <ul>
+        <li><b>Chưa có run M0</b> (cùng cấu hình, chỉ CROHME). M1 khác bài báo cùng lúc ở 3 thứ: thêm 4K dữ liệu, augmentation xoay/blur, lịch LR 90 epoch. Chưa tách được mỗi thứ góp bao nhiêu.</li>
+        <li><b>Xác suất augmentation đổi giữa run</b> (0,3 → 0,2 từ epoch 40).</li>
+        <li><b>Một seed</b>. TAMER báo độ lệch giữa các seed ±0,4–0,8 điểm, nên chênh &lt; 1 điểm không kết luận được.</li>
+        <li><b>Con số 2014 hơi lạc quan</b> vì dùng để chọn checkpoint (đỉnh của chuỗi dao động 66,5–70 %). 2016/2019 là kết quả khách quan.</li>
+        <li><b>Chọn dữ liệu</b>: danh sách cặp dễ nhầm và ưu tiên độ dài 11–50 lấy từ phân tích lỗi tổng hợp của CoMER trước đó, vốn đo trên tập test. Không dùng ảnh hay nhãn test, chỉ 6 mẫu chọn theo cặp dễ nhầm, nhưng nên nói rõ.</li>
+        <li>Run chạy qua nhiều máy (tf32 A100, fp32 T4); resume khớp nhưng không trùng bit giữa phần cứng khác nhau.</li>
+      </ul>
+    </div>
+  </div>
+  <div>
+    <h2>Hướng tiếp theo</h2>
+    <ol>
+      <li><b>M0</b>: train lại không có MathWriting để đo đóng góp dữ liệu; ablation riêng augmentation.</li>
+      <li>Fine-tune với <b>2K MathWriting đợt 2</b> (dữ liệu đã sẵn, chọn theo lỗi val 2014).</li>
+      <li>Rút ngắn giai đoạn LR 0,005, giữ hoặc tăng regularization (dấu hiệu học thuộc sau epoch 80).</li>
+      <li>Nhắm lỗi còn lại: ký hiệu giống hình, hoa/thường, <code>\ldots</code>/<code>\cdots</code>.</li>
+      <li>Chạy nhiều seed để báo cáo trung bình ± độ lệch.</li>
+    </ol>
+    <footer><p>Nguồn số liệu: <code>PosFormer_v2/docs/nhat_ky.md</code>, <code>docs/nghien_cuu_va_ke_hoach.md</code>, <code>outputs/modal/m1_mw4k/</code> (log.csv, final_eval). Phân tích lỗi 1 token tính từ <code>pred_{2014,2016,2019}.csv</code>.</p></footer>
+  </div>
+</div></section>
+
+<script>
+{
+const QA=[
+["PosFormer khác CoMER ở đâu?","Nền giống hệt CoMER: DenseNet encoder, Transformer decoder 3 lớp có ARM, train hai chiều, AJS. PosFormer thêm hai thứ: (1) <b>Position Forest</b>, một nhánh PosDecoder học độ sâu lồng và vị trí tương đối của token kế tiếp, làm loss phụ và bỏ khi suy luận; (2) <b>IAC</b>, loại attention của các bước token cấu trúc ngầm <code>{ ^ _</code> khỏi coverage."],
+["Coverage là gì, tại sao cần?","Coverage là tổng attention của các bước trước trên từng vùng ảnh, cho biết vùng nào đã được dịch. Transformer thường không có bộ nhớ này nên dễ đọc lặp (over-parsing) hoặc bỏ sót (under-parsing). ARM biến coverage thành R qua conv + BN rồi trừ vào logit: vùng đã đọc bị giảm attention."],
+["Vì sao dùng exclusive cumsum (cumsum − A)?","Ở bước t mô hình chỉ được biết những gì đã nhìn ở các bước 0…t−1, không được tính chính bước t (sẽ là vòng lặp: attention phụ thuộc vào chính nó). Bước đầu tiên coverage = 0. Cumsum tính cho cả chuỗi trong một phép nên train vẫn song song như Transformer, không phải chạy tuần tự như RNN."],
+["Self, Cross và Fusion coverage khác nhau thế nào?","Self: dùng attention chưa tinh chỉnh A của chính lớp j. Cross: dùng attention đã tinh chỉnh Â của lớp j−1. Fusion: nối cả hai theo trục head (16 kênh). Fusion tốt nhất trong bài CoMER (59,33 % trên 2014) và là cấu hình của PosFormer. Lớp 1 không có ARM; lớp 2 và 3 dùng chung trọng số ARM."],
+["Tại sao cross-attention phải viết tay?","Vì ARM cần chen vào giữa bước tính logit và softmax: E → softmax → coverage → R → Ê = E − R → softmax lại. <code>nn.MultiheadAttention</code> gộp hết bên trong nên không chen được. Thêm nữa v2 cần đúng thứ tự phép toán của mã gốc (nhân scale vào q trước, dropout nằm trong softmax) để khớp số học."],
+["MaskBatchNorm để làm gì?","BatchNorm trong ARM chỉ tính thống kê trên các ô không phải pad, ô pad trả 0. Nếu tính cả pad, ảnh nhỏ trong batch nhiều pad sẽ kéo lệch mean/var, và giá trị R sẽ \"rò\" vào vùng pad. Trước đó conv 5×5 cũng bị đặt 0 ở vùng pad vì cùng lý do."],
+["Position Forest là gì? Cho ví dụ.","Mỗi cấu trúc (mũ, chỉ số, phân số, căn) là một cây: M ở giữa, L là nhánh trên/trái, R là nhánh dưới/phải. Mỗi token có đường đi từ gốc. Ví dụ trong <code>\\frac { a _ { i } } { b }</code>: <code>a</code> = [4, 3] (tử số, sâu 1), <code>i</code> = [4, 5, 3] (chỉ số dưới trong tử, sâu 2), <code>b</code> = [5, 3] (mẫu số, sâu 1). Độ sâu = độ dài − 1, vị trí = phần tử áp chót."],
+["PosDecoder bị bỏ khi suy luận thì nó giúp được gì?","Học đa nhiệm qua encoder dùng chung. PosDecoder chỉ nhận cờ vị trí, không biết ký hiệu là gì, nên để đoán đúng ký hiệu kế tiếp nằm trên/dưới, sâu mấy tầng thì nó phải nhìn ảnh. Gradient của loss phụ chảy về encoder, ép đặc trưng ảnh mã hoá cấu trúc 2D. Decoder chính dùng encoder đó. Suy luận không tốn thêm gì: mô hình suy luận chỉ 6,39M tham số."],
+["IAC là gì, và v2 cài theo bài báo hay mã gốc?","IAC = Implicit Attention Correction. <code>{ ^ _</code> không có nét mực trên ảnh, attention ở các bước đó không trỏ vào ký hiệu thật nên không được cộng vào coverage (nhân 0 trước cumsum). Bài báo nói tập <code>^ _ { }</code> theo token đầu ra; mã gốc che <code>{ ^ _</code> theo token đầu vào. v2 theo mã gốc vì checkpoint công bố được train bằng chính mã đó."],
+["Vì sao train hai chiều?","Mỗi ảnh cho hai chuỗi đích (L2R và R2L) nên gấp đôi tín hiệu giám sát mà không thêm dữ liệu; decoder học được ngữ cảnh từ cả hai phía; và cần thiết cho AJS, nơi chiều này chấm lại ứng viên của chiều kia. Cùng một decoder, cùng trọng số; token bắt đầu (<code>&lt;sos&gt;</code> hay <code>&lt;eos&gt;</code>) cho decoder biết đang ở chiều nào."],
+["AJS hoạt động thế nào? Vì sao tốt hơn beam search thường?","Beam 10 theo L2R và R2L song song; điểm = Σ log p / (độ dài + 1). Lật ứng viên R2L, chấm mỗi ứng viên bằng chiều ngược (teacher forcing), cộng hai điểm, chọn tốt nhất trong 20. Beam một chiều tích luỹ lỗi về cuối chuỗi; ứng viên tốt phải được cả hai chiều đồng ý. Trong log: epoch 18 greedy 38,0 %, epoch 20 AJS 45,1 %."],
+["ExpRate, ≤1, ≤2, ≤3 nghĩa là gì?","ExpRate: tỉ lệ biểu thức dự đoán khớp hoàn toàn chuỗi token nhãn (chỉ cần sai 1 token là tính sai). ≤k: tỉ lệ mẫu có edit distance Levenshtein theo token ≤ k (thay/chèn/xoá đều tốn 1). Ví dụ 2014: ExpRate 70,08 % nhưng ≤1 = 82,45 %, tức thêm ~12 % số mẫu chỉ sai đúng 1 token."],
+["Làm sao chứng minh code của nhóm đúng?","68 test pytest. Quan trọng nhất: nạp mã gốc làm module tham chiếu, khởi tạo trọng số ngẫu nhiên, chép <code>state_dict</code> sang v2, forward ở eval mode cho sai lệch tối đa 0,0; train mode khớp output, loss và gradient. Nhãn PF khớp trên toàn bộ 12.166 caption. AJS có cache trùng <code>beam_search</code> gốc. Resume trùng từng bit."],
+["Có thật là train từ đầu không? Có dùng pretrained không?","Không dùng pretrained nào. Mọi trọng số khởi tạo ngẫu nhiên (seed 7). Repo gốc có kèm checkpoint đã train nhưng nhóm không nạp nó; test so khớp dùng trọng số ngẫu nhiên. Tuỳ chọn <code>--init-from</code> chỉ nạp checkpoint do chính nhóm train (cho fine-tune)."],
+["Kết quả cao hơn bài báo 5–8 điểm. Có đáng tin không?","Hai điểm củng cố: 2016/2019 không bao giờ dùng để chọn checkpoint, và dữ liệu thêm có 0 nhãn trùng với 3 tập test. Nhưng phải nói rõ: M1 khác bài báo ở 3 thứ cùng lúc (thêm 4K MathWriting, augmentation xoay/blur, lịch LR khác), chỉ 1 seed, và chưa có run M0 chỉ CROHME. Nên chưa thể nói phần cải thiện đến từ đâu; đó là thí nghiệm tiếp theo."],
+["Có rò rỉ dữ liệu test qua MathWriting không?","Kiểm tra bằng <code>mw_overlap.py</code>: 0 nhãn trùng chính xác và 0 nhãn trùng lỏng (bỏ dấu cách, <code>\\limits</code>) với 2014/2016/2019; ảnh từ người viết và thiết bị khác nên không thể trùng ảnh; tất cả từ split train của MathWriting. Lưu ý trung thực: danh sách cặp dễ nhầm (6 mẫu) và ưu tiên độ dài lấy từ phân tích lỗi tổng hợp của CoMER trước đó trên tập test."],
+["Vì sao render lại MathWriting thay vì dùng ảnh có sẵn?","Để cùng phong cách với CROHME (ảnh CROHME offline cũng render từ nét bút): nhị phân, nét trắng nền đen, nét ~3,7 px, ký hiệu ~28 px, lề 12/11/12/11. Số đo sau render khớp: độ dày p50 3,67 vs 3,68; cỡ ký hiệu p50 28 vs 28. Dữ liệu lệch phong cách từng làm hại 2014 trong thử nghiệm cũ của nhóm."],
+["Nhãn MathWriting được chuẩn hoá thế nào?","Luật chặt, thà bỏ mẫu còn hơn nhãn sai: đổi <code>\\le</code> → <code>\\leq</code>; chuỗi chữ <code>s i n</code> → <code>\\sin</code> chỉ khi số lần khớp nhãn gốc; <code>\\cdot\\cdot\\cdot</code> → <code>\\cdots</code>; thêm <code>\\limits</code> sau <code>\\sum \\int \\lim</code> khi theo sau là <code>_</code>; bỏ ma trận, token ngoài 110 token, nhóm <code>{ }</code> trơn; kiểm tra ngoặc cân và <code>^ _</code> luôn có <code>{ }</code>. Từ 229.864 còn 101.356 ứng viên."],
+["Vì sao đổi lịch LR sang multistep 90 epoch?","Ngân sách GPU chỉ đủ 1 lần train. Log CoMER của nhóm cho thấy lần giảm LR đầu cho +8 điểm, lần hai gần như không thêm, nên đặt mốc cố định 55 và 75. 90 epoch trên 12,8K mẫu ≈ số bước của 130 epoch CROHME. Lịch tính theo epoch, không phụ thuộc kết quả val, nên đổi máy giữa chừng không làm lệch."],
+["Mô hình có overfit không?","Có dấu hiệu sau LR 0,005: train CE giảm 0,12 → 0,085 trong khi val loss đi ngang ~0,18 rồi tăng lên 0,205 ở epoch 90, ExpRate giảm từ 70,08 (epoch 80) xuống 64,81 (epoch 90). Vì vậy chọn <code>best.pt</code> theo val. Mô hình 6,4M tham số đủ sức học thuộc ~13K ảnh; nút thắt là dữ liệu và tổng quát hoá, không phải dung lượng mô hình."],
+["Vì sao không tăng số lớp / tham số?","Train loss đã thấp xa val loss, tức mô hình thừa sức học tập train; tăng dung lượng chỉ làm overfit nặng hơn. Các bài trên CROHME (BTTR, CoMER, PosFormer, TAMER) đều giữ d_model 256, 3 lớp decoder. Chỉ nên tăng khi cả train và val loss cùng cao (underfit)."],
+["Augmentation xoay có làm sai nhãn không?","Góc nhỏ (±10°) nên quan hệ trên/dưới của mũ, chỉ số, phân số vẫn giữ. Khung ảnh được nới rộng để không cắt mất nét, sau đó cắt sát và đặt lại đúng lề như ảnh gốc, nên ảnh vẫn đúng quy ước CROHME. Chỉ 30 % ảnh mỗi epoch (20 % từ epoch 40), kèm blur nhẹ σ 0,3–1,0 để mô phỏng nét dày/mờ."],
+["Vì sao không dùng AMP fp16, và cudnn.benchmark tắt?","Đo trên T4 ở dự án CoMER: fp16 chậm hơn fp32 (486 vs 223 ms/batch) và benchmark làm epoch từ 12 lên 48 phút vì kích thước ảnh đổi mỗi batch (cuDNN phải dò thuật toán lại liên tục). Trên A100 dùng tf32: phép nhân ma trận nhanh hơn nhưng giữ dải số của fp32."],
+["Train trên nhiều máy làm sao không bị lệch?","<code>last.pt</code> lưu đủ model, optimizer, lịch LR, epoch, RNG, cấu hình, danh sách mẫu; ghi nguyên tử. Augmentation lấy ngẫu nhiên theo (seed, epoch, batch), thứ tự batch theo (seed, epoch), nên phiên mới tiếp tục đúng chỗ. Test resume trùng từng bit. Thực tế: loss 0,373 → 0,370 khi chuyển Modal sang Kaggle; ExpRate 49,59 → 49,39 khi chuyển Kaggle sang Modal."],
+["Mô hình còn sai chủ yếu ở đâu?","Trên 1.017 mẫu sai của 3 tập, 466 (46 %) chỉ sai 1 token, chủ yếu thay thế ký hiệu giống hình: <code>\\ldots</code>→<code>\\cdots</code>, <code>\\alpha</code>→<code>a</code>, <code>z</code>↔<code>2</code>, <code>x</code>↔<code>X</code>, <code>n</code>→<code>m</code>, <code>c</code>→<code>C</code>. Lỗi cấu trúc ít (ngoặc lệch 0,9–1,8 %). Công thức &gt; 50 token chỉ đúng 15–20 %."],
+["Đóng góp riêng của nhóm là gì?","(1) Tái dựng PosFormer sạch bằng PyTorch thuần, có test khớp số học, và chỉ ra 6 điểm mã gốc khác bài báo. (2) Pipeline dữ liệu MathWriting → phong cách CROHME, có kiểm chứng phong cách và chống rò rỉ. (3) Augmentation xoay/blur giữ lề. (4) Hạ tầng train chuyển máy tự động, resume trùng bit, DDP giữ đúng phép toán 1 GPU. Kết quả 68,70 / 69,72 % trên 2016 / 2019; phần đóng góp riêng từng yếu tố chưa được ablation."]
+];
+const qa=document.getElementById('qa');
+qa.innerHTML=QA.map((q,i)=>`<details><summary>${i+1}. ${q[0]}</summary><div><p>${q[1]}</p></div></details>`).join('');
+const tg=document.getElementById('toggle');
+tg.addEventListener('click',()=>{const ds=[...qa.querySelectorAll('details')];const open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open);tg.textContent=open?'Đóng tất cả đáp án':'Mở tất cả đáp án'});
+
+const V=[[2,0,1.914],[4,5.27,1.313],[6,18.97,.712],[8,26.77,.565],[10,25.96,.566],[12,31.24,.514],[14,35.6,.429],[16,31.14,.517],[18,38.03,.446],[20,45.13,.406],[22,44.62,.362],[24,45.74,.409],[26,41.99,.429],[28,42.29,.388],[30,41.08,.453],[32,42.9,.399],[34,44.73,.363],[36,42.9,.399],[38,49.59,.346],[40,49.39,.363],[42,46.15,.37],[44,44.83,.396],[46,48.88,.356],[48,53.55,.323],[50,45.23,.388],[52,46.04,.362],[54,51.32,.351],[56,61.05,.238],[58,62.78,.21],[60,62.68,.239],[62,63.39,.209],[64,62.37,.219],[66,60.55,.232],[68,62.68,.245],[70,58.72,.266],[72,65.62,.21],[74,61.56,.233],[76,68.46,.179],[78,66.84,.189],[80,70.08,.173],[82,67.95,.19],[84,68.05,.187],[86,66.53,.189],[88,67.55,.191],[90,64.81,.205]];
+const TR=[2.359,1.885,1.609,1.288,1.03,.86,.731,.662,.62,.59,.577,.542,.541,.526,.505,.503,.5,.478,.477,.474,.477,.489,.465,.458,.443,.447,.444,.446,.43,.472,.445,.433,.441,.436,.423,.442,.41,.421,.428,.423,.429,.429,.412,.423,.42,.412,.431,.427,.425,.418,.419,.406,.423,.411,.412,.237,.187,.174,.164,.161,.16,.159,.161,.161,.163,.165,.167,.165,.169,.17,.176,.173,.173,.176,.183,.122,.105,.101,.096,.091,.092,.09,.089,.088,.086,.088,.086,.083,.083,.085];
+const fmt=v=>String(v).replace('.',',');
+function frame(s,x0,x1,y0,y1,ticksY,yLab,lab){
+  const W=s.clientWidth,H=s.clientHeight,narrow=W<520;
+  const m={l:narrow?34:44,r:narrow?10:18,t:16,b:34};
+  const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);
+  const ly=lab.pos==='bottom'?H-m.b-8:m.t+14;
+  let g='';
+  [[x0,55.5,'LR 0,08'],[55.5,75.5,'0,02'],[75.5,x1,'0,005']].forEach(([a,b,t],i)=>{const A=Math.max(a,x0);const tx=i===0&&lab.firstX?X(lab.firstX):X(A)+6;g+=`<rect x="${X(A)}" y="${m.t}" width="${X(b)-X(A)}" height="${H-m.t-m.b}" fill="var(--panel)" opacity="${i%2?0.45:0.9}"/><text x="${tx}" y="${ly}" font-size="12" fill="var(--mute)">${t}</text>`});
+  ticksY.forEach(v=>{g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${yLab(v)}</text>`});
+  const xt=narrow?[x0,55,75,90]:[x0,20,40,55,75,90].filter((v,i,a)=>a.indexOf(v)===i&&v>=x0);
+  xt.forEach(v=>{g+=`<text x="${X(v)}" y="${H-m.b+18}" text-anchor="middle" font-size="12" fill="var(--mute)">${v}</text>`});
+  g+=`<text x="${W-m.r}" y="${H-4}" text-anchor="end" font-size="12" fill="var(--mute)">epoch</text>`;
+  return {W,H,X,Y,m,g,narrow};
+}
+const s1=document.querySelector('#fig1 svg');
+const draw1=()=>{
+  const f=frame(s1,0,90,0,75,[0,20,40,60],v=>v+'%',{pos:'bottom',firstX:22});let g=f.g;
+  g+=`<line x1="${f.m.l}" x2="${f.W-f.m.r}" y1="${f.Y(62.68)}" y2="${f.Y(62.68)}" stroke="currentColor" stroke-dasharray="4 4" opacity=".55"/><text x="${f.m.l+6}" y="${f.Y(62.68)-6}" font-size="12" fill="currentColor">paper 62,68 %</text>`;
+  const aj=V.filter(d=>d[0]>=20);
+  g+=`<polyline fill="none" stroke="var(--red)" stroke-width="2" points="${aj.map(d=>f.X(d[0])+','+f.Y(d[1])).join(' ')}"/>`;
+  g+=`<polyline fill="none" stroke="var(--red)" stroke-width="1.4" stroke-dasharray="3 3" points="${V.filter(d=>d[0]<=20).map(d=>f.X(d[0])+','+f.Y(d[1])).join(' ')}"/>`;
+  V.forEach(d=>{const gr=d[0]<20;g+=`<circle cx="${f.X(d[0])}" cy="${f.Y(d[1])}" r="${gr?3.2:2.8}" fill="${gr?'var(--bg)':'var(--red)'}" stroke="var(--red)" stroke-width="1.5"/>`});
+  const bx=f.X(80),by=f.Y(70.08);
+  g+=`<circle cx="${bx}" cy="${by}" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="${bx-8}" y1="${by-4}" x2="${bx-28}" y2="${by-14}" stroke="currentColor"/><text x="${bx-31}" y="${by-16}" text-anchor="end" font-size="12.5" font-weight="700" fill="currentColor">70,08 % · ep 80</text>`;
+  s1.innerHTML=g;
+};
+const ro1=new ResizeObserver(draw1);ro1.observe(s1);
+const s2=document.querySelector('#fig2 svg');
+const draw2=()=>{
+  const f=frame(s2,10,90,0,.7,[0,.2,.4,.6],v=>fmt(v),{pos:'top'});let g=f.g;
+  g+=`<polyline fill="none" stroke="var(--slate)" stroke-width="2" points="${TR.map((v,i)=>[i+1,v]).filter(d=>d[0]>=10).map(d=>f.X(d[0])+','+f.Y(d[1])).join(' ')}"/>`;
+  const vv=V.filter(d=>d[0]>=10);
+  g+=`<polyline fill="none" stroke="var(--red)" stroke-width="2" points="${vv.map(d=>f.X(d[0])+','+f.Y(d[2])).join(' ')}"/>`;
+  vv.forEach(d=>{g+=`<circle cx="${f.X(d[0])}" cy="${f.Y(d[2])}" r="2.4" fill="var(--red)"/>`});
+  g+=`<text x="${f.X(90)-4}" y="${f.Y(.205)-10}" text-anchor="end" font-size="12" fill="var(--red)">val 0,205</text><text x="${f.X(90)-4}" y="${f.Y(.085)+18}" text-anchor="end" font-size="12" fill="var(--slate)">train 0,085</text>`;
+  s2.innerHTML=g;
+};
+const ro2=new ResizeObserver(draw2);ro2.observe(s2);
+}
+</script>
+</body>
+</html>

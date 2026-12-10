@@ -16,8 +16,8 @@ uv venv ../.venv --python 3.11 && uv pip install --python ../.venv/Scripts/pytho
 cd PosFormer_v2 && ../.venv/Scripts/python.exe -m pytest -q        # 62 test
 ```
 
-Dữ liệu: `../data/crohme/{train,2014,2016,2019}` (caption.txt + img/) và `../data/mathwriting_4k`
-(xem README trong thư mục đó; cách tạo: `scripts/mathwriting/`).
+Dữ liệu: `../data/crohme/{train,2014,2016,2019}` (caption.txt + img/), `../data/mathwriting_4k` và `../data/mathwriting_2k`
+(xem README trong từng thư mục; cách tạo: `scripts/mathwriting/`).
 
 ## Train / đánh giá
 
@@ -33,7 +33,10 @@ python -m posformer_v2.bench --config configs/posformer_v2.yaml --data-root ../d
   - `best.pt`: chọn theo AJS beam 10 trên CROHME 2014;
   - `snap_epXXX.pt`: mỗi 20 epoch;
   - `log.csv`, `preds/val_epXXX_<decode>.csv` (dự đoán từng mẫu), `best_val_predictions.csv`.
-- Fine-tune từ checkpoint của chính ta: `--init-from <ckpt> --resume none`.
+- `--extra` nhận nhiều thư mục. Tên trần được tìm cạnh thư mục của `--data-root`, ví dụ
+  `--extra mathwriting_4k mathwriting_2k` → `../data/mathwriting_4k`, `../data/mathwriting_2k` (dùng được cả trên Modal / Kaggle).
+- Fine-tune từ checkpoint của chính ta: `--init-from <ckpt>` (chỉ nạp trọng số; optimizer / lịch LR mới; bị bỏ qua khi `--out`
+  đã có `last.pt` để resume). Ví dụ run `m1_mw6k` (6K MathWriting, 14 epoch, LR 0,02 → 0,005 từ epoch 9): xem docstring `modal_app.py`.
 
 ## GPU cloud
 
