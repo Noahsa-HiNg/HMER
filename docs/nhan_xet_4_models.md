@@ -24,7 +24,22 @@ Tài liệu này tổng hợp và phân tích chi tiết hiệu năng, hành vi 
 
 ---
 
-## 2. Kết quả Định lượng trên CROHME 2014 / 2016 / 2019
+## 2. Quá trình Train, Thời lượng & Credit tiêu tốn
+
+| Hạng mục | CoMER (8k) | CoMER (10k) | PosFormer (8k) | PosFormer (10k) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Phần cứng** | Kaggle **Tesla T4 (16 GB)** | Modal **NVIDIA A100** | Modal **NVIDIA A100** | Modal **NVIDIA A100** |
+| **Quá trình chạy** | 2 phiên Kaggle liên tiếp (`e4-s1`: ep 0–80; `e4-s2`: ep 81–161), dừng sớm ở ep 161 | 1 phiên Modal từ checkpoint `e4_fusion_ep121` (15 epochs) | Train từ đầu 240 epochs (resume qua 3 tài khoản Modal: ep 1–3 $\rightarrow$ 4–181 $\rightarrow$ 182–240) | 1 phiên Modal từ `posformer_v3_8k` best (25 epochs) |
+| **Diễn biến LR** | `0.08` $\rightarrow$ `0.02` (ep 110) $\rightarrow$ `0.005` (ep 144) | `0.003` (Plateau `factor=0.5`) | `0.08` $\rightarrow$ `0.02` (ep 179) $\rightarrow$ `0.005` (ep 209) | `0.003` $\rightarrow$ `0.0015` (ep 8) $\rightarrow$ `0.00038` (ep 25) |
+| **Tốc độ / epoch** | `~6,8 phút/epoch` *(train)* | `~5,4 phút/epoch` *(train + AJS val)* | `~2,45 phút/epoch` *(train + greedy val)* | `~2,7 phút/epoch` *(train + greedy val)* |
+| **Tổng thời lượng (Train + Eval)** | **~21,4 giờ** (`10,87h + 10,34h + 9,4p eval`) | **~1,42 giờ** (`~81p train + ~4p eval`) | **~10,0 giờ** (`~9,8h train + ~11p eval`) | **~1,31 giờ** (`~67,5p train + ~11p eval`) |
+| **Chi phí / Credit tiêu tốn** | **0 USD** *(Miễn phí Kaggle, dùng `29,1/30h` quota tuần)* | **~$3,0 – $3,6** *(ước tính theo đơn giá Modal A100 `$2,10–$2,50/giờ`)* | **~$21 – $25** *(ước tính theo đơn giá Modal A100 `$2,10–$2,50/giờ`, dùng Free Tier)* | **~$2,8 – $3,3** *(ước tính theo đơn giá Modal A100 `$2,10–$2,50/giờ`)* |
+
+> *Ghi chú về chi phí Modal:* Các con số USD trên được ước tính từ thời lượng GPU thực tế nhân với đơn giá công bố của NVIDIA A100 trên Modal (`~$2,10/giờ` cho A100-40GB đến `~$2,50/giờ` cho A100-80GB), vì CLI không xuất hóa đơn chi tiết theo từng job. Tổng credit Modal cho cả 3 lần chạy A100 (**CoMER 10k + PosFormer 8k + PosFormer 10k**) vào khoảng **`~$27 – $32`**.
+
+---
+
+## 3. Kết quả Định lượng trên CROHME 2014 / 2016 / 2019
 
 | Mô hình | CROHME 2014 (`n=986`)<br>`ExpRate` *(≤1 / ≤2 / ≤3)* | CROHME 2016 (`n=1147`)<br>`ExpRate` *(≤1 / ≤2 / ≤3)* | CROHME 2019 (`n=1199`)<br>`ExpRate` *(≤1 / ≤2 / ≤3)* | **Trung bình 3 tập** (`ExpRate`) |
 | :--- | :---: | :---: | :---: | :---: |
@@ -37,7 +52,7 @@ Tài liệu này tổng hợp và phân tích chi tiết hiệu năng, hành vi 
 
 ---
 
-## 3. Nhận xét Chi tiết Từng Mô hình & Đối chiếu Chuyên sâu
+## 4. Nhận xét Chi tiết Từng Mô hình & Đối chiếu Chuyên sâu
 
 ### 3.1 CoMER — 8k (Baseline chuẩn rất vững)
 - **Điểm mạnh:**
@@ -78,7 +93,7 @@ Tài liệu này tổng hợp và phân tích chi tiết hiệu năng, hành vi 
 
 ---
 
-## 4. Kết luận & Khuyến nghị Sử dụng
+## 5. Kết luận & Khuyến nghị Sử dụng
 
 | Mục đích | Mô hình khuyên dùng | Lý do |
 | :--- | :--- | :--- |
