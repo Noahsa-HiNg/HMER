@@ -295,10 +295,20 @@ def main(
             epochs=epochs, batch_size=batch_size, accum=accum, pos_forest=True, iac=True,
             pos_input=pos_input, lambda2=lambda2, beam=beam, lr=lr,
             sched_factor=0.5, sched_patience=4, val_every=1,
-            init_ckpt="/out/posformer_v2/posformer_best.pt",
+            init_ckpt="/out/posformer_v3_8k/posformer_best.pt",
             extra_dir="/tmp/extra_train", extra_repeat=extra_repeat,
         )
-        out = train.remote("posformer_finetune", pf_ov, True)
+        out = train.remote("posformer_v3_10k_ft", pf_ov, True)
+    elif mode == "spawn_10k_ft":
+        pf_ov = dict(
+            epochs=epochs, batch_size=batch_size, accum=accum, pos_forest=True, iac=True,
+            pos_input=pos_input, lambda2=lambda2, beam=beam, lr=lr,
+            sched_factor=0.5, sched_patience=4, val_every=1,
+            init_ckpt="/out/posformer_v3_8k/posformer_best.pt",
+            extra_dir="/tmp/extra_train", extra_repeat=extra_repeat,
+        )
+        fc = train.spawn(run_name, pf_ov, True)
+        out = {"spawned_function_call_id": fc.object_id, "run_name": run_name}
     elif mode == "finetune_comer":
         out = comer_finetune.remote("comer_finetune", epochs=epochs, lr=lr, extra_repeat=extra_repeat)
     elif mode == "finetune_both":
