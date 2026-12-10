@@ -103,47 +103,98 @@ ARROW_DEFS = f"""  <defs>
     </marker>
   </defs>"""
 
-TOTAL = 17
+TOTAL = 22
+
+def section_divider(page_num, part_label, part_title, subtitle, accent_col, bg_col, items):
+    cards = []
+    for idx, (s_num, s_title, s_desc) in enumerate(items):
+        col = idx % 2
+        row = idx // 2
+        cx = 56 + col * 594
+        cy = 276 + row * 118
+        cards.append(f'''
+  <rect x="{cx}" y="{cy}" width="574" height="100" rx="10" fill="{CARD}" stroke="{RULE_LIGHT}" stroke-width="1.5"/>
+  <rect x="{cx+18}" y="{cy+20}" width="72" height="24" rx="12" fill="{bg_col}"/>
+  <text x="{cx+54}" y="{cy+36}" font-family="{MONO}" font-size="11" font-weight="700" fill="{accent_col}" text-anchor="middle">{esc(s_num)}</text>
+  <text x="{cx+104}" y="{cy+37}" font-family="{FONT}" font-size="15" font-weight="700" fill="{INK}">{esc(s_title)}</text>
+  <text x="{cx+18}" y="{cy+72}" font-family="{FONT}" font-size="12.5" fill="{MUTED}">{esc(s_desc)}</text>''')
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="vi">
+  <rect width="1280" height="720" fill="{BG}"/>
+  <rect x="0" y="0" width="1280" height="8" fill="{accent_col}"/>
+  <rect x="56" y="72" width="1168" height="176" rx="14" fill="{bg_col}" stroke="{accent_col}" stroke-width="1.5"/>
+  <rect x="88" y="98" width="160" height="28" rx="14" fill="{accent_col}"/>
+  <text x="168" y="116" font-family="{MONO}" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="1.2">{esc(part_label)}</text>
+  <text x="88" y="172" font-family="{FONT}" font-size="34" font-weight="700" fill="{INK}">{esc(part_title)}</text>
+  <text x="88" y="212" font-family="{FONT}" font-size="15" fill="{MUTED}">{esc(subtitle)}</text>
+  {"".join(cards)}
+  <line x1="56" y1="680" x2="1224" y2="680" stroke="{RULE_LIGHT}" stroke-width="1"/>
+  <text x="56" y="702" font-family="{FONT}" font-size="11" fill="{SOFT}">HMER trên CROHME · CoMER &amp; PosFormer (8k → 10k)</text>
+  <text x="1224" y="702" font-family="{MONO}" font-size="11" font-weight="700" fill="{MUTED}" text-anchor="end">{page_num} / {TOTAL}</text>
+</svg>
+"""
 
 # ==============================================================================
-# SLIDE 01: COVER
+# SLIDE 01: TITLE & TEAM MEMBERS (4 MEMBERS)
 # ==============================================================================
 s01 = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="vi">
   <rect width="1280" height="720" fill="{BG}"/>
   <rect x="0" y="0" width="1280" height="8" fill="{ACCENT}"/>
   <rect x="0" y="8" width="1280" height="4" fill="{BLUE}"/>
 
-  <rect x="860" y="60" width="364" height="400" rx="14" fill="{CARD}" stroke="{RULE_LIGHT}" stroke-width="1.5"/>
-  <text x="888" y="98" font-family="{MONO}" font-size="11" font-weight="700" fill="{BLUE}" letter-spacing="1.2">TỔNG QUAN THỰC NGHIỆM</text>
-  <line x1="888" y1="112" x2="1196" y2="112" stroke="{RULE_LIGHT}" stroke-width="1"/>
+  <rect x="56" y="48" width="460" height="28" rx="14" fill="{ACCENT_BG}" stroke="{ACCENT}" stroke-width="1"/>
+  <text x="286" y="66" font-family="{MONO}" font-size="11" font-weight="700" fill="{ACCENT}" text-anchor="middle">ĐẠI HỌC BÁCH KHOA – ĐH ĐÀ NẴNG · MÔN HỌC: HỌC MÁY</text>
 
-  <text x="888" y="146" font-family="{FONT}" font-size="13" font-weight="700" fill="{ACCENT}">1. CoMER Fusion (8k &amp; 10k)</text>
-  <text x="888" y="166" font-family="{FONT}" font-size="11.5" fill="{MUTED}">• 8k: 161 ep (T4, fp32) → TB 60,74% (2014: 61,46%)</text>
-  <text x="888" y="184" font-family="{FONT}" font-size="11.5" fill="{MUTED}">• 10k: +15 ep FT (A100) → 2019: 62,80% (−24,5% lỗi hiếm)</text>
+  <text x="56" y="122" font-family="{FONT}" font-size="36" font-weight="700" fill="{INK}">Nhận dạng Biểu thức Toán học Viết tay</text>
+  <text x="56" y="168" font-family="{FONT}" font-size="34" font-weight="700" fill="{ACCENT}">CoMER <tspan fill="{INK}">và</tspan> <tspan fill="{BLUE}">PosFormer</tspan> <tspan font-size="24" fill="{MUTED}">(CROHME 8k → 10k)</tspan></text>
+  <text x="56" y="206" font-family="{FONT}" font-size="14.5" fill="{MUTED}">Huấn luyện từ đầu (không pretrained), phân tích lỗi token, tăng cường dữ liệu mục tiêu</text>
+  <text x="56" y="228" font-family="{FONT}" font-size="14.5" fill="{MUTED}">và đối chiếu hiệu năng trên CROHME 2014 / 2016 / 2019.</text>
 
-  <text x="888" y="220" font-family="{FONT}" font-size="13" font-weight="700" fill="{BLUE}">2. PosFormer v3 (8k &amp; 10k)</text>
-  <text x="888" y="240" font-family="{FONT}" font-size="11.5" fill="{MUTED}">• 8k: 240 ep (A100, bf16, AJS 2 chiều) → TB 61,05%</text>
-  <text x="888" y="258" font-family="{FONT}" font-size="11.5" fill="{MUTED}">• 10k: +25 ep FT (A100) → TB 61,55% (2019: 64,47%)</text>
+  <!-- Team Members Box (4 Members - editable placeholders) -->
+  <rect x="56" y="256" width="768" height="226" rx="12" fill="{CARD}" stroke="{BLUE}" stroke-width="1.5"/>
+  <rect x="56" y="256" width="768" height="38" rx="12" fill="{BLUE}"/>
+  <rect x="56" y="280" width="768" height="14" fill="{BLUE}"/>
+  <text x="80" y="280" font-family="{MONO}" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="1.0">NHÓM THỰC HIỆN ĐỀ TÀI (4 THÀNH VIÊN)</text>
 
-  <text x="888" y="294" font-family="{FONT}" font-size="13" font-weight="700" fill="{INK}">3. Bộ dữ liệu CROHME (8k → 10k)</text>
-  <text x="888" y="314" font-family="{FONT}" font-size="11.5" fill="{MUTED}">• Train 8k: 8.834 | Extra: +1.145 (~10k) | Vocab: 113</text>
-  <text x="888" y="332" font-family="{FONT}" font-size="11.5" fill="{MUTED}">• Val 2014: 986 | Test 2016: 1.147 | Test 2019: 1.199</text>
+  <rect x="76" y="308" width="356" height="72" rx="8" fill="{CARD_ALT}"/>
+  <text x="92" y="334" font-family="{FONT}" font-size="13" font-weight="700" fill="{BLUE}">Thành viên 1</text>
+  <text x="92" y="360" font-family="{FONT}" font-size="13" fill="{INK}">[Họ và tên 1 — MSSV — Lớp]</text>
 
-  <rect x="888" y="356" width="308" height="80" rx="8" fill="{GREEN_BG}" stroke="{GREEN}" stroke-width="1"/>
-  <text x="904" y="380" font-family="{FONT}" font-size="12" font-weight="700" fill="{GREEN}">Kết quả nổi bật (14 slides)</text>
-  <text x="904" y="400" font-family="{FONT}" font-size="11.5" fill="{INK}">PosFormer 8k (61,05%) vượt CoMER 8k (60,74%);</text>
-  <text x="904" y="418" font-family="{FONT}" font-size="11.5" fill="{INK}">PosFormer 10k đạt đỉnh 61,55% (2019: 64,47%).</text>
+  <rect x="448" y="308" width="356" height="72" rx="8" fill="{CARD_ALT}"/>
+  <text x="464" y="334" font-family="{FONT}" font-size="13" font-weight="700" fill="{BLUE}">Thành viên 2</text>
+  <text x="464" y="360" font-family="{FONT}" font-size="13" fill="{INK}">[Họ và tên 2 — MSSV — Lớp]</text>
 
-  <rect x="56" y="88" width="290" height="28" rx="14" fill="{ACCENT_BG}" stroke="{ACCENT}" stroke-width="1"/>
-  <text x="201" y="106" font-family="{MONO}" font-size="11" font-weight="700" fill="{ACCENT}" text-anchor="middle">BÁO CÁO KHOA HỌC · HMER 2026</text>
+  <rect x="76" y="392" width="356" height="72" rx="8" fill="{CARD_ALT}"/>
+  <text x="92" y="418" font-family="{FONT}" font-size="13" font-weight="700" fill="{BLUE}">Thành viên 3</text>
+  <text x="92" y="444" font-family="{FONT}" font-size="13" fill="{INK}">[Họ và tên 3 — MSSV — Lớp]</text>
 
-  <text x="56" y="170" font-family="{FONT}" font-size="42" font-weight="700" fill="{INK}">So sánh Thực nghiệm</text>
-  <text x="56" y="224" font-family="{FONT}" font-size="42" font-weight="700" fill="{ACCENT}">CoMER <tspan fill="{INK}">và</tspan> <tspan fill="{BLUE}">PosFormer</tspan></text>
-  <text x="56" y="274" font-family="{FONT}" font-size="24" font-weight="600" fill="{MUTED}">trên bài toán Nhận dạng Công thức Toán viết tay</text>
+  <rect x="448" y="392" width="356" height="72" rx="8" fill="{CARD_ALT}"/>
+  <text x="464" y="418" font-family="{FONT}" font-size="13" font-weight="700" fill="{BLUE}">Thành viên 4</text>
+  <text x="464" y="444" font-family="{FONT}" font-size="13" fill="{INK}">[Họ và tên 4 — MSSV — Lớp]</text>
 
-  <text x="56" y="328" font-family="{FONT}" font-size="15" fill="{MUTED}">Phân tích sâu kiến trúc mạng (ARM, Position Forest, IAC), diễn biến hội tụ theo epoch,</text>
-  <text x="56" y="352" font-family="{FONT}" font-size="15" fill="{MUTED}">kết quả định lượng chi tiết trên CROHME 2014 / 2016 / 2019 và đối chiếu với Paper gốc.</text>
+  <!-- Right Overview Card -->
+  <rect x="856" y="48" width="368" height="434" rx="14" fill="{CARD}" stroke="{RULE_LIGHT}" stroke-width="1.5"/>
+  <text x="884" y="84" font-family="{MONO}" font-size="11" font-weight="700" fill="{BLUE}" letter-spacing="1.2">TỔNG QUAN THỰC NGHIỆM</text>
+  <line x1="884" y1="98" x2="1196" y2="98" stroke="{RULE_LIGHT}" stroke-width="1"/>
 
+  <text x="884" y="130" font-family="{FONT}" font-size="13" font-weight="700" fill="{ACCENT}">1. CoMER Fusion (8k &amp; 10k)</text>
+  <text x="884" y="150" font-family="{FONT}" font-size="11.5" fill="{MUTED}">• 8k: 161 ep (T4, fp32) → TB 60,74% (2014: 61,46%)</text>
+  <text x="884" y="168" font-family="{FONT}" font-size="11.5" fill="{MUTED}">• 10k: +15 ep FT (A100) → 2019: 62,80% (−15% lỗi token)</text>
+
+  <text x="884" y="206" font-family="{FONT}" font-size="13" font-weight="700" fill="{BLUE}">2. PosFormer v3 (8k &amp; 10k)</text>
+  <text x="884" y="226" font-family="{FONT}" font-size="11.5" fill="{MUTED}">• 8k: 240 ep (A100, bf16, AJS 2 chiều) → TB 61,05%</text>
+  <text x="884" y="244" font-family="{FONT}" font-size="11.5" fill="{MUTED}">• 10k: +25 ep FT (A100) → TB 61,55% (2019: 64,47%)</text>
+
+  <text x="884" y="282" font-family="{FONT}" font-size="13" font-weight="700" fill="{INK}">3. Bộ dữ liệu CROHME (8k → 10k)</text>
+  <text x="884" y="302" font-family="{FONT}" font-size="11.5" fill="{MUTED}">• Train 8k: 8.834 | Extra: +1.145 (~10k) | Vocab: 113</text>
+  <text x="884" y="320" font-family="{FONT}" font-size="11.5" fill="{MUTED}">• Val 2014: 986 | Test 2016: 1.147 | Test 2019: 1.199</text>
+
+  <rect x="884" y="352" width="312" height="104" rx="8" fill="{GREEN_BG}" stroke="{GREEN}" stroke-width="1"/>
+  <text x="900" y="376" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{GREEN}">Kết quả nổi bật (22 slides · 4 Phần)</text>
+  <text x="900" y="398" font-family="{FONT}" font-size="11.5" fill="{INK}">• PosFormer 8k (61,05%) vượt CoMER 8k (60,74%).</text>
+  <text x="900" y="418" font-family="{FONT}" font-size="11.5" fill="{INK}">• PosFormer 10k đạt đỉnh 61,55% (2019: 64,47%).</text>
+  <text x="900" y="438" font-family="{FONT}" font-size="11.5" fill="{INK}">• Giảm lỗi token từ 4.050 (C8k) → 3.245 (PF10k).</text>
+
+  <!-- Bottom 4 KPI Cards -->
   <rect x="56" y="510" width="272" height="126" rx="10" fill="{CARD}" stroke="{RULE_LIGHT}" stroke-width="1.5"/>
   <text x="80" y="544" font-family="{MONO}" font-size="11" font-weight="700" fill="{SOFT}">DỮ LIỆU (8K → 10K)</text>
   <text x="80" y="590" font-family="{FONT}" font-size="34" font-weight="700" fill="{INK}">9.979 / 3.332</text>
@@ -169,7 +220,78 @@ s01 = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="
   <text x="1224" y="702" font-family="{MONO}" font-size="11" font-weight="700" fill="{MUTED}" text-anchor="end">1 / {TOTAL}</text>
 </svg>
 """
-write_slide("01_cover.svg", s01)
+write_slide("01_title_intro.svg", s01)
+
+# ==============================================================================
+# SLIDE 02: TABLE OF CONTENTS
+# ==============================================================================
+s02_toc_body = f"""
+  <!-- Part 1 -->
+  <rect x="56" y="142" width="572" height="246" rx="12" fill="{CARD}" stroke="{ACCENT}" stroke-width="1.5"/>
+  <rect x="56" y="142" width="572" height="44" rx="12" fill="{ACCENT}"/>
+  <rect x="56" y="172" width="572" height="14" fill="{ACCENT}"/>
+  <text x="80" y="170" font-family="{FONT}" font-size="16" font-weight="700" fill="#FFFFFF">PHẦN 1 · BÀI TOÁN &amp; KIẾN TRÚC MÔ HÌNH</text>
+  <text x="604" y="170" font-family="{MONO}" font-size="12" font-weight="700" fill="#FED7AA" text-anchor="end">Slide 03 – 09</text>
+  <text x="80" y="216" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Slide 04:</tspan> Thách thức HMER &amp; tổng quan bộ dữ liệu CROHME</text>
+  <text x="80" y="244" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Slide 05:</tspan> 4 mẫu ảnh thực tế CROHME 2014 &amp; ca đúng/sai</text>
+  <text x="80" y="272" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Slide 06:</tspan> Sơ đồ kiến trúc CoMER &amp; luồng Fusion ARM</text>
+  <text x="80" y="300" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Slide 07:</tspan> Sơ đồ kiến trúc PosFormer (Position Forest + IAC)</text>
+  <text x="80" y="328" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Slide 08:</tspan> Cơ sở toán học cốt lõi (Coverage, IAC, Loss)</text>
+  <text x="80" y="356" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Slide 09:</tspan> Phân tích điểm mạnh &amp; điểm yếu hai mô hình</text>
+
+  <!-- Part 2 -->
+  <rect x="652" y="142" width="572" height="246" rx="12" fill="{CARD}" stroke="{BLUE}" stroke-width="1.5"/>
+  <rect x="652" y="142" width="572" height="44" rx="12" fill="{BLUE}"/>
+  <rect x="652" y="172" width="572" height="14" fill="{BLUE}"/>
+  <text x="676" y="170" font-family="{FONT}" font-size="16" font-weight="700" fill="#FFFFFF">PHẦN 2 · DỮ LIỆU &amp; HUẤN LUYỆN (8K → 10K)</text>
+  <text x="1200" y="170" font-family="{MONO}" font-size="12" font-weight="700" fill="#BFDBFE" text-anchor="end">Slide 10 – 15</text>
+  <text x="676" y="216" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Slide 11:</tspan> Phân chia tập Train / Val / Test &amp; lộ trình 2 pha</text>
+  <text x="676" y="246" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Slide 12:</tspan> Biểu đồ Validation ExpRate (%) liên tục 8k → 10k</text>
+  <text x="676" y="276" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Slide 13:</tspan> Biểu đồ Train Loss, loss_rec &amp; loss_pos (8k → 10k)</text>
+  <text x="676" y="306" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Slide 14:</tspan> Thống kê ký tự lỗi nhiều nhất của 4 mô hình</text>
+  <text x="676" y="336" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Slide 15:</tspan> Lý do tăng cường 10k &amp; cấu trúc 1.145 mẫu bổ sung</text>
+
+  <!-- Part 3 -->
+  <rect x="56" y="408" width="572" height="246" rx="12" fill="{CARD}" stroke="{GREEN}" stroke-width="1.5"/>
+  <rect x="56" y="408" width="572" height="44" rx="12" fill="{GREEN}"/>
+  <rect x="56" y="438" width="572" height="14" fill="{GREEN}"/>
+  <text x="80" y="436" font-family="{FONT}" font-size="16" font-weight="700" fill="#FFFFFF">PHẦN 3 · KẾT QUẢ ĐÁNH GIÁ &amp; SO SÁNH</text>
+  <text x="604" y="436" font-family="{MONO}" font-size="12" font-weight="700" fill="#BBF7D0" text-anchor="end">Slide 16 – 20</text>
+  <text x="80" y="484" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Slide 17:</tspan> Biểu đồ ExpRate 4 mô hình trên CROHME 14/16/19</text>
+  <text x="80" y="516" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Slide 18:</tspan> Phân tích sâu hiệu năng CoMER (độ dài, TER, ngoặc)</text>
+  <text x="80" y="548" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Slide 19:</tspan> Phân tích sâu PosFormer, Ablation &amp; tập lồng MNE</text>
+  <text x="80" y="580" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Slide 20:</tspan> Bảng so sánh toàn diện cấu hình, thời lượng &amp; credit</text>
+
+  <!-- Part 4 -->
+  <rect x="652" y="408" width="572" height="246" rx="12" fill="{CARD}" stroke="{INK}" stroke-width="1.5"/>
+  <rect x="652" y="408" width="572" height="44" rx="12" fill="{INK}"/>
+  <rect x="652" y="438" width="572" height="14" fill="{INK}"/>
+  <text x="676" y="436" font-family="{FONT}" font-size="16" font-weight="700" fill="#FFFFFF">PHẦN 4 · KẾT LUẬN &amp; HƯỚNG PHÁT TRIỂN</text>
+  <text x="1200" y="436" font-family="{MONO}" font-size="12" font-weight="700" fill="#CBD5E1" text-anchor="end">Slide 21 – 22</text>
+  <text x="676" y="484" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Slide 21:</tspan> Giới thiệu phần tổng kết đề tài</text>
+  <text x="676" y="516" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Slide 22:</tspan> Kết luận chính &amp; 4 hướng phát triển tiếp theo:</text>
+  <text x="692" y="546" font-family="{FONT}" font-size="12.5" fill="{MUTED}">– Đánh giá AJS trực tiếp lúc validation cho PosFormer</text>
+  <text x="692" y="572" font-family="{FONT}" font-size="12.5" fill="{MUTED}">– Ràng buộc cú pháp cân bằng ngoặc &#123;&#125; khi beam search</text>
+  <text x="692" y="598" font-family="{FONT}" font-size="12.5" fill="{MUTED}">– Mở rộng huấn luyện với dữ liệu MathWriting</text>
+"""
+write_slide("02_table_of_contents.svg", slide_shell(2, TOTAL, "MỤC LỤC BÀI TRÌNH BÀY", "Cấu trúc 4 Phần của Báo cáo Thực nghiệm HMER", "Từ bài toán, kiến trúc mô hình, quy trình huấn luyện 8k → 10k đến đánh giá toàn diện và đề xuất", s02_toc_body))
+
+# ==============================================================================
+# SLIDE 03: SECTION 1 INTRO
+# ==============================================================================
+write_slide("03_sec1_intro.svg", section_divider(
+    3, "PHẦN 1", "Bài toán & Kiến trúc Mô hình",
+    "Đặt vấn đề nhận dạng biểu thức toán học viết tay 2D và phân tích chi tiết hai kiến trúc CoMER & PosFormer",
+    ACCENT, ACCENT_BG,
+    [
+        ("SLIDE 04", "Bài toán HMER & Dữ liệu CROHME", "Thách thức cấu trúc 2D, coverage và thống kê bộ CROHME."),
+        ("SLIDE 05", "Ví dụ thực tế CROHME 2014", "4 mẫu viết tay minh họa ca đúng và ca nhầm lẫn điển hình."),
+        ("SLIDE 06", "Kiến trúc CoMER & Fusion ARM", "DenseNet-B, Transformer Decoder và cơ chế coverage song song."),
+        ("SLIDE 07", "Kiến trúc PosFormer & Cổng IAC", "Nhánh Position Forest đa nhiệm và lọc ký hiệu cấu trúc."),
+        ("SLIDE 08", "Cơ sở Toán học cốt lõi", "Công thức Exclusive Cumsum, IAC, Loss 2 chiều & Multi-task."),
+        ("SLIDE 09", "Điểm mạnh & Điểm yếu", "Đối chiếu lý thuyết và thực nghiệm giữa CoMER và PosFormer."),
+    ]
+))
 
 # ==============================================================================
 # SLIDE 02: PROBLEM & CROHME DATASET
@@ -248,7 +370,7 @@ s02_body = rf"""
   <text x="255" y="627" font-family="{FONT}" font-size="13" fill="{MUTED}">ExpRate (%) — tỉ lệ khớp chính xác hoàn toàn chuỗi LaTeX; kèm các mức ≤1, ≤2, ≤3 lỗi (edit distance) và Token Error Rate (TER).</text>
   <text x="80" y="648" font-family="{FONT}" font-size="12.5" fill="{SOFT}">Checkpoint tốt nhất của cả hai mô hình được chọn trên CROHME 2014 (986 ảnh), sau đó kiểm thử độc lập trên CROHME 2016 và 2019.</text>
 """
-write_slide("02_problem_and_dataset.svg", slide_shell(2, TOTAL, "PHẦN 1 · BÀI TOÁN & DỮ LIỆU", "Bài toán HMER & Bộ dữ liệu CROHME", "Thách thức nhận dạng cấu trúc toán học 2D và phân bố tập dữ liệu thực nghiệm", s02_body))
+write_slide("04_problem_and_dataset.svg", slide_shell(4, TOTAL, "PHẦN 1 · BÀI TOÁN & DỮ LIỆU", "Bài toán HMER & Bộ dữ liệu CROHME", "Thách thức nhận dạng cấu trúc toán học 2D và phân bố tập dữ liệu thực nghiệm", s02_body))
 
 # ==============================================================================
 # SLIDE 03: REAL CROHME EXAMPLES
@@ -314,7 +436,7 @@ s03_body = f"""
   <text x="80" y="618" font-family="{FONT}" font-size="13.5" font-weight="700" fill="{ACCENT}">Phân tích theo độ dài chuỗi trên CoMER (CROHME 2014 / 2016 / 2019):</text>
   <text x="80" y="644" font-family="{FONT}" font-size="13" fill="{INK}">• ≤10 token: <tspan font-weight="700">72,75% / 74,82% / 77,26%</tspan>   |   11–20 token: <tspan font-weight="700">62,02% / 57,01% / 64,85%</tspan>   |   21–50 token: <tspan font-weight="700">49,27% / 48,58% / 40,64%</tspan>   |   &gt;50 token: <tspan font-weight="700" fill="{RED}">8,00% / 10,26% / 9,09%</tspan></text>
 """
-write_slide("03_crohme_examples.svg", slide_shell(3, TOTAL, "PHẦN 1 · VÍ DỤ THỰC TẾ CROHME", "Mẫu ảnh CROHME 2014 & Phân tích ca đúng / sai", "4 mẫu ảnh thực tế (nét đen trên nền trắng) minh họa từ biểu thức đơn giản đến cấu trúc lồng sâu", s03_body))
+write_slide("05_crohme_examples.svg", slide_shell(5, TOTAL, "PHẦN 1 · VÍ DỤ THỰC TẾ CROHME", "Mẫu ảnh CROHME 2014 & Phân tích ca đúng / sai", "4 mẫu ảnh thực tế (nét đen trên nền trắng) minh họa từ biểu thức đơn giản đến cấu trúc lồng sâu", s03_body))
 
 # ==============================================================================
 # SLIDE 04: CoMER ARCHITECTURE DIAGRAM (diagram-design/type-architecture.md)
@@ -459,7 +581,7 @@ s04_body = f"""
   <text x="100" y="586" font-family="{FONT}" font-size="12.5" fill="{MUTED}">• <tspan font-weight="700" fill="{INK}">Che vùng pad nghiêm ngặt:</tspan> đặt R = 0 tại vùng pad và tính thống kê BatchNorm chỉ trên ô ảnh thật, đảm bảo không rò rỉ thông tin padding.</text>
   <text x="100" y="610" font-family="{FONT}" font-size="12.5" fill="{MUTED}">• <tspan font-weight="700" fill="{INK}">Quy mô gọn:</tspan> Tổng <tspan font-weight="700" fill="{ACCENT}">6.375.937 tham số (6,38M)</tspan> · Giải mã với KV-cache giảm thời gian CPU từ 121s xuống 12,5s (~10×).</text>
 """
-write_slide("04_arch_comer_diagram.svg", slide_shell(4, TOTAL, "PHẦN 1 · KIẾN TRÚC COMER", "Sơ đồ Kiến trúc Chi tiết CoMER & Luồng ARM", "Từ ảnh xám [B,1,H,W] qua DenseNet-B, Transformer Decoder 3 lớp và chi tiết luồng Fusion ARM", s04_body, ARROW_DEFS))
+write_slide("06_arch_comer_diagram.svg", slide_shell(6, TOTAL, "PHẦN 1 · KIẾN TRÚC COMER", "Sơ đồ Kiến trúc Chi tiết CoMER & Luồng ARM", "Từ ảnh xám [B,1,H,W] qua DenseNet-B, Transformer Decoder 3 lớp và chi tiết luồng Fusion ARM", s04_body, ARROW_DEFS))
 
 # ==============================================================================
 # SLIDE 05: PosFormer ARCHITECTURE DIAGRAM (diagram-design/type-architecture.md)
@@ -599,7 +721,7 @@ s05_body = f"""
   <text x="80" y="616" font-family="{FONT}" font-size="12.5" fill="{MUTED}">• <tspan font-weight="700" fill="{INK}">Tại sao cần IAC?</tspan> Các ký hiệu cấu trúc (^ _ &#123; &#125; \limits) không có nét mực trên ảnh. Nếu cộng dồn vào coverage như CoMER, bản đồ phủ bị nhiễu;</text>
   <text x="80" y="638" font-family="{FONT}" font-size="12.5" fill="{MUTED}">  IAC nhân với mặt nạ I_Ω(y)=0 trước khi cumsum, giữ coverage sạch sẽ mà <tspan font-weight="700" fill="{GREEN}">không phát sinh thêm tham số</tspan>.</text>
 """
-write_slide("05_arch_posformer_diagram.svg", slide_shell(5, TOTAL, "PHẦN 1 · KIẾN TRÚC POSFORMER", "Sơ đồ Kiến trúc Chi tiết PosFormer & Cổng IAC", "Hai nhánh song song (Recognition + Position Forest) khi huấn luyện và cơ chế lọc structure symbols IAC", s05_body, ARROW_DEFS))
+write_slide("07_arch_posformer_diagram.svg", slide_shell(7, TOTAL, "PHẦN 1 · KIẾN TRÚC POSFORMER", "Sơ đồ Kiến trúc Chi tiết PosFormer & Cổng IAC", "Hai nhánh song song (Recognition + Position Forest) khi huấn luyện và cơ chế lọc structure symbols IAC", s05_body, ARROW_DEFS))
 
 # ==============================================================================
 # SLIDE 06: MATHEMATICAL FORMULATIONS (native-formula.md)
@@ -643,7 +765,7 @@ s06_body = f"""
   <text x="676" y="606" font-family="{FONT}" font-size="12" fill="{MUTED}">Thực nghiệm dùng λ₁ = 1,0 và λ₂ = 1,0; L_pos = CE(level) + CE(rel_pos).</text>
   <text x="676" y="628" font-family="{FONT}" font-size="12" fill="{MUTED}">• Khi xuất bản suy luận: gỡ bỏ 2 head phụ trợ (13K params), giữ nguyên tốc độ.</text>
 """
-write_slide("06_arch_math.svg", slide_shell(6, TOTAL, "PHẦN 1 · CƠ SỞ TOÁN HỌC", "Công thức Toán học cốt lõi của CoMER & PosFormer", "Chuẩn hóa toàn bộ các biểu thức Coverage, tinh chỉnh năng lượng Attention, IAC và Multi-task Loss", s06_body))
+write_slide("08_arch_math.svg", slide_shell(8, TOTAL, "PHẦN 1 · CƠ SỞ TOÁN HỌC", "Công thức Toán học cốt lõi của CoMER & PosFormer", "Chuẩn hóa toàn bộ các biểu thức Coverage, tinh chỉnh năng lượng Attention, IAC và Multi-task Loss", s06_body))
 
 # ==============================================================================
 # SLIDE 07: STRENGTHS & WEAKNESSES
@@ -697,7 +819,23 @@ s07_body = f"""
   <text x="694" y="572" font-family="{FONT}" font-size="13" fill="{INK}">• <tspan font-weight="700">Chưa chạy detailed_evaluate:</tspan> Chưa đo riêng TER, lỗi ngoặc &#123;&#125;</text>
   <text x="704" y="592" font-family="{FONT}" font-size="13" fill="{INK}">và thời gian test thực tế của KV-cache trên bộ test 2014/16/19.</text>
 """
-write_slide("07_strengths_weaknesses.svg", slide_shell(7, TOTAL, "PHẦN 1 · ĐIỂM MẠNH & ĐIỂM YẾU", "Phân tích Điểm mạnh & Điểm yếu hai mô hình", "Đối chiếu ưu thế thiết kế lý thuyết và các hạn chế phát sinh trong quá trình huấn luyện thực tế", s07_body))
+write_slide("09_strengths_weaknesses.svg", slide_shell(9, TOTAL, "PHẦN 1 · ĐIỂM MẠNH & ĐIỂM YẾU", "Phân tích Điểm mạnh & Điểm yếu hai mô hình", "Đối chiếu ưu thế thiết kế lý thuyết và các hạn chế phát sinh trong quá trình huấn luyện thực tế", s07_body))
+
+# ==============================================================================
+# SLIDE 10: SECTION 2 INTRO
+# ==============================================================================
+write_slide("10_sec2_intro.svg", section_divider(
+    10, "PHẦN 2", "Dữ liệu & Quá trình Huấn luyện (8k → 10k)",
+    "Phân chia tập Train/Val/Test, diễn biến hội tụ theo epoch, thống kê lỗi token và tăng cường dữ liệu 10k",
+    BLUE, BLUE_BG,
+    [
+        ("SLIDE 11", "Phân chia Dataset & Lộ trình Train", "Train 8.834 / Val 986 / Test 2.346, Vocab 113 & quy trình 2 pha."),
+        ("SLIDE 12", "Biểu đồ Val ExpRate (8k → 10k)", "Đường cong hội tụ liên tục và các mốc giảm Learning Rate."),
+        ("SLIDE 13", "Biểu đồ Loss, Loss_rec & Loss_pos", "Tách riêng 3 thành phần loss liền mạch từ pha 8k sang 10k."),
+        ("SLIDE 14", "Thống kê Ký tự Lỗi nhiều nhất", "Phân tích lỗi ở mức token trên 3.332 ảnh của 4 mô hình."),
+        ("SLIDE 15", "Tăng cường Dữ liệu 10k", "Lý do từ thống kê lỗi & cấu trúc 1.145 mẫu bổ sung."),
+    ]
+))
 
 # ==============================================================================
 # SLIDE 08: PART 2 - DATASET SPLIT & TRAINING PIPELINE (8K -> 10K)
@@ -792,7 +930,7 @@ s08_split_body = f"""
   <text x="952" y="604" font-family="{FONT}" font-size="11.5" fill="{MUTED}">định dạng 1.145 mẫu bổ sung</text>
   <text x="952" y="622" font-family="{FONT}" font-size="11.5" fill="{MUTED}">và phân bố 24 TARGET_TOKENS.</text>
 """
-write_slide("08_train_split_and_pipeline.svg", slide_shell(8, TOTAL, "PHẦN 2 · HUẤN LUYỆN (1/5)", "Phân chia Dataset & Quy trình Huấn luyện (8k → 10k)", "Cách chia tập Train / Val / Test cố định trước khi huấn luyện và lộ trình chuyển tiếp từ 8k sang 10k mẫu", s08_split_body))
+write_slide("11_train_split_and_pipeline.svg", slide_shell(11, TOTAL, "PHẦN 2 · HUẤN LUYỆN (1/5)", "Phân chia Dataset & Quy trình Huấn luyện (8k → 10k)", "Cách chia tập Train / Val / Test cố định trước khi huấn luyện và lộ trình chuyển tiếp từ 8k sang 10k mẫu", s08_split_body))
 
 # ==============================================================================
 # SLIDE 08: LINE CHART 1 - VAL EXPRATE BY EPOCH (EXTENDED 8K -> 10K)
@@ -892,7 +1030,7 @@ s08_body = f"""
   <text x="672" y="635" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{BLUE}">PosFormer 8k → 10k (ep 1–240 → 241–265):</text>
   <text x="672" y="654" font-family="{FONT}" font-size="12" fill="{INK}">Val greedy đạt 59,43% (8k) và 58,62% (10k FT); Test AJS đạt kỷ lục 64,47% (2019).</text>
 """
-write_slide("09_chart_val_exprate.svg", slide_shell(9, TOTAL, "PHẦN 2 · HUẤN LUYỆN (2/5)", "Biểu đồ Validation ExpRate (%) theo Epoch (8k → 10k)", "Chuỗi kéo dài liên tục từ giai đoạn huấn luyện 8k sang fine-tune 10k mẫu trên CROHME 2014", s08_body))
+write_slide("12_chart_val_exprate.svg", slide_shell(12, TOTAL, "PHẦN 2 · HUẤN LUYỆN (2/5)", "Biểu đồ Validation ExpRate (%) theo Epoch (8k → 10k)", "Chuỗi kéo dài liên tục từ giai đoạn huấn luyện 8k sang fine-tune 10k mẫu trên CROHME 2014", s08_body))
 
 # ==============================================================================
 # SLIDE 09: LINE CHART 2 - TRAIN LOSS, LOSS_REC, LOSS_POS (EXTENDED 8K -> 10K)
@@ -1009,7 +1147,22 @@ s09_body = f"""
   <text x="672" y="635" font-family="{FONT}" font-size="12.5" font-weight="700" fill="{ACCENT}">Vai trò sống còn của clip_grad=1.0 trên loss_rec &amp; loss_pos:</text>
   <text x="672" y="654" font-family="{FONT}" font-size="12" fill="{INK}">Giữ clip=1.0 giúp cả hai nhánh giảm sâu (rec: 0,023; pos: 0,031) thay vì kẹt ở 5,89.</text>
 """
-write_slide("10_chart_train_loss.svg", slide_shell(10, TOTAL, "PHẦN 2 · HUẤN LUYỆN (3/5)", "Biểu đồ Train Loss, Loss_rec & Loss_pos theo Epoch (8k → 10k)", "Chuỗi kéo dài 8k → 10k mẫu tách riêng 3 thành phần: tổng loss, nhánh nhận dạng (loss_rec) và nhánh vị trí (loss_pos)", s09_body))
+write_slide("13_chart_train_loss.svg", slide_shell(13, TOTAL, "PHẦN 2 · HUẤN LUYỆN (3/5)", "Biểu đồ Train Loss, Loss_rec & Loss_pos theo Epoch (8k → 10k)", "Chuỗi kéo dài 8k → 10k mẫu tách riêng 3 thành phần: tổng loss, nhánh nhận dạng (loss_rec) và nhánh vị trí (loss_pos)", s09_body))
+
+# ==============================================================================
+# SLIDE 16: SECTION 3 INTRO
+# ==============================================================================
+write_slide("16_sec3_intro.svg", section_divider(
+    16, "PHẦN 3", "Kết quả Đánh giá & So sánh 4 Mô hình",
+    "Đối chiếu định lượng CoMER (8k/10k) và PosFormer v3 (8k/10k) trên CROHME 2014 / 2016 / 2019",
+    GREEN, GREEN_BG,
+    [
+        ("SLIDE 17", "Biểu đồ ExpRate CROHME 14/16/19", "So sánh trực quan 4 mô hình với kết quả Paper gốc."),
+        ("SLIDE 18", "Phân tích sâu CoMER", "Hiệu năng theo độ dài chuỗi, TER, lỗi ngoặc và tốc độ."),
+        ("SLIDE 19", "Phân tích sâu PosFormer", "Chỉ số chi tiết, Ablation (+PF/+IAC) & tập lồng sâu MNE."),
+        ("SLIDE 20", "So sánh Toàn diện 4 Mô hình", "Tổng hợp cấu hình, thời lượng, credit Modal A100 & ExpRate."),
+    ]
+))
 
 # ==============================================================================
 # SLIDE 10: BAR CHART - CROHME RESULTS
@@ -1082,7 +1235,7 @@ s10_body = f"""
   <text x="906" y="616" font-family="{FONT}" font-size="11.5" fill="{INK}">PosFormer 8k &amp; 10k đều vượt CoMER trên</text>
   <text x="906" y="632" font-family="{FONT}" font-size="11.5" fill="{INK}">trung bình 3 tập (61,05% &amp; 61,55% vs 60,74%).</text>
 """
-write_slide("13_chart_results_bar.svg", slide_shell(13, TOTAL, "PHẦN 3 · KẾT QUẢ (1/4)", "Kết quả Thực nghiệm trên CROHME 2014 / 2016 / 2019", "Đối chiếu ExpRate (%) của cả 4 mô hình (CoMER 8k/10k &amp; PosFormer 8k/10k, Beam=10) với Paper gốc", s10_body))
+write_slide("17_chart_results_bar.svg", slide_shell(17, TOTAL, "PHẦN 3 · KẾT QUẢ (1/4)", "Kết quả Thực nghiệm trên CROHME 2014 / 2016 / 2019", "Đối chiếu ExpRate (%) của cả 4 mô hình (CoMER 8k/10k &amp; PosFormer 8k/10k, Beam=10) với Paper gốc", s10_body))
 
 # ==============================================================================
 # SLIDE 11: CoMER DEEP RESULTS (metrics.json)
@@ -1161,7 +1314,7 @@ s11_body = f"""
   <text x="80" y="626" font-family="{FONT}" font-size="13" fill="{MUTED}">• Tốc độ suy luận toàn tập ~100–112 giây/tập trên 1 GPU T4 (~0,1s/ảnh) nhờ KV-cache; trên CPU demo đạt 0,3–0,8s/ảnh.</text>
   <text x="80" y="648" font-family="{FONT}" font-size="13" fill="{ACCENT}">• Điểm nghẽn lớn nhất nằm ở biểu thức dài &gt;50 token (8–10%) và 3% lỗi mất cân bằng ngoặc &#123;&#125;.</text>
 """
-write_slide("14_results_comer_deep.svg", slide_shell(14, TOTAL, "PHẦN 3 · KẾT QUẢ (2/4)", "Phân tích Chi tiết Hiệu năng CoMER (metrics.json)", "Đánh giá theo độ dài biểu thức, Token Error Rate (TER), lỗi cú pháp ngoặc và thời gian suy luận", s11_body))
+write_slide("18_results_comer_deep.svg", slide_shell(18, TOTAL, "PHẦN 3 · KẾT QUẢ (2/4)", "Phân tích Chi tiết Hiệu năng CoMER (metrics.json)", "Đánh giá theo độ dài biểu thức, Token Error Rate (TER), lỗi cú pháp ngoặc và thời gian suy luận", s11_body))
 
 # ==============================================================================
 # SLIDE 12: PosFormer DEEP RESULTS + ABLATION + MNE (detailed_results.json)
@@ -1292,7 +1445,7 @@ s12_body = f"""
   <text x="218" y="622" font-family="{FONT}" font-size="12.5" fill="{MUTED}">PosFormer có trần hiệu năng rất cao trên cấu trúc lồng sâu (N3 +10,04%), thực nghiệm 120 ep đã bắt kịp ở TER 2019 (8,18%) và ≤1 lỗi (78,57%).</text>
   <text x="80" y="644" font-family="{FONT}" font-size="12" fill="{SOFT}">Khoảng cách ở chuỗi 21–50 token (38–40% vs 41–49% của CoMER) phản ánh rõ việc PosFormer mới giảm LR 1 lần và chưa có pha tinh chỉnh ở LR nhỏ.</text>
 """
-write_slide("15_results_posformer_deep.svg", slide_shell(15, TOTAL, "PHẦN 3 · KẾT QUẢ (3/4)", "Số liệu Chi tiết PosFormer, Ablation & Tập MNE", "Phân tích theo độ dài, TER, lỗi ngoặc, thời gian eval (detailed_results.json) và đối chiếu lý thuyết", s12_body))
+write_slide("19_results_posformer_deep.svg", slide_shell(19, TOTAL, "PHẦN 3 · KẾT QUẢ (3/4)", "Số liệu Chi tiết PosFormer, Ablation & Tập MNE", "Phân tích theo độ dài, TER, lỗi ngoặc, thời gian eval (detailed_results.json) và đối chiếu lý thuyết", s12_body))
 
 # ==============================================================================
 # SLIDE 13: TOKEN ERROR STATISTICS (4 MODELS: 8K vs 10K)
@@ -1390,7 +1543,7 @@ s13_err_body = f"""
   <text x="670" y="620" font-family="{FONT}" font-size="12" fill="{INK}">• <tspan font-family="{MONO}" font-weight="700">&#92;ldots → &#92;cdots</tspan> (50–55 lần), <tspan font-family="{MONO}" font-weight="700">X ↔ x</tspan> (46–51 lần), <tspan font-family="{MONO}" font-weight="700">C ↔ c</tspan> (32–46 lần),</text>
   <text x="680" y="638" font-family="{FONT}" font-size="12" fill="{INK}"><tspan font-family="{MONO}" font-weight="700">n → m</tspan> (26–29 lần) và <tspan font-family="{MONO}" font-weight="700">&#123; &#125;</tspan> mất cân bằng khi biểu thức dài.</text>
 """
-write_slide("11_error_token_stats.svg", slide_shell(11, TOTAL, "PHẦN 2 · HUẤN LUYỆN (4/5)", "Thống kê Ký tự Gặp Lỗi Nhiều Nhất (4 Mô hình)", "Phân tích lỗi ở mức token (Levenshtein alignment) trên toàn bộ 3.332 mẫu CROHME 2014 + 2016 + 2019", s13_err_body))
+write_slide("14_error_token_stats.svg", slide_shell(14, TOTAL, "PHẦN 2 · HUẤN LUYỆN (4/5)", "Thống kê Ký tự Gặp Lỗi Nhiều Nhất (4 Mô hình)", "Phân tích lỗi ở mức token (Levenshtein alignment) trên toàn bộ 3.332 mẫu CROHME 2014 + 2016 + 2019", s13_err_body))
 
 # ==============================================================================
 # SLIDE 14: WHY AUGMENT 8K -> 10K & EXTRA DATASET STRUCTURE
@@ -1463,7 +1616,7 @@ s14_extra_body = f"""
   <text x="78" y="625" font-family="{FONT}" font-size="12" fill="{INK}">• Chỉ cần bổ sung <tspan font-weight="700">1.145 mẫu (+13%)</tspan> đúng vào các token có tỉ lệ lỗi cao, tổng số lỗi token đã giảm mạnh (<tspan font-weight="700">CoMER −606 lỗi</tspan>, <tspan font-weight="700">PosFormer −181 lỗi</tspan>).</text>
   <text x="78" y="646" font-family="{FONT}" font-size="12" fill="{INK}">• Kết hợp <tspan font-family="{MONO}" font-weight="700">extra_repeat=1</tspan> giúp PosFormer 10k đạt đỉnh <tspan font-weight="700">61,55% TB</tspan> (CROHME 2019: <tspan font-weight="700">64,47%</tspan>) mà chỉ tốn thêm ~1,17 giờ (~$2,92) trên A100.</text>
 """
-write_slide("12_extra_data_10k.svg", slide_shell(12, TOTAL, "PHẦN 2 · HUẤN LUYỆN (5/5)", "Lý do Tăng cường 10k Mẫu & Cấu trúc Dữ liệu Bổ sung", "Quy trình tuyển chọn 1.145 mẫu theo 24 TARGET_TOKENS từ thống kê lỗi pha 8k", s14_extra_body))
+write_slide("15_extra_data_10k.svg", slide_shell(15, TOTAL, "PHẦN 2 · HUẤN LUYỆN (5/5)", "Lý do Tăng cường 10k Mẫu & Cấu trúc Dữ liệu Bổ sung", "Quy trình tuyển chọn 1.145 mẫu theo 24 TARGET_TOKENS từ thống kê lỗi pha 8k", s14_extra_body))
 
 # ==============================================================================
 # SLIDE 15: COMPREHENSIVE COMPARISON (4 MODELS)
@@ -1521,7 +1674,22 @@ s13_body = f"""
   <text x="866" y="620" font-family="{FONT}" font-size="12" fill="{INK}">59,84%, 2016 đạt 60,33% và 2019 vọt lên</text>
   <text x="866" y="638" font-family="{FONT}" font-size="12" fill="{INK}">64,47% (tiệm cận 64,97% paper gốc).</text>
 """
-write_slide("16_comprehensive_comparison.svg", slide_shell(16, TOTAL, "PHẦN 3 · KẾT QUẢ (4/4)", "Đối chiếu Cấu hình, Thời lượng, Credit & Kết quả", "Tổng hợp 4 phiên bản: CoMER (8k/10k) và PosFormer v3 (8k/10k) trên CROHME 2014 / 2016 / 2019", s13_body))
+write_slide("20_comprehensive_comparison.svg", slide_shell(20, TOTAL, "PHẦN 3 · KẾT QUẢ (4/4)", "Đối chiếu Cấu hình, Thời lượng, Credit & Kết quả", "Tổng hợp 4 phiên bản: CoMER (8k/10k) và PosFormer v3 (8k/10k) trên CROHME 2014 / 2016 / 2019", s13_body))
+
+# ==============================================================================
+# SLIDE 21: SECTION 4 INTRO
+# ==============================================================================
+write_slide("21_sec4_intro.svg", section_divider(
+    21, "PHẦN 4", "Kết luận & Hướng Phát triển",
+    "Tổng kết những đóng góp chính của đề tài và lộ trình cải tiến cho nghiên cứu tiếp theo",
+    INK, CARD_ALT,
+    [
+        ("TRỌNG TÂM 1", "Đồng bộ PosFormer v3", "AJS 2 chiều + 113 vocab + 240 ep giúp đạt 61,05% TB."),
+        ("TRỌNG TÂM 2", "Hiệu quả tăng cường 10k", "1.145 mẫu mục tiêu giúp PosFormer 10k đạt đỉnh 61,55% TB."),
+        ("HƯỚNG MỞ 1", "AJS Validation & Ràng buộc", "Chọn best.pt bằng AJS và cân bằng ngoặc {} khi decode."),
+        ("HƯỚNG MỞ 2", "Mở rộng MathWriting", "Train từ đầu 10k+ và chuẩn hóa thêm ký hiệu hiếm."),
+    ]
+))
 
 # ==============================================================================
 # SLIDE 16: CONCLUSION & RECOMMENDATIONS
@@ -1567,6 +1735,6 @@ s14_body = f"""
   <text x="676" y="594" font-family="{FONT}" font-size="13" fill="{INK}">• Thử nghiệm train PosFormer từ đầu trên 10k (240 ep) và mở rộng</text>
   <text x="686" y="614" font-family="{FONT}" font-size="13" fill="{INK}">thêm dữ liệu MathWriting chuẩn hóa ký hiệu độ / chỉ số.</text>
 """
-write_slide("17_conclusion_recommendations.svg", slide_shell(17, TOTAL, "PHẦN 4 · KẾT LUẬN & ĐỀ XUẤT", "Tổng kết Thực nghiệm 4 Mô hình & Hướng Cải tiến", "PosFormer 10k dẫn đầu (61,55% TB) — lộ trình tối ưu hóa tiếp theo cho HMER", s14_body))
+write_slide("22_conclusion_recommendations.svg", slide_shell(22, TOTAL, "PHẦN 4 · KẾT LUẬN & ĐỀ XUẤT", "Tổng kết Thực nghiệm 4 Mô hình & Hướng Cải tiến", "PosFormer 10k dẫn đầu (61,55% TB) — lộ trình tối ưu hóa tiếp theo cho HMER", s14_body))
 
-print("Generated 17 SVG slides successfully!")
+print("Generated 22 SVG slides successfully!")
