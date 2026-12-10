@@ -26,8 +26,9 @@ from src.inference import Prediction, Recognizer, preprocess
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_COMER_8K_CKPT = ROOT / "outputs" / "best" / "e4_fusion_ep121_exprate61.46.pt"
 DEFAULT_COMER_10K_CKPT = ROOT / "outputs" / "comer_finetune" / "best.pt"
-DEFAULT_PF_8K_DIR = ROOT / "outputs" / "posformer_v2"
-DEFAULT_PF_10K_DIR = ROOT / "outputs" / "posformer_finetune"
+DEFAULT_PF_8K_DIR = ROOT / "outputs" / "posformer_v3_8k"
+DEFAULT_PF_10K_DIR = ROOT / "outputs" / "posformer_v3_10k_ft"
+DEFAULT_PF_M1_MW4K_CKPT = ROOT / "outputs" / "PosFormer_m1_mw4k" / "best.pt"
 EXAMPLES = sorted((ROOT / "app" / "examples").glob("*.png"))
 
 
@@ -253,7 +254,7 @@ def build_ui(recognizers: dict[str, Recognizer | PosFormerRecognizer]) -> gr.Blo
         prob_state = gr.State(value=None)
         gr.Markdown(
             "# Nhận dạng công thức toán viết tay (HMER)\n"
-            "Chọn một trong 4 mô hình (**CoMER 8k**, **CoMER 10k**, **PosFormer 8k**, **PosFormer 10k**), "
+            "Chọn một trong 5 mô hình (**PosFormer m1_mw4k**, **PosFormer 10k**, **PosFormer 8k**, **CoMER 10k**, **CoMER 8k**), "
             "viết công thức trực tiếp lên bảng hoặc tải ảnh lên — biểu thức toán học tương ứng và ma trận xác suất token sẽ hiển thị ngay bên cạnh / bên dưới."
         )
         with gr.Row():
@@ -338,6 +339,7 @@ def main() -> None:
     ap.add_argument("--comer-10k-ckpt", default=str(DEFAULT_COMER_10K_CKPT))
     ap.add_argument("--posformer-8k-dir", default=str(DEFAULT_PF_8K_DIR))
     ap.add_argument("--posformer-10k-dir", default=str(DEFAULT_PF_10K_DIR))
+    ap.add_argument("--posformer-m1-mw4k-ckpt", default=str(DEFAULT_PF_M1_MW4K_CKPT))
     ap.add_argument("--device", default=None, help="cpu / cuda (mặc định: tự chọn)")
     ap.add_argument("--beam-size", type=int, default=None, help="mặc định: 10")
     ap.add_argument("--host", default="127.0.0.1")
@@ -349,13 +351,20 @@ def main() -> None:
     warm_img = np.zeros((40, 40), dtype=np.uint8) + 255 - np.eye(40, dtype=np.uint8) * 255
     recognizers: dict[str, Recognizer | PosFormerRecognizer] = {}
 
-    for label, ckpt in [("CoMER 8k", args.comer_8k_ckpt), ("CoMER 10k", args.comer_10k_ckpt)]:
+    for label, ckpt in [
+        ("PosFormer m1_mw4k (69,5% TB)", args.posformer_m1_mw4k_ckpt),
+        ("CoMER 8k (60,7% TB)", args.comer_8k_ckpt),
+        ("CoMER 10k (60,6% TB)", args.comer_10k_ckpt),
+    ]:
         if Path(ckpt).exists():
             rec = Recognizer(ckpt, device=args.device, beam_size=args.beam_size)
             rec(warm_img)
             recognizers[label] = rec
 
-    for label, pdir in [("PosFormer 8k", args.posformer_8k_dir), ("PosFormer 10k", args.posformer_10k_dir)]:
+    for label, pdir in [
+        ("PosFormer 8k (61,1% TB)", args.posformer_8k_dir),
+        ("PosFormer 10k (61,6% TB)", args.posformer_10k_dir),
+    ]:
         if (Path(pdir) / "posformer_best.pt").exists():
             rec = PosFormerRecognizer(pdir, device=args.device, beam_size=args.beam_size)
             rec(warm_img)

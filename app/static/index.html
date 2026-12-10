@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HMER — Nhận dạng Công thức Toán Viết tay (CoMER &amp; PosFormer)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --card-alt: #f1f5f9;
+      --ink: #0f172a;
+      --muted: #475569;
+      --soft: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #bf4520;
+      --accent-bg: #fef2ee;
+      --blue: #2e5aa8;
+      --blue-bg: #eff6ff;
+      --green: #15803d;
+      --green-bg: #f0fdf4;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .topbar {
+      background: linear-gradient(90deg, #0f172a 0%, #1e3a5f 60%, #7c2d12 100%);
+      color: #fff;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .topbar h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+    .topbar p { margin: 2px 0 0; font-size: 13px; color: #cbd5e1; }
+    .status-pill {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 18px 20px 40px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+    /* Model selector */
+    .model-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .model-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .model-opt {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: var(--card);
+      text-align: left;
+    }
+    .model-opt:hover { border-color: var(--blue); background: var(--blue-bg); }
+    .model-opt.active {
+      border-color: var(--blue);
+      background: var(--blue-bg);
+      box-shadow: 0 0 0 2px rgba(46, 90, 168, 0.16);
+    }
+    .model-opt .m-title { font-weight: 700; font-size: 13.5px; color: var(--ink); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .model-opt .m-badge { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--green-bg); color: var(--green); white-space: nowrap; }
+    .model-opt .m-detail { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+
+    .options-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 4px;
+    }
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+    .kbd-hint {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    kbd {
+      background: var(--card-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Main 2-column grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1.5px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2.5px solid transparent;
+      margin-bottom: -1.5px;
+      transition: all 0.15s;
+    }
+    .tab-btn.active { color: var(--blue); border-bottom-color: var(--blue); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Dropzone & image canvas */
+    .dropzone {
+      border: 2px dashed var(--border-strong);
+      border-radius: 10px;
+      background: var(--card-alt);
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .dropzone.dragover { border-color: var(--blue); background: var(--blue-bg); }
+    .dropzone-placeholder {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+    }
+    .dropzone-placeholder .icon { font-size: 36px; margin-bottom: 8px; }
+    .dropzone-placeholder strong { color: var(--ink); }
+    .editor-wrap {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px;
+    }
+    .editor-wrap.has-img { display: flex; }
+    .canvas-stage {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      user-select: none;
+      touch-action: none;
+    }
+    #imgCanvas {
+      display: block;
+      max-width: 100%;
+      max-height: 320px;
+      border-radius: 6px;
+      background: #fff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+      cursor: crosshair;
+    }
+    .crop-hint {
+      font-size: 11.5px;
+      color: var(--soft);
+      margin-top: 6px;
+    }
+
+    /* Draw canvas */
+    #drawCanvas {
+      width: 100%;
+      height: 300px;
+      background: #ffffff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      cursor: crosshair;
+      touch-action: none;
+      display: block;
+    }
+
+    /* Buttons */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      align-items: center;
+    }
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.12s;
+    }
+    .btn:hover { background: var(--card-alt); border-color: #94a3b8; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      padding: 10px 18px;
+      font-size: 14px;
+      width: 100%;
+      justify-content: center;
+      margin-top: 12px;
+    }
+    .btn-primary:hover { background: #a03819; border-color: #a03819; }
+    .btn-blue { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn-blue:hover { background: #234787; }
+    .btn-danger { color: var(--red); border-color: #fecaca; background: var(--red-bg); }
+    .btn-danger:hover { background: #fee2e2; }
+
+    /* Examples strip */
+    .examples-wrap { margin-top: 12px; }
+    .examples-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .ex-thumb {
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      padding: 4px 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+      height: 52px;
+      display: flex;
+      align-items: center;
+    }
+    .ex-thumb:hover { border-color: var(--blue); transform: translateY(-1px); }
+    .ex-thumb img { max-height: 42px; max-width: 120px; object-fit: contain; display: block; }
+
+    /* Output panel */
+    .math-display {
+      min-height: 118px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fcfdff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 14px;
+      overflow-x: auto;
+      font-size: 1.35rem;
+      text-align: center;
+    }
+    .math-display.empty { color: var(--soft); font-size: 14px; }
+    .latex-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .latex-box {
+      flex: 1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: var(--card-alt);
+      color: var(--ink);
+      width: 100%;
+    }
+    .meta-box {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+      background: var(--card-alt);
+      border-radius: 8px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+    }
+    details.preproc {
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      background: var(--card);
+    }
+    details.preproc summary { cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    details.preproc img {
+      margin-top: 8px;
+      max-width: 100%;
+      max-height: 140px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #000;
+    }
+
+    /* Bottom probability analytics */
+    .analytics-card { margin-top: 16px; }
+    .heatmap-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      padding: 8px;
+    }
+    .hm-table {
+      border-collapse: collapse;
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .hm-table th, .hm-table td {
+      border: 1px solid #f1f5f9;
+      padding: 3px 6px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .hm-table th.y-lbl {
+      text-align: right;
+      background: #f8fafc;
+      font-weight: 700;
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      padding-right: 8px;
+    }
+    .hm-table th.x-lbl {
+      background: #f8fafc;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hm-table th.x-lbl.sel { background: var(--blue-bg); color: var(--blue); }
+    .hm-cell { cursor: pointer; min-width: 34px; transition: outline 0.1s; }
+    .hm-cell:hover { outline: 2px solid var(--accent); z-index: 1; position: relative; }
+
+    .step-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+    @media (max-width: 980px) { .step-grid { grid-template-columns: 1fr; } }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 78px 1fr 52px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .bar-track {
+      height: 18px;
+      background: var(--card-alt);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--blue);
+      border-radius: 4px;
+      transition: width 0.18s ease;
+    }
+    .bar-fill.chosen { background: var(--accent); }
+
+    .data-table-wrap {
+      max-height: 290px;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .data-table th {
+      position: sticky;
+      top: 0;
+      background: #0f172a;
+      color: #fff;
+      padding: 7px 8px;
+      text-align: left;
+      font-size: 11.5px;
+    }
+    .data-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .data-table tr { cursor: pointer; }
+    .data-table tr:hover { background: var(--blue-bg); }
+    .data-table tr.active-row { background: var(--accent-bg); font-weight: 700; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .spinner {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      border: 2.5px solid rgba(255,255,255,0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Nhận dạng Công thức Toán học Viết tay (HMER)</h1>
+      <p>Giao diện HTML + FastAPI · Hỗ trợ dán ảnh trực tiếp bằng Ctrl+V, kéo-thả, cắt/xoay ảnh và vẽ tay Canvas</p>
+    </div>
+    <div class="status-pill" id="statusPill">Đang tải danh sách mô hình...</div>
+  </header>
+
+  <main class="container">
+    <!-- Model Selection -->
+    <section class="card model-bar">
+      <div class="section-label">1. Chọn mô hình nhận dạng</div>
+      <div class="model-grid" id="modelGrid"></div>
+      <div class="options-row">
+        <label class="check-label">
+          <input type="checkbox" id="removeGridChk" />
+          Khử vạch kẻ ô li / vở kẻ ngang (dành cho ảnh chụp vở viết tay)
+        </label>
+        <div class="kbd-hint">
+          Mẹo nhanh: Chụp ảnh màn hình (<kbd>Win+Shift+S</kbd>) rồi bấm <kbd>Ctrl+V</kbd> ở bất kỳ đâu trên trang!
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 2-column workspace -->
+    <div class="main-grid">
+      <!-- Left: Input -->
+      <section class="card">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="image">🖼️ Tải ảnh / Dán Ctrl+V &amp; Cắt ảnh</button>
+          <button class="tab-btn" data-tab="draw">✏️ Vẽ lên bảng (Board)</button>
+        </div>
+
+        <!-- Tab 1: Image Upload / Paste / Crop / Rotate -->
+        <div class="tab-panel active" id="tab-image">
+          <input type="file" id="fileInput" accept="image/*" hidden />
+          <div class="dropzone" id="dropzone">
+            <div class="dropzone-placeholder" id="dropPlaceholder">
+              <div class="icon">📋</div>
+              <div><strong>Nhấn <kbd>Ctrl+V</kbd> để dán ảnh từ Clipboard</strong></div>
+              <div style="margin-top:6px;">hoặc kéo thả ảnh vào khung này, hoặc bấm nút bên dưới để chọn file</div>
+              <div style="margin-top:12px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+                <button class="btn btn-blue" id="btnPickFile" type="button">📁 Chọn ảnh từ máy</button>
+                <button class="btn" id="btnPasteClip" type="button">📋 Dán từ Clipboard</button>
+              </div>
+            </div>
+            <div class="editor-wrap" id="editorWrap">
+              <div class="canvas-stage">
+                <canvas id="imgCanvas"></canvas>
+              </div>
+              <div class="crop-hint">Kéo chuột trực tiếp trên ảnh để khoanh vùng cắt (Crop), rồi bấm <strong>Áp dụng cắt</strong>.</div>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <button class="btn" id="btnPickFile2" type="button">📁 Đổi ảnh</button>
+            <button class="btn" id="btnPasteClip2" type="button">📋 Dán Ctrl+V</button>
+            <button class="btn btn-blue" id="btnApplyCrop" type="button" disabled>✂️ Áp dụng cắt</button>
+            <button class="btn" id="btnResetImg" type="button" disabled>↩️ Ảnh gốc</button>
+            <button class="btn" id="btnRotL" type="button" disabled>⟲ Xoay trái</button>
+            <button class="btn" id="btnRotR" type="button" disabled>⟳ Xoay phải</button>
+            <button class="btn" id="btnFlipH" type="button" disabled>⇄ Lật ngang</button>
+            <button class="btn" id="btnFlipV" type="button" disabled>⇅ Lật dọc</button>
+            <button class="btn btn-danger" id="btnClearImg" type="button" disabled>🗑 Xóa</button>
+          </div>
+
+          <button class="btn btn-primary" id="btnRecognizeImg" type="button">Nhận dạng ảnh</button>
+
+          <div class="examples-wrap" id="examplesWrap" style="display:none;">
+            <div class="section-label" style="margin-bottom:6px;">Ảnh mẫu nhanh (CROHME 2019 — nhấn để nạp)</div>
+            <div class="examples-grid" id="examplesGrid"></div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Freehand Draw Board -->
+        <div class="tab-panel" id="tab-draw">
+          <canvas id="drawCanvas" width="900" height="320"></canvas>
+          <div class="toolbar">
+            <label style="font-size:12.5px; color:var(--muted); display:inline-flex; align-items:center; gap:6px;">
+              Độ dày nét:
+              <input type="range" id="strokeWidth" min="3" max="16" value="7" />
+              <span id="strokeVal" style="font-weight:700; color:var(--ink);">7px</span>
+            </label>
+            <button class="btn" id="btnUndoDraw" type="button">↩️ Hoàn tác</button>
+            <button class="btn btn-danger" id="btnClearDraw" type="button">🗑 Xóa bảng</button>
+          </div>
+          <button class="btn btn-primary" id="btnRecognizeDraw" type="button">Nhận dạng nét vẽ</button>
+        </div>
+      </section>
+
+      <!-- Right: Recognition Output -->
+      <section class="card">
+        <div class="section-label">2. Kết quả nhận dạng</div>
+        <div class="math-display empty" id="mathDisplay">
+          Hãy dán ảnh (<kbd>Ctrl+V</kbd>), tải ảnh hoặc vẽ công thức rồi nhấn <strong>Nhận dạng</strong>.
+        </div>
+
+        <div style="margin-top:12px;">
+          <div style="font-size:11.5px; font-weight:700; color:var(--muted); margin-bottom:4px;">Biểu thức dạng thường (văn bản đọc trực tiếp)</div>
+          <div class="latex-row" style="margin-top:0;">
+            <input type="text" class="latex-box" id="plainMathOut" readonly placeholder="Biểu thức dạng thường (ví dụ: √(2 / β), x² + 1)..." style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 14.5px; font-weight: 600;" />
+            <button class="btn" id="btnCopyPlain" type="button">Sao chép</button>
+          </div>
+        </div>
+
+        <div style="margin-top:10px;">
+          <div style="font-size:11.5px; font-weight:700; color:var(--muted); margin-bottom:4px;">Chuỗi LaTeX</div>
+          <div class="latex-row" style="margin-top:0;">
+            <input type="text" class="latex-box" id="latexOut" readonly placeholder="Chuỗi LaTeX đầu ra..." />
+            <button class="btn btn-blue" id="btnCopyLatex" type="button">Sao chép LaTeX</button>
+          </div>
+        </div>
+
+        <div class="meta-box" id="metaBox">
+          Chưa có kết quả dự đoán.
+        </div>
+
+        <details class="preproc" id="preprocBox">
+          <summary>Ảnh sau tiền xử lý đưa vào mô hình (nét trắng / nền đen)</summary>
+          <img id="preprocImg" alt="Ảnh sau tiền xử lý" />
+        </details>
+      </section>
+    </div>
+
+    <!-- Bottom: Interactive Probability Analytics -->
+    <section class="card analytics-card" id="analyticsSection" style="display:none;">
+      <div class="section-label">3. Phân tích xác suất sinh token theo từng bước (Decoder Softmax)</div>
+      <div class="heatmap-scroll" id="heatmapWrap"></div>
+
+      <div class="step-grid">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="font-size:13px;" id="stepTitle">Top-10 xác suất tại bước t = 1</strong>
+            <input type="range" id="stepSlider" min="1" max="1" value="1" style="width:160px;" />
+          </div>
+          <div id="top10Bars"></div>
+        </div>
+        <div>
+          <div style="font-size:13px; font-weight:700; margin-bottom:8px;">Bảng Top-5 &amp; Entropy (nhấn vào dòng để xem bước tương ứng)</div>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>t</th>
+                  <th>Chọn</th>
+                  <th>P(chọn)</th>
+                  <th>Top-1</th>
+                  <th>Top-2</th>
+                  <th>Top-3</th>
+                  <th>Entropy</th>
+                </tr>
+              </thead>
+              <tbody id="stepTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ===== State =====
+    let selectedModel = "";
+    let lastResult = null;
+    let currentStep = 1;
+
+    // Image editor state
+    let origImg = null;       // HTMLImageElement (original)
+    let workCanvas = document.createElement("canvas"); // current transformed image
+    let cropRect = null;      // {x, y, w, h} in display canvas coords
+    let isCropping = false;
+    let cropStart = null;
+
+    // Draw board state
+    const drawCanvas = document.getElementById("drawCanvas");
+    const drawCtx = drawCanvas.getContext("2d");
+    let strokes = [];
+    let currentStroke = null;
+    let isDrawing = false;
+
+    const imgCanvas = document.getElementById("imgCanvas");
+    const imgCtx = imgCanvas.getContext("2d");
+
+    // ===== Helpers =====
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tabName));
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    // ===== Load Models & Examples =====
+    async function init() {
+      try {
+        const res = await fetch("/api/models");
+        const data = await res.json();
+        const grid = document.getElementById("modelGrid");
+        grid.innerHTML = "";
+        data.models.forEach((m, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "model-opt" + (idx === 0 ? " active" : "");
+          btn.innerHTML = `
+            <div class="m-title"><span>${m.name.split(" (")[0]}</span><span class="m-badge">${m.badge || ""}</span></div>
+            <div class="m-detail">${m.detail || ""}</div>
+          `;
+          btn.addEventListener("click", () => {
+            selectedModel = m.name;
+            document.querySelectorAll(".model-opt").forEach(o => o.classList.remove("active"));
+            btn.classList.add("active");
+          });
+          grid.appendChild(btn);
+          if (idx === 0) selectedModel = m.name;
+        });
+        document.getElementById("statusPill").textContent = `${data.models.length} mô hình sẵn sàng`;
+
+        if (data.examples && data.examples.length) {
+          document.getElementById("examplesWrap").style.display = "block";
+          const exGrid = document.getElementById("examplesGrid");
+          data.examples.forEach(ex => {
+            const div = document.createElement("div");
+            div.className = "ex-thumb";
+            div.title = ex.name;
+            div.innerHTML = `<img src="${ex.url}" alt="${ex.name}" />`;
+            div.addEventListener("click", () => loadImageFromUrl(ex.url, `Đã nạp mẫu ${ex.name}`));
+            exGrid.appendChild(div);
+          });
+        }
+      } catch (err) {
+        document.getElementById("statusPill").textContent = "Lỗi kết nối server";
+        showToast("Không tải được danh sách mô hình: " + err.message);
+      }
+    }
+
+    // ===== Image Editor (Upload, Paste Ctrl+V, Drag&Drop, Crop, Rotate, Flip) =====
+    function setImageButtonsEnabled(enabled) {
+      ["btnResetImg", "btnRotL", "btnRotR", "btnFlipH", "btnFlipV", "btnClearImg"].forEach(id => {
+        document.getElementById(id).disabled = !enabled;
+      });
+      document.getElementById("btnApplyCrop").disabled = !(enabled && cropRect && Math.abs(cropRect.w) > 8 && Math.abs(cropRect.h) > 8);
+    }
+
+    function renderWorkCanvas() {
+      if (!workCanvas.width || !workCanvas.height) return;
+      // Scale preview to fit cleanly while keeping high resolution in workCanvas
+      const maxW = 720, maxH = 320;
+      const scale = Math.min(1, maxW / workCanvas.width, maxH / workCanvas.height);
+      imgCanvas.width = Math.max(1, Math.round(workCanvas.width * scale));
+      imgCanvas.height = Math.max(1, Math.round(workCanvas.height * scale));
+      imgCtx.clearRect(0, 0, imgCanvas.width, imgCanvas.height);
+      imgCtx.drawImage(workCanvas, 0, 0, imgCanvas.width, imgCanvas.height);
+
+      if (cropRect && Math.abs(cropRect.w) > 4 && Math.abs(cropRect.h) > 4) {
+        const rx = Math.min(cropRect.x, cropRect.x + cropRect.w);
+        const ry = Math.min(cropRect.y, cropRect.y + cropRect.h);
+        const rw = Math.abs(cropRect.w);
+        const rh = Math.abs(cropRect.h);
+        imgCtx.fillStyle = "rgba(15, 23, 42, 0.35)";
+        imgCtx.fillRect(0, 0, imgCanvas.width, ry);
+        imgCtx.fillRect(0, ry + rh, imgCanvas.width, imgCanvas.height - (ry + rh));
+        imgCtx.fillRect(0, ry, rx, rh);
+        imgCtx.fillRect(rx + rw, ry, imgCanvas.width - (rx + rw), rh);
+        imgCtx.strokeStyle = "#bf4520";
+        imgCtx.lineWidth = 2;
+        imgCtx.setLineDash([6, 4]);
+        imgCtx.strokeRect(rx, ry, rw, rh);
+        imgCtx.setLineDash([]);
+      }
+      setImageButtonsEnabled(true);
+    }
+
+    function loadImageElement(img, toastMsg) {
+      origImg = img;
+      workCanvas.width = img.naturalWidth || img.width;
+      workCanvas.height = img.naturalHeight || img.height;
+      const wctx = workCanvas.getContext("2d");
+      wctx.fillStyle = "#ffffff";
+      wctx.fillRect(0, 0, workCanvas.width, workCanvas.height);
+      wctx.drawImage(img, 0, 0);
+      cropRect = null;
+      document.getElementById("dropPlaceholder").style.display = "none";
+      document.getElementById("editorWrap").classList.add("has-img");
+      switchTab("image");
+      renderWorkCanvas();
+      if (toastMsg) showToast(toastMsg);
+    }
+
+    function loadImageFromBlob(blob, toastMsg) {
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        loadImageElement(img, toastMsg);
+      };
+      img.src = url;
+    }
+
+    function loadImageFromUrl(url, toastMsg) {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => loadImageElement(img, toastMsg);
+      img.src = url;
+    }
+
+    // GLOBAL Ctrl+V PASTE — works anywhere on the page!
+    window.addEventListener("paste", (e) => {
+      const items = (e.clipboardData || window.clipboardData)?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type && item.type.startsWith("image/")) {
+          e.preventDefault();
+          const blob = item.getAsFile();
+          if (blob) loadImageFromBlob(blob, "Đã dán ảnh từ Clipboard (Ctrl+V)!");
+          return;
+        }
+      }
+    });
+
+    async function pasteFromClipboardApi() {
+      if (!navigator.clipboard || !navigator.clipboard.read) {
+        showToast("Hãy nhấn phím Ctrl+V trực tiếp trên trang để dán ảnh!");
+        return;
+      }
+      try {
+        const clipItems = await navigator.clipboard.read();
+        for (const item of clipItems) {
+          const imgType = item.types.find(t => t.startsWith("image/"));
+          if (imgType) {
+            const blob = await item.getType(imgType);
+            loadImageFromBlob(blob, "Đã dán ảnh từ Clipboard!");
+            return;
+          }
+        }
+        showToast("Clipboard hiện không có ảnh nào.");
+      } catch (err) {
+        showToast("Hãy nhấn Ctrl+V trực tiếp trên trang (trình duyệt cần quyền clipboard).");
+      }
+    }
+
+    document.getElementById("btnPasteClip").addEventListener("click", pasteFromClipboardApi);
+    document.getElementById("btnPasteClip2").addEventListener("click", pasteFromClipboardApi);
+
+    const fileInput = document.getElementById("fileInput");
+    document.getElementById("btnPickFile").addEventListener("click", () => fileInput.click());
+    document.getElementById("btnPickFile2").addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", (e) => {
+      const f = e.target.files?.[0];
+      if (f) loadImageFromBlob(f, `Đã tải ảnh: ${f.name}`);
+      fileInput.value = "";
+    });
+
+    // Drag & Drop
+    const dropzone = document.getElementById("dropzone");
+    ["dragenter", "dragover"].forEach(ev => dropzone.addEventListener(ev, (e) => {
+      e.preventDefault();
+      dropzone.classList.add("dragover");
+    }));
+    ["dragleave", "drop"].forEach(ev => dropzone.addEventListener(ev, (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+    }));
+    dropzone.addEventListener("drop", (e) => {
+      const f = e.dataTransfer?.files?.[0];
+      if (f && f.type.startsWith("image/")) {
+        loadImageFromBlob(f, `Đã kéo thả ảnh: ${f.name}`);
+      }
+    });
+
+    // Interactive Crop on imgCanvas
+    function getCanvasPos(canvas, e) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: (e.clientX - rect.left) * (canvas.width / rect.width),
+        y: (e.clientY - rect.top) * (canvas.height / rect.height),
+      };
+    }
+
+    imgCanvas.addEventListener("pointerdown", (e) => {
+      if (!workCanvas.width) return;
+      isCropping = true;
+      cropStart = getCanvasPos(imgCanvas, e);
+      cropRect = { x: cropStart.x, y: cropStart.y, w: 0, h: 0 };
+      imgCanvas.setPointerCapture(e.pointerId);
+    });
+    imgCanvas.addEventListener("pointermove", (e) => {
+      if (!isCropping) return;
+      const pos = getCanvasPos(imgCanvas, e);
+      cropRect = { x: cropStart.x, y: cropStart.y, w: pos.x - cropStart.x, h: pos.y - cropStart.y };
+      renderWorkCanvas();
+    });
+    imgCanvas.addEventListener("pointerup", () => {
+      isCropping = false;
+      renderWorkCanvas();
+    });
+
+    document.getElementById("btnApplyCrop").addEventListener("click", () => {
+      if (!cropRect) return;
+      const sx = workCanvas.width / imgCanvas.width;
+      const sy = workCanvas.height / imgCanvas.height;
+      const rx = Math.max(0, Math.round(Math.min(cropRect.x, cropRect.x + cropRect.w) * sx));
+      const ry = Math.max(0, Math.round(Math.min(cropRect.y, cropRect.y + cropRect.h) * sy));
+      const rw = Math.min(workCanvas.width - rx, Math.round(Math.abs(cropRect.w) * sx));
+      const rh = Math.min(workCanvas.height - ry, Math.round(Math.abs(cropRect.h) * sy));
+      if (rw < 8 || rh < 8) return;
+      const tmp = document.createElement("canvas");
+      tmp.width = rw; tmp.height = rh;
+      tmp.getContext("2d").drawImage(workCanvas, rx, ry, rw, rh, 0, 0, rw, rh);
+      workCanvas = tmp;
+      cropRect = null;
+      renderWorkCanvas();
+      showToast(`Đã cắt ảnh (${rw}×${rh} px)`);
+    });
+
+    document.getElementById("btnResetImg").addEventListener("click", () => {
+      if (origImg) loadImageElement(origImg, "Đã khôi phục ảnh gốc");
+    });
+
+    function transformWork(op) {
+      if (!workCanvas.width) return;
+      const w = workCanvas.width, h = workCanvas.height;
+      const tmp = document.createElement("canvas");
+      const ctx = tmp.getContext("2d");
+      if (op === "rotL" || op === "rotR") {
+        tmp.width = h; tmp.height = w;
+        ctx.translate(tmp.width / 2, tmp.height / 2);
+        ctx.rotate(op === "rotL" ? -Math.PI / 2 : Math.PI / 2);
+        ctx.drawImage(workCanvas, -w / 2, -h / 2);
+      } else if (op === "flipH") {
+        tmp.width = w; tmp.height = h;
+        ctx.translate(w, 0); ctx.scale(-1, 1);
+        ctx.drawImage(workCanvas, 0, 0);
+      } else if (op === "flipV") {
+        tmp.width = w; tmp.height = h;
+        ctx.translate(0, h); ctx.scale(1, -1);
+        ctx.drawImage(workCanvas, 0, 0);
+      }
+      workCanvas = tmp;
+      cropRect = null;
+      renderWorkCanvas();
+    }
+    document.getElementById("btnRotL").addEventListener("click", () => transformWork("rotL"));
+    document.getElementById("btnRotR").addEventListener("click", () => transformWork("rotR"));
+    document.getElementById("btnFlipH").addEventListener("click", () => transformWork("flipH"));
+    document.getElementById("btnFlipV").addEventListener("click", () => transformWork("flipV"));
+
+    document.getElementById("btnClearImg").addEventListener("click", () => {
+      origImg = null;
+      workCanvas.width = 0; workCanvas.height = 0;
+      cropRect = null;
+      document.getElementById("editorWrap").classList.remove("has-img");
+      document.getElementById("dropPlaceholder").style.display = "block";
+      setImageButtonsEnabled(false);
+    });
+
+    // ===== Freehand Draw Board =====
+    function redrawBoard() {
+      drawCtx.fillStyle = "#ffffff";
+      drawCtx.fillRect(0, 0, drawCanvas.width, drawCanvas.height);
+      drawCtx.lineCap = "round";
+      drawCtx.lineJoin = "round";
+      drawCtx.strokeStyle = "#0f172a";
+      for (const st of strokes) {
+        if (!st.pts.length) continue;
+        drawCtx.lineWidth = st.width;
+        drawCtx.beginPath();
+        drawCtx.moveTo(st.pts[0].x, st.pts[0].y);
+        for (let i = 1; i < st.pts.length; i++) drawCtx.lineTo(st.pts[i].x, st.pts[i].y);
+        if (st.pts.length === 1) drawCtx.lineTo(st.pts[0].x + 0.1, st.pts[0].y + 0.1);
+        drawCtx.stroke();
+      }
+    }
+    redrawBoard();
+
+    const strokeRange = document.getElementById("strokeWidth");
+    strokeRange.addEventListener("input", () => {
+      document.getElementById("strokeVal").textContent = strokeRange.value + "px";
+    });
+
+    drawCanvas.addEventListener("pointerdown", (e) => {
+      isDrawing = true;
+      const pos = getCanvasPos(drawCanvas, e);
+      currentStroke = { width: Number(strokeRange.value), pts: [pos] };
+      strokes.push(currentStroke);
+      drawCanvas.setPointerCapture(e.pointerId);
+      redrawBoard();
+    });
+    drawCanvas.addEventListener("pointermove", (e) => {
+      if (!isDrawing || !currentStroke) return;
+      currentStroke.pts.push(getCanvasPos(drawCanvas, e));
+      redrawBoard();
+    });
+    drawCanvas.addEventListener("pointerup", () => { isDrawing = false; currentStroke = null; });
+    drawCanvas.addEventListener("pointercancel", () => { isDrawing = false; currentStroke = null; });
+
+    document.getElementById("btnUndoDraw").addEventListener("click", () => {
+      strokes.pop();
+      redrawBoard();
+    });
+    document.getElementById("btnClearDraw").addEventListener("click", () => {
+      strokes = [];
+      redrawBoard();
+    });
+
+    // ===== Recognize API Call =====
+    async function runRecognize(base64Data, btnEl) {
+      if (!selectedModel) { showToast("Chưa chọn mô hình!"); return; }
+      const origHtml = btnEl.innerHTML;
+      btnEl.disabled = true;
+      btnEl.innerHTML = `<span class="spinner"></span> Đang nhận dạng bằng ${selectedModel.split(" (")[0]}...`;
+      try {
+        const res = await fetch("/api/recognize", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            image_base64: base64Data,
+            model: selectedModel,
+            remove_grid: document.getElementById("removeGridChk").checked,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Lỗi server");
+        renderResult(data);
+      } catch (err) {
+        showToast("Lỗi: " + err.message);
+      } finally {
+        btnEl.disabled = false;
+        btnEl.innerHTML = origHtml;
+      }
+    }
+
+    document.getElementById("btnRecognizeImg").addEventListener("click", (e) => {
+      if (!workCanvas.width) { showToast("Chưa có ảnh — hãy nhấn Ctrl+V để dán hoặc tải ảnh lên!"); return; }
+      runRecognize(workCanvas.toDataURL("image/png"), e.currentTarget);
+    });
+    document.getElementById("btnRecognizeDraw").addEventListener("click", (e) => {
+      if (!strokes.length) { showToast("Bảng vẽ đang trống!"); return; }
+      runRecognize(drawCanvas.toDataURL("image/png"), e.currentTarget);
+    });
+
+    // ===== Render Results & Analytics =====
+    function renderResult(data) {
+      lastResult = data;
+      const mathEl = document.getElementById("mathDisplay");
+      mathEl.classList.remove("empty");
+      mathEl.innerHTML = "";
+      if (data.latex && window.katex) {
+        try {
+          window.katex.render(data.latex, mathEl, { displayMode: true, throwOnError: true });
+        } catch {
+          if (data.rendered_image) {
+            mathEl.innerHTML = `<img src="${data.rendered_image}" alt="Biểu thức toán học" style="max-width:100%; max-height:110px; object-fit:contain;" />`;
+          } else {
+            mathEl.textContent = data.plain_math || data.latex;
+          }
+        }
+      } else if (data.rendered_image) {
+        mathEl.innerHTML = `<img src="${data.rendered_image}" alt="Biểu thức toán học" style="max-width:100%; max-height:110px; object-fit:contain;" />`;
+      } else {
+        mathEl.textContent = data.plain_math || data.latex || "(không nhận dạng được)";
+      }
+
+      document.getElementById("plainMathOut").value = data.plain_math || "";
+      document.getElementById("latexOut").value = data.latex || "";
+      const tm = data.timings || {};
+      const [hi, wi] = data.input_shape || [0, 0];
+      const [fh, fw] = data.feature_shape || [0, 0];
+      document.getElementById("metaBox").innerHTML = `
+        <strong>${data.model}</strong> · Tổng <strong>${(tm.total_s || 0).toFixed(2)}s</strong>
+        (Tiền xử lý ${(tm.preprocess_s || 0).toFixed(2)}s | Giải mã ${(tm.decode_s || 0).toFixed(2)}s)<br/>
+        Ảnh chuẩn hóa <code>${hi}×${wi} px</code> → Feature map <code>${fh}×${fw}</code> → Sinh <strong>${(data.tokens || []).length}</strong> bước (gồm &lt;eos&gt;).
+      `;
+
+      if (data.preprocessed_image) {
+        document.getElementById("preprocImg").src = data.preprocessed_image;
+      }
+
+      if (data.steps && data.steps.length) {
+        document.getElementById("analyticsSection").style.display = "block";
+        const slider = document.getElementById("stepSlider");
+        slider.min = 1;
+        slider.max = data.steps.length;
+        slider.value = 1;
+        renderHeatmap(data.heatmap, 1);
+        renderStepTable(data.steps, 1);
+        renderStepBars(data.steps, 1);
+      }
+    }
+
+    function heatColor(pct) {
+      // Smooth white -> soft blue -> deep indigo/orange
+      const t = Math.max(0, Math.min(1, pct / 100));
+      const r = Math.round(255 - t * 210);
+      const g = Math.round(255 - t * 165);
+      const b = Math.round(255 - t * 85);
+      return `rgb(${r},${g},${b})`;
+    }
+
+    function selectStep(stepNum) {
+      if (!lastResult || !lastResult.steps) return;
+      currentStep = stepNum;
+      document.getElementById("stepSlider").value = stepNum;
+      renderStepBars(lastResult.steps, stepNum);
+      renderStepTable(lastResult.steps, stepNum);
+      document.querySelectorAll(".hm-table th.x-lbl").forEach((th, idx) => {
+        th.classList.toggle("sel", idx + 1 === stepNum);
+      });
+    }
+
+    function renderHeatmap(hm, activeStep) {
+      if (!hm) return;
+      let html = `<table class="hm-table"><thead><tr><th class="y-lbl">Token \\ Bước</th>`;
+      hm.x_labels.forEach((xl, idx) => {
+        html += `<th class="x-lbl ${idx + 1 === activeStep ? "sel" : ""}" data-step="${idx + 1}">${escapeHtml(xl)}</th>`;
+      });
+      html += `</tr></thead><tbody>`;
+      hm.y_labels.forEach((yl, r) => {
+        html += `<tr><th class="y-lbl">${escapeHtml(yl)}</th>`;
+        hm.matrix[r].forEach((val, c) => {
+          const fg = val > 55 ? "#fff" : "#0f172a";
+          const txt = val >= 1 ? val.toFixed(0) : "";
+          html += `<td class="hm-cell" data-step="${c + 1}" style="background:${heatColor(val)};color:${fg};" title="Bước ${c + 1} · Token '${yl}': ${val.toFixed(1)}%">${txt}</td>`;
+        });
+        html += `</tr>`;
+      });
+      html += `</tbody></table>`;
+      const wrap = document.getElementById("heatmapWrap");
+      wrap.innerHTML = html;
+      wrap.querySelectorAll("[data-step]").forEach(el => {
+        el.addEventListener("click", () => selectStep(Number(el.dataset.step)));
+      });
+    }
+
+    function renderStepBars(steps, stepNum) {
+      const st = steps[stepNum - 1];
+      if (!st) return;
+      document.getElementById("stepTitle").textContent =
+        `Top-10 xác suất tại bước t = ${st.t} (chọn: "${st.chosen}" · ${st.p_chosen.toFixed(1)}% · H=${st.entropy.toFixed(2)} bit)`;
+      const wrap = document.getElementById("top10Bars");
+      wrap.innerHTML = st.top10.map(([tok, pct]) => `
+        <div class="bar-row">
+          <div style="text-align:right; font-weight:700; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(tok)}</div>
+          <div class="bar-track"><div class="bar-fill ${tok === st.chosen ? "chosen" : ""}" style="width:${Math.max(1, pct)}%"></div></div>
+          <div>${pct.toFixed(1)}%</div>
+        </div>
+      `).join("");
+    }
+
+    function renderStepTable(steps, activeStep) {
+      const tbody = document.getElementById("stepTableBody");
+      tbody.innerHTML = steps.map(st => {
+        const t1 = st.top10[0] ? `${st.top10[0][0]} (${st.top10[0][1].toFixed(0)}%)` : "";
+        const t2 = st.top10[1] ? `${st.top10[1][0]} (${st.top10[1][1].toFixed(0)}%)` : "";
+        const t3 = st.top10[2] ? `${st.top10[2][0]} (${st.top10[2][1].toFixed(0)}%)` : "";
+        return `
+          <tr class="${st.t === activeStep ? "active-row" : ""}" data-step="${st.t}">
+            <td>${st.t}</td>
+            <td><strong>${escapeHtml(st.chosen)}</strong></td>
+            <td>${st.p_chosen.toFixed(1)}%</td>
+            <td>${escapeHtml(t1)}</td>
+            <td>${escapeHtml(t2)}</td>
+            <td>${escapeHtml(t3)}</td>
+            <td>${st.entropy.toFixed(2)}</td>
+          </tr>
+        `;
+      }).join("");
+      tbody.querySelectorAll("tr[data-step]").forEach(tr => {
+        tr.addEventListener("click", () => selectStep(Number(tr.dataset.step)));
+      });
+    }
+
+    document.getElementById("stepSlider").addEventListener("input", (e) => {
+      selectStep(Number(e.target.value));
+    });
+
+    async function copyInput(id, label) {
+      const el = document.getElementById(id);
+      if (!el.value) return;
+      try {
+        await navigator.clipboard.writeText(el.value);
+        showToast(`Đã sao chép ${label}!`);
+      } catch {
+        el.select();
+        document.execCommand("copy");
+        showToast(`Đã sao chép ${label}!`);
+      }
+    }
+    document.getElementById("btnCopyPlain").addEventListener("click", () => copyInput("plainMathOut", "biểu thức dạng thường"));
+    document.getElementById("btnCopyLatex").addEventListener("click", () => copyInput("latexOut", "chuỗi LaTeX"));
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    init();
+  </script>
+</body>
+</html>

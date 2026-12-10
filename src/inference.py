@@ -202,14 +202,43 @@ class Recognizer:
         self.cfg = ck["config"]
         self.epoch = ck.get("epoch")
         self.vocab = Vocab(Path(__file__).resolve().parents[1] / "configs" / "dictionary.txt")
-        self.model = CoMER.from_config(self.cfg["model"], len(self.vocab), Vocab.PAD_IDX).to(self.device)
-        self.model.load_state_dict(ck["model"])
+        raw_mcfg = dict(self.cfg["model"])
+        # PosFormer v2 (m1_mw4k): iac & pos_decoder chỉ dùng trong posdecoder lúc train, bỏ khi suy luận.
+        raw_mcfg.pop("iac", None)
+        raw_mcfg.pop("pos_decoder", None)
+        raw_mcfg.setdefault("reduction", 0.5)
+        raw_mcfg.setdefault("encoder_dropout", 0.2)
+        self.model = CoMER.from_config(raw_mcfg, len(self.vocab), Vocab.PAD_IDX).to(self.device)
+
+        raw_sd = ck["model"]
+        # Hỗ trợ tự động ánh xạ checkpoint PosFormer v2 (có encoder.model / decoder.model / posdecoder)
+        if any(k.startswith("encoder.model.") or k.startswith("posdecoder.") for k in raw_sd):
+            remapped = {}
+            for k, v in raw_sd.items():
+                if k.startswith("posdecoder.") or k == "decoder.pos_enc.pe":
+                    continue
+                if k.startswith("encoder.model."):
+                    nk = "encoder.densenet." + k[len("encoder.model."):]
+                elif k.startswith("decoder.model."):
+                    nk = "decoder." + k[len("decoder.model."):]
+                else:
+                    nk = k
+                remapped[nk] = v
+            self.model.load_state_dict(remapped, strict=True)
+        else:
+            self.model.load_state_dict(raw_sd)
         self.model.eval()
         self.eval_cfg = dict(self.cfg["eval"])
         if beam_size is not None:
             self.eval_cfg["beam_size"] = beam_size
-        d = self.cfg["data"]
-        self.limit = ScaleToLimitRange(d["h_lo"], d["h_hi"], d["w_lo"], d["w_hi"])
+        d = self.cfg.get("data", {})
+        lim = self.cfg.get("aug", {}).get("limit", {})
+        self.limit = ScaleToLimitRange(
+            d.get("h_lo", lim.get("h_lo", 16)),
+            d.get("h_hi", lim.get("h_hi", 256)),
+            d.get("w_lo", lim.get("w_lo", 16)),
+            d.get("w_hi", lim.get("w_hi", 1024)),
+        )
 
     @torch.no_grad()
     def __call__(
